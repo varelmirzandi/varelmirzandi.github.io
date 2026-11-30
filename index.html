@@ -20,9 +20,9 @@
     [data-theme="dark"] {
       --bg: #060b16;
       --bg-elevated: #0c1424;
-      --card: rgba(15, 23, 42, 0.78);
-      --card-hover: rgba(22, 34, 58, 0.95);
-      --modal-bg: #0b1222;
+      --card: rgba(15, 23, 42, 0.82);
+      --card-back: #0b1324;
+      --card-hover: rgba(22, 34, 58, 0.96);
       --border: rgba(148, 163, 184, 0.15);
       --border-accent: rgba(56, 189, 248, 0.52);
       --text: #f1f5f9;
@@ -51,8 +51,8 @@
       --bg: #f8fafc;
       --bg-elevated: #ffffff;
       --card: rgba(255, 255, 255, 0.92);
+      --card-back: #f1f5f9;
       --card-hover: #ffffff;
-      --modal-bg: #ffffff;
       --border: rgba(15, 23, 42, 0.11);
       --border-accent: rgba(2, 132, 199, 0.48);
       --text: #0f172a;
@@ -303,13 +303,8 @@
     }
 
     /* Tab Panel Visibility & Keyframe Enter Animations */
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.is-active {
-      display: block;
-    }
+    .tab-panel { display: none; }
+    .tab-panel.is-active { display: block; }
 
     @keyframes maskSlideUp {
       0% { opacity: 0; transform: translateY(115%); }
@@ -648,7 +643,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.25rem;
-      perspective: 1100px;
+      perspective: 1200px;
     }
 
     .exp-list {
@@ -670,9 +665,7 @@
       will-change: transform;
     }
 
-    .card.is-filtered-out {
-      display: none;
-    }
+    .card.is-filtered-out { display: none; }
 
     .card::before {
       content: "";
@@ -691,7 +684,96 @@
       background: var(--card-hover);
     }
 
-    .project-card { cursor: pointer; }
+    /* 3D Flip Project Card */
+    .flip-card {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      overflow: visible !important;
+      min-height: 290px;
+      cursor: pointer;
+    }
+
+    .flip-card::before { display: none; }
+    .flip-card:hover { background: transparent !important; }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      transform-style: preserve-3d;
+      transition: transform 0.72s var(--ease-expo);
+    }
+
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.45rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .flip-front:hover {
+      border-color: var(--border-accent);
+      background: var(--card-hover);
+    }
+
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: var(--card-back);
+      border-color: var(--border-accent);
+    }
+
+    .flip-bullets {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0.65rem 0 1rem;
+    }
+
+    .flip-bullets li::before {
+      content: "▹ ";
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .flip-back-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .flip-back-btn:hover {
+      color: var(--text);
+      border-color: var(--border-accent);
+    }
 
     .card-cat {
       position: relative;
@@ -704,35 +786,32 @@
     .card h3 {
       position: relative;
       font-size: 1.06rem;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
     }
 
     .card p {
       position: relative;
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .tags {
       position: relative;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.42rem;
     }
 
     .tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      padding: 0.25rem 0.6rem;
+      font-size: 0.73rem;
+      padding: 0.22rem 0.58rem;
       border-radius: 6px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--tag-text);
-      transition: transform 0.22s var(--ease-expo);
     }
-
-    .card:hover .tag { transform: translateY(-1px); }
 
     .card-actions {
       position: relative;
@@ -740,15 +819,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-top: 1.15rem;
-      font-size: 0.84rem;
+      margin-top: 1rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
       font-weight: 600;
     }
 
     .detail-hint {
       color: var(--muted);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
     }
 
     .proj-link {
@@ -759,7 +840,7 @@
       transition: transform 0.25s var(--ease-expo);
     }
 
-    .proj-link:hover { transform: translateX(4px); }
+    .proj-link:hover { transform: translateX(3px); }
 
     .exp-meta {
       position: relative;
@@ -767,85 +848,6 @@
       font-size: 0.76rem;
       color: var(--accent);
       margin-bottom: 0.35rem;
-    }
-
-    /* Project Detail Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 150;
-      background: rgba(2, 6, 23, 0.72);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-    }
-
-    .modal-backdrop.is-open {
-      display: flex;
-      animation: fadeBackdrop 0.22s ease forwards;
-    }
-
-    @keyframes fadeBackdrop {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .modal-panel {
-      width: 100%;
-      max-width: 560px;
-      background: var(--modal-bg);
-      border: 1px solid var(--border-accent);
-      border-radius: 16px;
-      padding: 1.6rem;
-      box-shadow: var(--shadow);
-      animation: modalPop 0.32s var(--ease-expo) forwards;
-    }
-
-    @keyframes modalPop {
-      from { opacity: 0; transform: translateY(14px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .modal-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .modal-close {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .modal-close:hover {
-      color: var(--text);
-      border-color: var(--border-accent);
-    }
-
-    .modal-highlights {
-      list-style: none;
-      margin: 1rem 0 1.25rem;
-      display: grid;
-      gap: 0.5rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .modal-highlights li::before {
-      content: "▹ ";
-      color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
     }
 
     /* Contact Box */
@@ -889,7 +891,7 @@
       .intro-curtain, .orb, .dot, .cursor, header { animation: none; display: none; }
       .mask-inner, .anim-item { opacity: 1; transform: none; animation: none !important; }
       .t-line { opacity: 1; transform: none; transition: none; }
-      .tab-glider { transition: none; }
+      .tab-glider, .flip-inner { transition: none; }
     }
   </style>
 </head>
@@ -1035,51 +1037,117 @@
       </div>
 
       <div class="grid-3" id="projectsGrid">
-        <div class="card project-card anim-item tilt-card" style="--d: 180ms;" data-category="linux" data-project="linux-server">
-          <div class="card-cat">// LINUX &amp; SYSADMIN</div>
-          <h3>Linux Server Automation</h3>
-          <p>Konfigurasi multi-domain Nginx reverse proxy dengan HTTPS Local Root CA tepercaya, layanan daemon systemd, dan skrip Bash health-check.</p>
-          <div class="tags">
-            <span class="tag">Nginx</span>
-            <span class="tag">TLS/PKI</span>
-            <span class="tag">Systemd</span>
-            <span class="tag">Bash</span>
-          </div>
-          <div class="card-actions">
-            <span class="detail-hint">[ Klik kartu untuk detail ]</span>
-            <a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank" rel="noopener" class="proj-link">Repo &rarr;</a>
+        <!-- Project 1 Flip Card -->
+        <div class="card project-card flip-card anim-item" style="--d: 180ms;" data-category="linux">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-cat">// LINUX &amp; SYSADMIN</div>
+                <h3>Linux Server Automation</h3>
+                <p>Konfigurasi multi-domain Nginx reverse proxy dengan HTTPS Local Root CA tepercaya, layanan daemon systemd, dan skrip Bash health-check.</p>
+                <div class="tags">
+                  <span class="tag">Nginx</span>
+                  <span class="tag">TLS/PKI</span>
+                  <span class="tag">Systemd</span>
+                  <span class="tag">Bash</span>
+                </div>
+              </div>
+              <div class="card-actions">
+                <span class="detail-hint">[ Klik kartu untuk flip ]</span>
+                <a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank" rel="noopener" class="proj-link">Repo &rarr;</a>
+              </div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-cat">// DETAIL IMPLEMENTASI</div>
+                <h3>Linux Server Automation</h3>
+                <ul class="flip-bullets">
+                  <li>Virtual host <code>portfolio.local</code> &amp; <code>iot.local</code> berbasis TLS Local Root CA.</li>
+                  <li>Unit <code>iot-telemetry.service</code> di systemd dengan auto-restart.</li>
+                  <li>Skrip <code>lab-healthcheck.sh</code> cek status, HTTP, TLS, &amp; RAM.</li>
+                </ul>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="flip-back-btn">&larr; Balik</button>
+                <a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank" rel="noopener" class="proj-link">Buka GitHub &rarr;</a>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="card project-card anim-item tilt-card" style="--d: 260ms;" data-category="iot" data-project="esp32-temp">
-          <div class="card-cat">// IOT &amp; EMBEDDED</div>
-          <h3>ESP32 + LM35 Telemetry</h3>
-          <p>Sistem pemantauan suhu terdistribusi dengan penguat operasional, low-pass filter, API JSON Python, dan dashboard grafik real-time.</p>
-          <div class="tags">
-            <span class="tag">ESP32</span>
-            <span class="tag">LM35</span>
-            <span class="tag">Python API</span>
-            <span class="tag">Telemetry UI</span>
-          </div>
-          <div class="card-actions">
-            <span class="detail-hint">[ Klik kartu untuk detail ]</span>
-            <a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank" rel="noopener" class="proj-link">Repo &rarr;</a>
+        <!-- Project 2 Flip Card -->
+        <div class="card project-card flip-card anim-item" style="--d: 260ms;" data-category="iot">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-cat">// IOT &amp; EMBEDDED</div>
+                <h3>ESP32 + LM35 Telemetry</h3>
+                <p>Sistem pemantauan suhu terdistribusi dengan penguat operasional, low-pass filter, API JSON Python, dan dashboard grafik real-time.</p>
+                <div class="tags">
+                  <span class="tag">ESP32</span>
+                  <span class="tag">LM35</span>
+                  <span class="tag">Python API</span>
+                  <span class="tag">Telemetry UI</span>
+                </div>
+              </div>
+              <div class="card-actions">
+                <span class="detail-hint">[ Klik kartu untuk flip ]</span>
+                <a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank" rel="noopener" class="proj-link">Repo &rarr;</a>
+              </div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-cat">// DETAIL IMPLEMENTASI</div>
+                <h3>ESP32 + LM35 Telemetry</h3>
+                <ul class="flip-bullets">
+                  <li>Endpoint <code>/api/telemetry</code> &amp; pemicu lonjakan <code>/api/spike</code>.</li>
+                  <li>Perhitungan tegangan LM35 raw vs output op-amp + LPF.</li>
+                  <li>Grafik riwayat suhu real-time dengan ambang WARNING &amp; ALERT.</li>
+                </ul>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="flip-back-btn">&larr; Balik</button>
+                <a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank" rel="noopener" class="proj-link">Buka GitHub &rarr;</a>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="card project-card anim-item tilt-card" style="--d: 340ms;" data-category="network" data-project="network-labs">
-          <div class="card-cat">// NETWORKING</div>
-          <h3>Network Infrastructure Labs</h3>
-          <p>Kumpulan konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.</p>
-          <div class="tags">
-            <span class="tag">RouterOS</span>
-            <span class="tag">Cisco ACL</span>
-            <span class="tag">NAT</span>
-            <span class="tag">Lab Docs</span>
-          </div>
-          <div class="card-actions">
-            <span class="detail-hint">[ Klik kartu untuk detail ]</span>
-            <a href="https://github.com/varelmirzandi/network-infrastructure-labs" target="_blank" rel="noopener" class="proj-link">Repo &rarr;</a>
+        <!-- Project 3 Flip Card -->
+        <div class="card project-card flip-card anim-item" style="--d: 340ms;" data-category="network">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-cat">// NETWORKING</div>
+                <h3>Network Infrastructure Labs</h3>
+                <p>Kumpulan konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.</p>
+                <div class="tags">
+                  <span class="tag">RouterOS</span>
+                  <span class="tag">Cisco ACL</span>
+                  <span class="tag">NAT</span>
+                  <span class="tag">Lab Docs</span>
+                </div>
+              </div>
+              <div class="card-actions">
+                <span class="detail-hint">[ Klik kartu untuk flip ]</span>
+                <a href="https://github.com/varelmirzandi/network-infrastructure-labs" target="_blank" rel="noopener" class="proj-link">Repo &rarr;</a>
+              </div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-cat">// DETAIL IMPLEMENTASI</div>
+                <h3>Network Infrastructure Labs</h3>
+                <ul class="flip-bullets">
+                  <li>Skrip RouterOS RB951Ui-2nD yang telah dibersihkan dari kredensial.</li>
+                  <li>Topologi &amp; konfigurasi routing statis, ACL, dan NAT di Cisco PT.</li>
+                  <li>Dokumentasi terstruktur untuk referensi praktikum jaringan.</li>
+                </ul>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="flip-back-btn">&larr; Balik</button>
+                <a href="https://github.com/varelmirzandi/network-infrastructure-labs" target="_blank" rel="noopener" class="proj-link">Buka GitHub &rarr;</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1128,25 +1196,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Project Detail Modal -->
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-panel">
-      <div class="modal-top">
-        <div>
-          <div class="card-cat" id="modalCat">// PROJECT DETAIL</div>
-          <h3 id="modalTitle" style="font-size:1.2rem;margin-bottom:0;">Judul Proyek</h3>
-        </div>
-        <button type="button" class="modal-close" id="modalClose" aria-label="Tutup detail proyek">&times;</button>
-      </div>
-      <p id="modalDesc" style="color:var(--muted);font-size:0.9rem;"></p>
-      <ul class="modal-highlights" id="modalHighlights"></ul>
-      <div class="cta-row">
-        <a href="#" target="_blank" rel="noopener" id="modalRepoLink" class="btn btn-primary">Buka di GitHub &rarr;</a>
-        <button type="button" class="btn btn-secondary" id="modalDoneBtn">Tutup</button>
-      </div>
-    </div>
-  </div>
 
   <footer>
     <span>&copy; <span id="copyrightYear">2026</span> Varel Bambang Mirzandi</span>
@@ -1208,6 +1257,12 @@
       runTerminalTyping();
     });
 
+    function resetAllFlips() {
+      document.querySelectorAll('.flip-card.is-flipped').forEach((fc) => {
+        fc.classList.remove('is-flipped');
+      });
+    }
+
     function moveGlider(activeBtn) {
       if (!activeBtn || !tabGlider) return;
       tabGlider.style.width = activeBtn.offsetWidth + 'px';
@@ -1228,6 +1283,7 @@
 
     function activateTab(tabName, updateHash = true) {
       const target = validTabs.includes(tabName) ? tabName : 'home';
+      resetAllFlips();
 
       tabPanels.forEach((panel) => {
         const isTarget = panel.id === 'panel-' + target;
@@ -1301,6 +1357,7 @@
       pill.addEventListener('click', () => {
         const selected = pill.dataset.filter;
         filterPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+        resetAllFlips();
 
         projectCards.forEach((card) => {
           const match = selected === 'all' || card.dataset.category === selected;
@@ -1314,81 +1371,17 @@
       });
     });
 
-    // Project Detail Modal
-    const projectDetails = {
-      'linux-server': {
-        cat: '// LINUX & SYSADMIN',
-        title: 'Linux Server Automation',
-        desc: 'Infrastruktur reverse proxy lokal dengan Nginx, sertifikat Local Root CA tepercaya, layanan systemd, serta skrip health-check.',
-        highlights: [
-          'Konfigurasi virtual host portfolio.local dan iot.local berbasis HTTPS tanpa warning sertifikat.',
-          'Manajemen daemon iot-telemetry.service menggunakan systemd dengan auto-restart.',
-          'Skrip scripts/lab-healthcheck.sh untuk memeriksa layanan, endpoint HTTP, masa berlaku TLS, dan memori.'
-        ],
-        url: 'https://github.com/varelmirzandi/linux-server-automation'
-      },
-      'esp32-temp': {
-        cat: '// IOT & EMBEDDED',
-        title: 'ESP32 + LM35 Telemetry',
-        desc: 'Simulasi dan integrasi telemetri suhu berbasis sensor LM35, pengondisi sinyal op-amp + low-pass filter, serta API JSON.',
-        highlights: [
-          'Endpoint JSON /api/telemetry dan pemicu lonjakan /api/spike di backend Python.',
-          'Visualisasi grafik riwayat suhu real-time, tegangan raw LM35, dan output terfilter.',
-          'Indikator ambang batas WARNING dan ALERT yang dapat disesuaikan langsung.'
-        ],
-        url: 'https://github.com/varelmirzandi/esp32-temp-monitoring'
-      },
-      'network-labs': {
-        cat: '// NETWORKING',
-        title: 'Network Infrastructure Labs',
-        desc: 'Dokumentasi konfigurasi RouterOS (MTCNA) dan skenario jaringan pada Cisco Packet Tracer.',
-        highlights: [
-          'Ekspor konfigurasi MikroTik RB951Ui-2nD yang telah disanitasi dari data sensitif.',
-          'Praktikum routing, Access Control List (ACL), dan Network Address Translation (NAT).',
-          'Disusun terstruktur sebagai arsip lab teknis dan pembelajaran jaringan.'
-        ],
-        url: 'https://github.com/varelmirzandi/network-infrastructure-labs'
-      }
-    };
-
-    const modalEl = document.getElementById('projectModal');
-    const modalCat = document.getElementById('modalCat');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalHighlights = document.getElementById('modalHighlights');
-    const modalRepoLink = document.getElementById('modalRepoLink');
-
-    function openProjectModal(key) {
-      const item = projectDetails[key];
-      if (!item || !modalEl) return;
-      modalCat.textContent = item.cat;
-      modalTitle.textContent = item.title;
-      modalDesc.textContent = item.desc;
-      modalRepoLink.href = item.url;
-      modalHighlights.innerHTML = item.highlights.map((h) => `<li>${h}</li>`).join('');
-      modalEl.classList.add('is-open');
-    }
-
-    function closeProjectModal() {
-      modalEl.classList.remove('is-open');
-    }
-
+    // 3D Flip on Project Cards
     projectCards.forEach((card) => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('a.proj-link')) return;
-        openProjectModal(card.dataset.project);
+        if (e.target.closest('.flip-back-btn')) {
+          e.stopPropagation();
+          card.classList.remove('is-flipped');
+          return;
+        }
+        card.classList.toggle('is-flipped');
       });
-    });
-
-    document.getElementById('modalClose').addEventListener('click', closeProjectModal);
-    document.getElementById('modalDoneBtn').addEventListener('click', closeProjectModal);
-    modalEl.addEventListener('click', (e) => {
-      if (e.target === modalEl) closeProjectModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalEl.classList.contains('is-open')) {
-        closeProjectModal();
-      }
     });
 
     // Theme Toggle
@@ -1413,7 +1406,7 @@
       syncThemeButton();
     });
 
-    // 3D Tilt & Spotlight on Cards
+    // 3D Tilt & Spotlight on Non-Flip Cards
     document.querySelectorAll('.tilt-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
