@@ -104,10 +104,41 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      transition: background-color 0.4s var(--ease-expo), color 0.4s var(--ease-expo);
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     a { color: inherit; text-decoration: none; }
+
+    /* Diagonal Theme Swipe Overlay (Bottom-Left -> Top-Right) */
+    .theme-swipe-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      pointer-events: none;
+      opacity: 0;
+      background: var(--swipe-color, #f8fafc);
+      clip-path: circle(0% at 0% 100%);
+    }
+
+    .theme-swipe-layer.is-swiping {
+      opacity: 1;
+      animation: swipeBottomLeftToTopRight 0.78s var(--ease-expo) forwards;
+    }
+
+    @keyframes swipeBottomLeftToTopRight {
+      0% {
+        clip-path: circle(0% at 0% 100%);
+        opacity: 0.96;
+      }
+      55% {
+        clip-path: circle(165% at 0% 100%);
+        opacity: 0.96;
+      }
+      100% {
+        clip-path: circle(185% at 0% 100%);
+        opacity: 0;
+      }
+    }
 
     /* Initial Page Intro Overlay */
     .intro-curtain {
@@ -888,7 +919,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .intro-curtain, .orb, .dot, .cursor, header { animation: none; display: none; }
+      .intro-curtain, .orb, .dot, .cursor, header, .theme-swipe-layer { animation: none; display: none; }
       .mask-inner, .anim-item { opacity: 1; transform: none; animation: none !important; }
       .t-line { opacity: 1; transform: none; transition: none; }
       .tab-glider, .flip-inner { transition: none; }
@@ -896,6 +927,9 @@
   </style>
 </head>
 <body>
+  <!-- Diagonal Theme Swipe Overlay -->
+  <div class="theme-swipe-layer" id="themeSwipeLayer" aria-hidden="true"></div>
+
   <!-- Initial Page Intro -->
   <div class="intro-curtain" aria-hidden="true">
     <div class="intro-brand">varel<span>.mirzandi</span></div>
@@ -1384,11 +1418,13 @@
       });
     });
 
-    // Theme Toggle
+    // Diagonal Theme Swipe Toggle (Bottom-Left -> Top-Right)
     const htmlEl = document.documentElement;
     const toggleBtn = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
     const themeLabel = document.getElementById('themeLabel');
+    const swipeLayer = document.getElementById('themeSwipeLayer');
+    let swipeTimerId = null;
 
     function syncThemeButton() {
       const isLight = htmlEl.getAttribute('data-theme') === 'light';
@@ -1401,9 +1437,30 @@
     toggleBtn.addEventListener('click', () => {
       const current = htmlEl.getAttribute('data-theme');
       const next = current === 'light' ? 'dark' : 'light';
-      htmlEl.setAttribute('data-theme', next);
-      localStorage.setItem('portfolio-theme', next);
-      syncThemeButton();
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReduced || !swipeLayer) {
+        htmlEl.setAttribute('data-theme', next);
+        localStorage.setItem('portfolio-theme', next);
+        syncThemeButton();
+        return;
+      }
+
+      clearTimeout(swipeTimerId);
+      swipeLayer.style.setProperty('--swipe-color', next === 'light' ? '#f8fafc' : '#060b16');
+      swipeLayer.classList.remove('is-swiping');
+      void swipeLayer.offsetWidth;
+      swipeLayer.classList.add('is-swiping');
+
+      swipeTimerId = setTimeout(() => {
+        htmlEl.setAttribute('data-theme', next);
+        localStorage.setItem('portfolio-theme', next);
+        syncThemeButton();
+      }, 280);
+
+      setTimeout(() => {
+        swipeLayer.classList.remove('is-swiping');
+      }, 820);
     });
 
     // 3D Tilt & Spotlight on Non-Flip Cards
