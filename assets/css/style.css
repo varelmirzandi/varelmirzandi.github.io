@@ -999,3 +999,31 @@ footer {
   border-color: var(--border-glow);
   box-shadow: 0 10px 22px -10px rgba(79, 70, 229, 0.35);
 }
+
+/* High-Contrast Navbar Logo Frame */
+.nav-logo-frame {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1.5px solid rgba(168, 85, 247, 0.75);
+  box-shadow: 0 0 16px -4px rgba(139, 92, 246, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-spring), border-color 0.3s ease;
+}
+
+.logo:hover .nav-logo-frame {
+  transform: scale(1.07) rotate(-3deg);
+  border-color: var(--cyan);
+}
+
+.nav-logo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.18);
+}
