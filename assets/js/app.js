@@ -73,6 +73,9 @@
 
     updateGlider(activeBtn);
     animatePanel(document.getElementById('page-' + target));
+    if (target === 'portfolio') {
+      requestAnimationFrame(() => updateShowcaseGlider(document.querySelector('.showcase-tab.is-active')));
+    }
 
     if (pushHash) {
       const nextHash = '#' + target;
@@ -90,28 +93,22 @@
     });
   });
 
-  window.addEventListener('resize', () => {
-    updateGlider(document.querySelector('.nav-tab.is-active'));
-  });
-
-  const startHash = window.location.hash.replace(/^#/, '');
-  if (validPages.includes(startHash) && startHash !== 'home') {
-    switchPage(startHash, false);
-  } else {
-    requestAnimationFrame(() => {
-      updateGlider(document.querySelector('.nav-tab.is-active'));
-      animatePanel(document.getElementById('page-home'));
-    });
-  }
-
-  // 3. Portfolio Showcase Sub-tabs
+  // 3. Portfolio Showcase Sub-tabs + Sliding Glider
   const showcaseTabs = document.querySelectorAll('.showcase-tab');
   const showcasePanes = document.querySelectorAll('.showcase-pane');
+  const showcaseGlider = document.getElementById('showcaseGlider');
+
+  function updateShowcaseGlider(tab) {
+    if (!tab || !showcaseGlider) return;
+    showcaseGlider.style.width = tab.offsetWidth + 'px';
+    showcaseGlider.style.transform = `translateX(${tab.offsetLeft - 6}px)`;
+  }
 
   showcaseTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const name = tab.dataset.showcase;
       showcaseTabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+      updateShowcaseGlider(tab);
       showcasePanes.forEach((pane) => {
         const match = pane.id === 'pane-' + name;
         pane.classList.toggle('is-active', match);
@@ -123,6 +120,22 @@
       });
     });
   });
+
+  window.addEventListener('resize', () => {
+    updateGlider(document.querySelector('.nav-tab.is-active'));
+    updateShowcaseGlider(document.querySelector('.showcase-tab.is-active'));
+  });
+
+  const startHash = window.location.hash.replace(/^#/, '');
+  if (validPages.includes(startHash) && startHash !== 'home') {
+    switchPage(startHash, false);
+  } else {
+    requestAnimationFrame(() => {
+      updateGlider(document.querySelector('.nav-tab.is-active'));
+      updateShowcaseGlider(document.querySelector('.showcase-tab.is-active'));
+      animatePanel(document.getElementById('page-home'));
+    });
+  }
 
   // 4. Project Detail Modal
   const detailsMap = {
