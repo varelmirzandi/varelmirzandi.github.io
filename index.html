@@ -23,13 +23,13 @@
       --card: rgba(15, 23, 42, 0.76);
       --card-hover: rgba(22, 34, 58, 0.94);
       --border: rgba(148, 163, 184, 0.15);
-      --border-accent: rgba(56, 189, 248, 0.48);
+      --border-accent: rgba(56, 189, 248, 0.52);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #3b82f6;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --accent-border: rgba(56, 189, 248, 0.25);
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.28);
       --tag-text: #bae6fd;
       --green: #10b981;
       --green-soft: rgba(16, 185, 129, 0.12);
@@ -42,13 +42,14 @@
       --term-bg: #090f1d;
       --term-bar: #111a2e;
       --term-text: #cbd5e1;
-      --shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.72);
+      --shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.75);
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     [data-theme="light"] {
       --bg: #f8fafc;
       --bg-elevated: #ffffff;
-      --card: rgba(255, 255, 255, 0.88);
+      --card: rgba(255, 255, 255, 0.9);
       --card-hover: #ffffff;
       --border: rgba(15, 23, 42, 0.11);
       --border-accent: rgba(2, 132, 199, 0.48);
@@ -88,7 +89,7 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition: background-color 0.4s var(--ease-expo), color 0.4s var(--ease-expo);
     }
 
     a { color: inherit; text-decoration: none; }
@@ -132,7 +133,7 @@
       100% { transform: translate(-18px, 36px) scale(0.96); }
     }
 
-    /* Navbar */
+    /* Navbar & Sliding Indicator */
     header {
       position: sticky;
       top: 0;
@@ -172,44 +173,54 @@
     }
 
     .tab-nav {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.25rem;
       background: var(--card);
       border: 1px solid var(--border);
       padding: 0.25rem;
       border-radius: 10px;
     }
 
+    .tab-glider {
+      position: absolute;
+      top: 0.25rem;
+      left: 0.25rem;
+      height: calc(100% - 0.5rem);
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 2px 12px -4px var(--accent);
+      pointer-events: none;
+      transition: transform 0.42s var(--ease-expo), width 0.42s var(--ease-expo);
+    }
+
     .tab-btn {
+      position: relative;
+      z-index: 1;
       background: transparent;
-      border: 1px solid transparent;
+      border: none;
       color: var(--muted);
       font-family: 'Inter', system-ui, sans-serif;
       font-size: 0.85rem;
       font-weight: 600;
-      padding: 0.38rem 0.78rem;
+      padding: 0.38rem 0.8rem;
       border-radius: 7px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: color 0.25s ease;
     }
 
-    .tab-btn:hover {
-      color: var(--text);
-    }
-
+    .tab-btn:hover,
     .tab-btn.is-active {
       color: var(--text);
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      box-shadow: 0 2px 10px -4px var(--accent);
     }
 
     .theme-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.42rem 0.8rem;
+      padding: 0.42rem 0.85rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
@@ -218,12 +229,12 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: transform 0.3s var(--ease-expo), border-color 0.25s ease;
     }
 
     .theme-btn:hover {
       border-color: var(--border-accent);
-      transform: translateY(-1px);
+      transform: translateY(-1px) scale(1.03);
     }
 
     /* Main Layout */
@@ -237,19 +248,47 @@
       padding: 0 1.5rem;
     }
 
+    /* Masked Text & Stagger Animations */
+    .mask-line {
+      overflow: hidden;
+    }
+
+    .mask-inner {
+      display: block;
+      transform: translateY(105%);
+      opacity: 0;
+      transition: transform 0.78s var(--ease-expo), opacity 0.6s ease;
+      transition-delay: var(--d, 0ms);
+    }
+
+    .tab-panel.is-active .mask-inner {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition:
+        opacity 0.65s var(--ease-expo),
+        transform 0.65s var(--ease-expo),
+        border-color 0.25s ease,
+        background-color 0.25s ease;
+      transition-delay: var(--d, 0ms);
+    }
+
+    .tab-panel.is-active .stagger-item {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
     /* Tab Panels */
     .tab-panel {
       display: none;
-      animation: tabFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .tab-panel.is-active {
       display: block;
-    }
-
-    @keyframes tabFadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Landing Hero */
@@ -323,14 +362,15 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.72rem 1.3rem;
+      padding: 0.72rem 1.35rem;
       border-radius: 10px;
       font-size: 0.9rem;
       font-weight: 600;
-      transition: all 0.22s ease;
+      transition: transform 0.32s var(--ease-expo), box-shadow 0.32s ease, border-color 0.25s ease, background-color 0.25s ease;
       border: 1px solid transparent;
       cursor: pointer;
       font-family: inherit;
+      will-change: transform;
     }
 
     .btn-primary {
@@ -340,8 +380,7 @@
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px -8px rgba(56, 189, 248, 0.6);
+      box-shadow: 0 16px 32px -8px rgba(56, 189, 248, 0.65);
     }
 
     .btn-secondary {
@@ -353,7 +392,6 @@
     .btn-secondary:hover {
       border-color: var(--border-accent);
       background: var(--card-hover);
-      transform: translateY(-2px);
     }
 
     /* Terminal Card */
@@ -365,12 +403,8 @@
       box-shadow: var(--shadow);
       overflow: hidden;
       font-family: 'JetBrains Mono', monospace;
-      transition: transform 0.3s ease, border-color 0.3s ease;
-    }
-
-    .terminal:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-accent);
+      transform-style: preserve-3d;
+      will-change: transform;
     }
 
     .term-bar {
@@ -452,28 +486,31 @@
       color: var(--muted);
       background: transparent;
       border: 1px solid var(--border);
-      padding: 0.42rem 0.8rem;
+      padding: 0.42rem 0.85rem;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.25s var(--ease-expo);
     }
 
     .back-link:hover {
       color: var(--text);
       border-color: var(--border-accent);
+      transform: translateX(-3px);
     }
 
-    /* Grids & Cards */
+    /* Grids & Interactive 3D Tilt Cards */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.25rem;
+      perspective: 1100px;
     }
 
     .exp-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 1.25rem;
+      perspective: 1100px;
     }
 
     .card {
@@ -483,15 +520,16 @@
       border-radius: 14px;
       padding: 1.45rem;
       box-shadow: var(--shadow);
-      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
       overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
 
     .card::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 65%);
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 65%);
       opacity: 0;
       transition: opacity 0.25s ease;
       pointer-events: none;
@@ -502,7 +540,6 @@
     .card:hover {
       border-color: var(--border-accent);
       background: var(--card-hover);
-      transform: translateY(-4px);
     }
 
     .card h3 {
@@ -533,6 +570,11 @@
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--tag-text);
+      transition: transform 0.22s var(--ease-expo);
+    }
+
+    .card:hover .tag {
+      transform: translateY(-1px);
     }
 
     .proj-link {
@@ -544,10 +586,10 @@
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--accent);
-      transition: transform 0.2s ease;
+      transition: transform 0.25s var(--ease-expo);
     }
 
-    .proj-link:hover { transform: translateX(3px); }
+    .proj-link:hover { transform: translateX(4px); }
 
     .exp-meta {
       position: relative;
@@ -595,7 +637,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .orb, .dot, .cursor, .tab-panel { animation: none; }
+      .orb, .dot, .cursor { animation: none; }
+      .mask-inner, .stagger-item { opacity: 1; transform: none; transition: none; }
+      .tab-glider { transition: none; }
     }
   </style>
 </head>
@@ -609,7 +653,8 @@
     <div class="nav-wrap">
       <a href="#home" class="brand" data-tab-target="home">varel<span>.mirzandi</span></a>
       <div class="nav-right">
-        <nav class="tab-nav" aria-label="Navigasi halaman portofolio">
+        <nav class="tab-nav" id="tabNav" aria-label="Navigasi halaman portofolio">
+          <div class="tab-glider" id="tabGlider" aria-hidden="true"></div>
           <button type="button" class="tab-btn is-active" data-tab-target="home">Home</button>
           <button type="button" class="tab-btn" data-tab-target="skills">Skills</button>
           <button type="button" class="tab-btn" data-tab-target="projects">Projects</button>
@@ -629,23 +674,25 @@
     <section id="panel-home" class="tab-panel is-active" aria-label="Landing Page">
       <div class="hero">
         <div>
-          <div class="status-badge">
-            <span class="dot"></span>
-            Available for Network &amp; SysAdmin Roles
+          <div class="stagger-item" style="--d: 40ms;">
+            <div class="status-badge">
+              <span class="dot"></span>
+              Available for Network &amp; SysAdmin Roles
+            </div>
           </div>
-          <h1>Varel Bambang Mirzandi</h1>
-          <p class="subtitle">D4 Computer Engineering Student @ PENS | Network Engineer &amp; Linux SysAdmin</p>
-          <p class="hero-desc">
+          <h1 class="mask-line"><span class="mask-inner" style="--d: 110ms;">Varel Bambang Mirzandi</span></h1>
+          <p class="subtitle mask-line"><span class="mask-inner" style="--d: 200ms;">D4 Computer Engineering Student @ PENS | Network Engineer &amp; Linux SysAdmin</span></p>
+          <p class="hero-desc stagger-item" style="--d: 270ms;">
             Berfokus pada arsitektur jaringan, administrasi server Linux, keamanan TLS &amp; reverse proxy, serta sistem telemetri IoT berbasis mikrokontroler. Berpengalaman membangun node jaringan ISP, mengelola infrastruktur web Linux, dan memegang sertifikasi MikroTik Certified Network Associate (MTCNA).
           </p>
-          <div class="cta-row">
-            <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="btn btn-primary">Explore GitHub</a>
-            <button type="button" class="btn btn-secondary" data-tab-target="projects">View Technical Labs</button>
-            <button type="button" class="btn btn-secondary" data-tab-target="contact">Contact</button>
+          <div class="cta-row stagger-item" style="--d: 350ms;">
+            <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="btn btn-primary magnetic">Explore GitHub</a>
+            <button type="button" class="btn btn-secondary magnetic" data-tab-target="projects">View Technical Labs</button>
+            <button type="button" class="btn btn-secondary magnetic" data-tab-target="contact">Contact</button>
           </div>
         </div>
 
-        <div class="terminal" aria-label="Linux lab healthcheck terminal preview">
+        <div class="terminal stagger-item tilt-card" style="--d: 220ms;" aria-label="Linux lab healthcheck terminal preview">
           <div class="term-bar">
             <div class="term-dots"><span></span><span></span><span></span></div>
             <div class="term-title">bmbngsh@desktop:~/linux-server-automation</div>
@@ -670,13 +717,13 @@
     <section id="panel-skills" class="tab-panel tab-section" aria-label="Skills">
       <div class="tab-header">
         <div>
-          <div class="sec-kicker">// Core Technical Stack</div>
-          <h2>Infrastruktur, Jaringan &amp; Sistem</h2>
+          <div class="sec-kicker stagger-item" style="--d: 30ms;">// Core Technical Stack</div>
+          <h2 class="mask-line"><span class="mask-inner" style="--d: 90ms;">Infrastruktur, Jaringan &amp; Sistem</span></h2>
         </div>
-        <button type="button" class="back-link" data-tab-target="home">&larr; Kembali ke Home</button>
+        <button type="button" class="back-link stagger-item" style="--d: 120ms;" data-tab-target="home">&larr; Kembali ke Home</button>
       </div>
       <div class="grid-3">
-        <div class="card">
+        <div class="card stagger-item tilt-card" style="--d: 140ms;">
           <h3>Network Engineering</h3>
           <p>Perancangan topologi routing, segmentasi VLAN, firewall filter, NAT, dan analisis trafik jaringan skala kampus maupun node ISP.</p>
           <div class="tags">
@@ -686,7 +733,7 @@
             <span class="tag">TCP/IP &amp; Subnetting</span>
           </div>
         </div>
-        <div class="card">
+        <div class="card stagger-item tilt-card" style="--d: 210ms;">
           <h3>Linux SysAdmin &amp; Web</h3>
           <p>Administrasi server Ubuntu, konfigurasi virtual host &amp; reverse proxy Nginx, manajemen daemon systemd, dan automasi Bash.</p>
           <div class="tags">
@@ -696,7 +743,7 @@
             <span class="tag">Systemd &amp; Bash</span>
           </div>
         </div>
-        <div class="card">
+        <div class="card stagger-item tilt-card" style="--d: 280ms;">
           <h3>Embedded &amp; IoT Telemetry</h3>
           <p>Akuisisi data sensor analog, pengondisian sinyal hardware, serta integrasi backend telemetri dan visualisasi web real-time.</p>
           <div class="tags">
@@ -713,13 +760,13 @@
     <section id="panel-projects" class="tab-panel tab-section" aria-label="Projects">
       <div class="tab-header">
         <div>
-          <div class="sec-kicker">// Featured Repositories</div>
-          <h2>Dokumentasi Lab &amp; Proyek Teknis</h2>
+          <div class="sec-kicker stagger-item" style="--d: 30ms;">// Featured Repositories</div>
+          <h2 class="mask-line"><span class="mask-inner" style="--d: 90ms;">Dokumentasi Lab &amp; Proyek Teknis</span></h2>
         </div>
-        <button type="button" class="back-link" data-tab-target="home">&larr; Kembali ke Home</button>
+        <button type="button" class="back-link stagger-item" style="--d: 120ms;" data-tab-target="home">&larr; Kembali ke Home</button>
       </div>
       <div class="grid-3">
-        <div class="card">
+        <div class="card stagger-item tilt-card" style="--d: 140ms;">
           <h3>Linux Server Automation</h3>
           <p>Konfigurasi multi-domain Nginx reverse proxy dengan HTTPS Local Root CA tepercaya, layanan daemon systemd, dan skrip Bash health-check.</p>
           <div class="tags">
@@ -731,7 +778,7 @@
           <a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank" rel="noopener" class="proj-link">Lihat Repository &rarr;</a>
         </div>
 
-        <div class="card">
+        <div class="card stagger-item tilt-card" style="--d: 210ms;">
           <h3>ESP32 + LM35 Telemetry</h3>
           <p>Sistem pemantauan suhu terdistribusi dengan penguat operasional, low-pass filter, API JSON Python, dan dashboard grafik real-time.</p>
           <div class="tags">
@@ -743,7 +790,7 @@
           <a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank" rel="noopener" class="proj-link">Lihat Repository &rarr;</a>
         </div>
 
-        <div class="card">
+        <div class="card stagger-item tilt-card" style="--d: 280ms;">
           <h3>Network Infrastructure Labs</h3>
           <p>Kumpulan konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.</p>
           <div class="tags">
@@ -761,18 +808,18 @@
     <section id="panel-credentials" class="tab-panel tab-section" aria-label="Credentials">
       <div class="tab-header">
         <div>
-          <div class="sec-kicker">// Background &amp; Certification</div>
-          <h2>Sertifikasi &amp; Pengalaman Praktis</h2>
+          <div class="sec-kicker stagger-item" style="--d: 30ms;">// Background &amp; Certification</div>
+          <h2 class="mask-line"><span class="mask-inner" style="--d: 90ms;">Sertifikasi &amp; Pengalaman Praktis</span></h2>
         </div>
-        <button type="button" class="back-link" data-tab-target="home">&larr; Kembali ke Home</button>
+        <button type="button" class="back-link stagger-item" style="--d: 120ms;" data-tab-target="home">&larr; Kembali ke Home</button>
       </div>
       <div class="exp-list">
-        <div class="card">
+        <div class="card stagger-item tilt-card" style="--d: 140ms;">
           <div class="exp-meta">CERTIFICATION • MIKROTIK</div>
           <h3>MikroTik Certified Network Associate (MTCNA)</h3>
           <p>Tersertifikasi resmi dalam manajemen RouterOS, routing statis, firewall filter/NAT, QoS bandwidth management, serta wireless &amp; tunneling.</p>
         </div>
-        <div class="card">
+        <div class="card stagger-item tilt-card" style="--d: 220ms;">
           <div class="exp-meta">ACADEMIC &amp; FIELD LABS • PENS</div>
           <h3>D4 Teknik Komputer — Politeknik Elektronika Negeri Surabaya</h3>
           <p>Aktif mengerjakan praktikum jaringan komputer, pemrosesan sinyal &amp; sistem, serta pengelolaan node jaringan ISP dan hosting web berbasis Linux.</p>
@@ -784,18 +831,18 @@
     <section id="panel-contact" class="tab-panel tab-section" aria-label="Contact">
       <div class="tab-header">
         <div>
-          <div class="sec-kicker">// Get In Touch</div>
-          <h2>Kontak &amp; Kolaborasi</h2>
+          <div class="sec-kicker stagger-item" style="--d: 30ms;">// Get In Touch</div>
+          <h2 class="mask-line"><span class="mask-inner" style="--d: 90ms;">Kontak &amp; Kolaborasi</span></h2>
         </div>
-        <button type="button" class="back-link" data-tab-target="home">&larr; Kembali ke Home</button>
+        <button type="button" class="back-link stagger-item" style="--d: 120ms;" data-tab-target="home">&larr; Kembali ke Home</button>
       </div>
-      <div class="contact-box">
+      <div class="contact-box stagger-item" style="--d: 150ms;">
         <div>
           <h3 style="font-size:1.25rem;margin-bottom:0.4rem;">Terbuka untuk Diskusi &amp; Peluang Kolaborasi</h3>
           <p style="color:var(--muted);font-size:0.92rem;max-width:52ch;">Tertarik berdiskusi seputar administrasi server Linux, infrastruktur jaringan, atau proyek IoT? Silakan kunjungi repositori dan profil GitHub saya.</p>
         </div>
         <div class="cta-row">
-          <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="btn btn-primary">GitHub @varelmirzandi</a>
+          <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="btn btn-primary magnetic">GitHub @varelmirzandi</a>
         </div>
       </div>
     </section>
@@ -807,21 +854,38 @@
   </footer>
 
   <script>
-    // Tab Switching Logic
     const validTabs = ['home', 'skills', 'projects', 'credentials', 'contact'];
     const tabButtons = document.querySelectorAll('.tab-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
+    const tabGlider = document.getElementById('tabGlider');
+
+    function moveGlider(activeBtn) {
+      if (!activeBtn || !tabGlider) return;
+      tabGlider.style.width = activeBtn.offsetWidth + 'px';
+      tabGlider.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+    }
 
     function activateTab(tabName, updateHash = true) {
       const target = validTabs.includes(tabName) ? tabName : 'home';
 
       tabPanels.forEach((panel) => {
-        panel.classList.toggle('is-active', panel.id === 'panel-' + target);
+        panel.classList.remove('is-active');
       });
 
+      let activeBtn = null;
       tabButtons.forEach((btn) => {
-        btn.classList.toggle('is-active', btn.dataset.tabTarget === target);
+        const match = btn.dataset.tabTarget === target;
+        btn.classList.toggle('is-active', match);
+        if (match) activeBtn = btn;
       });
+
+      moveGlider(activeBtn);
+
+      const nextPanel = document.getElementById('panel-' + target);
+      if (nextPanel) {
+        void nextPanel.offsetWidth;
+        nextPanel.classList.add('is-active');
+      }
 
       if (updateHash) {
         const nextHash = target === 'home' ? '#home' : '#' + target;
@@ -847,9 +911,16 @@
       activateTab(hashTab || 'home', false);
     });
 
+    window.addEventListener('resize', () => {
+      const currentActive = document.querySelector('.tab-btn.is-active');
+      moveGlider(currentActive);
+    });
+
     const initialHash = window.location.hash.replace(/^#/, '');
     if (validTabs.includes(initialHash) && initialHash !== 'home') {
       activateTab(initialHash, false);
+    } else {
+      requestAnimationFrame(() => moveGlider(document.querySelector('.tab-btn.is-active')));
     }
 
     // Theme Toggle
@@ -874,12 +945,38 @@
       syncThemeButton();
     });
 
-    // Card Spotlight Effect
-    document.querySelectorAll('.card').forEach((card) => {
+    // 3D Tilt & Spotlight on Cards
+    document.querySelectorAll('.tilt-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+
+        const rotateY = ((x / rect.width) - 0.5) * 6;
+        const rotateX = ((y / rect.height) - 0.5) * -6;
+        card.style.transition = 'border-color 0.25s ease, background-color 0.25s ease';
+        card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.transition = 'transform 0.5s var(--ease-expo), border-color 0.25s ease, background-color 0.25s ease';
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // Magnetic Buttons
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      });
+
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = 'translate(0px, 0px)';
       });
     });
   </script>
