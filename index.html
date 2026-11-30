@@ -248,6 +248,28 @@
       padding: 0 1.5rem;
     }
 
+
+    @keyframes subCardEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .subpanel.is-animating .card {
+      opacity: 0;
+      animation: subCardEnter 0.72s var(--spring) var(--sub-delay, 0ms) both;
+    }
+
+    .project-card.is-filter-animating {
+      opacity: 0;
+      animation: subCardEnter 0.65s var(--spring) var(--sub-delay, 0ms) both;
+    }
+
     /* Framer-Motion-like Motion Primitives */
     .tab-panel { display: none; }
     .tab-panel.is-active { display: block; }
@@ -1365,14 +1387,34 @@
     const subpanels = document.querySelectorAll('.subpanel');
     const projectFiltersEl = document.getElementById('projectFilters');
 
+    function animateSubpanelCards(panel) {
+      if (!panel) return;
+      const cards = Array.from(panel.querySelectorAll('.card:not(.is-filtered-out)'));
+      panel.classList.remove('is-animating');
+      cards.forEach((c, idx) => {
+        c.style.setProperty('--sub-delay', (idx * 95) + 'ms');
+        c.style.animation = '';
+      });
+      void panel.offsetWidth;
+      requestAnimationFrame(() => {
+        panel.classList.add('is-animating');
+      });
+    }
+
     subtabButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const sub = btn.dataset.subtab;
         subtabButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
-        subpanels.forEach((sp) => sp.classList.toggle('is-active', sp.id === 'subpanel-' + sub));
+        subpanels.forEach((sp) => {
+          const match = sp.id === 'subpanel-' + sub;
+          sp.classList.toggle('is-active', match);
+          if (!match) sp.classList.remove('is-animating');
+        });
         if (projectFiltersEl) {
           projectFiltersEl.style.display = sub === 'projects' ? 'flex' : 'none';
         }
+        const activePanel = document.getElementById('subpanel-' + sub);
+        animateSubpanelCards(activePanel);
       });
     });
 
@@ -1385,14 +1427,26 @@
         const selected = pill.dataset.filter;
         filterPills.forEach((p) => p.classList.toggle('is-active', p === pill));
 
+        let visibleIdx = 0;
         projectCards.forEach((card) => {
           const match = selected === 'all' || card.dataset.category === selected;
           card.classList.toggle('is-filtered-out', !match);
+          card.classList.remove('is-filter-animating');
+          card.style.animation = '';
+          card.style.transform = '';
           if (match) {
-            card.style.animation = 'none';
-            card.style.opacity = '1';
-            card.style.transform = '';
+            card.style.setProperty('--sub-delay', (visibleIdx * 95) + 'ms');
+            visibleIdx += 1;
           }
+        });
+
+        void document.body.offsetWidth;
+        requestAnimationFrame(() => {
+          projectCards.forEach((card) => {
+            if (!card.classList.contains('is-filtered-out')) {
+              card.classList.add('is-filter-animating');
+            }
+          });
         });
       });
     });
