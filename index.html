@@ -77,14 +77,21 @@
         <div class="hero-visual anim" style="--stagger: 300ms;">
           <div class="visual-banner">
             <svg viewBox="0 0 420 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="14" y="20" width="110" height="44" rx="10" class="svg-node-1-fill svg-node-1-stroke" stroke-width="1.6"/>
-              <text x="69" y="46" class="svg-node-1-text" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Nginx TLS</text>
+              <g class="svg-node-float">
+                <rect x="14" y="20" width="110" height="44" rx="10" class="svg-node-1-fill svg-node-1-stroke" stroke-width="1.6"/>
+                <text x="69" y="46" class="svg-node-1-text" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Nginx TLS</text>
+              </g>
               <path d="M124 42 H164" class="svg-node-2-stroke flow-dash" stroke-width="2.2" stroke-dasharray="6 6"/>
-              <rect x="164" y="20" width="110" height="44" rx="10" class="svg-node-2-fill svg-node-2-stroke" stroke-width="1.6"/>
-              <text x="219" y="46" class="svg-node-2-text" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Systemd API</text>
+              <g class="svg-node-float-delay">
+                <rect x="164" y="20" width="110" height="44" rx="10" class="svg-node-2-fill svg-node-2-stroke" stroke-width="1.6"/>
+                <text x="219" y="46" class="svg-node-2-text" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Systemd API</text>
+              </g>
               <path d="M274 42 H314" class="svg-node-3-stroke flow-dash" stroke-width="2.2" stroke-dasharray="6 6"/>
-              <rect x="314" y="20" width="92" height="44" rx="10" class="svg-node-3-fill svg-node-3-stroke" stroke-width="1.6"/>
-              <text x="360" y="46" class="svg-node-3-text" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">RouterOS</text>
+              <g class="svg-node-float">
+                <rect x="314" y="20" width="92" height="44" rx="10" class="svg-node-3-fill svg-node-3-stroke" stroke-width="1.6"/>
+                <text x="360" y="46" class="svg-node-3-text" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">RouterOS</text>
+              </g>
+              <circle cx="394" cy="24" r="4" fill="#38bdf8" class="svg-pulse-ring"/>
               <path d="M24 112 Q 95 76, 165 104 T 305 92 T 396 106" class="svg-node-3-stroke wave-pulse" stroke-width="2.4" fill="none"/>
             </svg>
           </div>
@@ -168,7 +175,8 @@
                 <rect x="28" y="28" width="264" height="84" rx="10" fill="rgba(15,23,42,0.88)" stroke="#818cf8" stroke-width="1.5"/>
                 <circle cx="46" cy="44" r="4" fill="#ef4444"/><circle cx="60" cy="44" r="4" fill="#f59e0b"/><circle cx="74" cy="44" r="4" fill="#10b981"/>
                 <text x="44" y="72" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11">$ systemctl status nginx</text>
-                <text x="44" y="92" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="11">Active: active (running) • TLS OK</text>
+                <text x="44" y="92" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="11">Active: active (running)</text>
+                <rect x="196" y="83" width="7" height="11" fill="#38bdf8" class="svg-blink-block"/>
               </svg>
             </div>
             <h3>Linux Server Automation</h3>
@@ -185,8 +193,11 @@
           <div class="glass-card anim" style="--stagger: 380ms;">
             <div class="project-thumb" style="background:linear-gradient(135deg,#0f172a,#164e63);">
               <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M24 98 Q 74 96, 114 54 T 204 62 T 296 42" stroke="#38bdf8" stroke-width="3" fill="none"/>
-                <circle cx="114" cy="54" r="5" fill="#38bdf8"/><circle cx="204" cy="62" r="5" fill="#a855f7"/>
+                <path d="M24 98 Q 74 96, 114 54 T 204 62 T 296 42" stroke="#38bdf8" stroke-width="3" fill="none" class="wave-pulse"/>
+                <circle cx="114" cy="54" r="5" fill="#38bdf8"/>
+                <circle cx="114" cy="54" r="5" stroke="#38bdf8" stroke-width="2" class="svg-pulse-ring"/>
+                <circle cx="204" cy="62" r="5" fill="#a855f7"/>
+                <circle cx="204" cy="62" r="5" stroke="#c084fc" stroke-width="2" class="svg-pulse-ring"/>
                 <text x="28" y="32" fill="#e0f2fe" font-family="JetBrains Mono, monospace" font-size="11">LM35 + Op-Amp + LPF • /api/telemetry</text>
               </svg>
             </div>
@@ -204,14 +215,20 @@
           <div class="glass-card anim" style="--stagger: 480ms;">
             <div class="project-thumb" style="background:linear-gradient(135deg,#2e1065,#3b0764);">
               <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="72" cy="70" r="22" fill="rgba(168,85,247,0.28)" stroke="#c084fc" stroke-width="1.5"/>
-                <circle cx="160" cy="44" r="20" fill="rgba(99,102,241,0.28)" stroke="#818cf8" stroke-width="1.5"/>
-                <circle cx="160" cy="98" r="20" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.5"/>
-                <circle cx="248" cy="70" r="22" fill="rgba(168,85,247,0.28)" stroke="#c084fc" stroke-width="1.5"/>
-                <line x1="93" y1="62" x2="141" y2="48" stroke="#e9d5ff" stroke-width="1.5"/>
-                <line x1="93" y1="78" x2="141" y2="92" stroke="#e9d5ff" stroke-width="1.5"/>
-                <line x1="179" y1="48" x2="227" y2="62" stroke="#e9d5ff" stroke-width="1.5"/>
-                <line x1="179" y1="92" x2="227" y2="78" stroke="#e9d5ff" stroke-width="1.5"/>
+                <line x1="93" y1="62" x2="141" y2="48" stroke="#e9d5ff" stroke-width="1.6" stroke-dasharray="5 5" class="flow-dash"/>
+                <line x1="93" y1="78" x2="141" y2="92" stroke="#e9d5ff" stroke-width="1.6" stroke-dasharray="5 5" class="flow-dash"/>
+                <line x1="179" y1="48" x2="227" y2="62" stroke="#e9d5ff" stroke-width="1.6" stroke-dasharray="5 5" class="flow-dash"/>
+                <line x1="179" y1="92" x2="227" y2="78" stroke="#e9d5ff" stroke-width="1.6" stroke-dasharray="5 5" class="flow-dash"/>
+                <g class="svg-node-float">
+                  <circle cx="72" cy="70" r="22" fill="rgba(168,85,247,0.28)" stroke="#c084fc" stroke-width="1.5"/>
+                </g>
+                <g class="svg-node-float-delay">
+                  <circle cx="160" cy="44" r="20" fill="rgba(99,102,241,0.28)" stroke="#818cf8" stroke-width="1.5"/>
+                  <circle cx="160" cy="98" r="20" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.5"/>
+                </g>
+                <g class="svg-node-float">
+                  <circle cx="248" cy="70" r="22" fill="rgba(168,85,247,0.28)" stroke="#c084fc" stroke-width="1.5"/>
+                </g>
               </svg>
             </div>
             <h3>Network Infrastructure Labs</h3>
@@ -231,9 +248,9 @@
       <div id="pane-certificates" class="showcase-pane">
         <div class="cards-3">
           <div class="glass-card" style="--stagger: 60ms;">
-            <div class="project-thumb" style="background:linear-gradient(135deg,#1e1b4b,#4c1d95);">
-              <div style="text-align:center;">
-                <div class="float-badge" style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#c4b5fd;">OFFICIAL CREDENTIAL</div>
+            <div class="project-thumb cert-shine-bar" style="background:linear-gradient(135deg,#1e1b4b,#4c1d95);">
+              <div class="float-badge" style="text-align:center;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#c4b5fd;">OFFICIAL CREDENTIAL</div>
                 <div style="font-size:1.5rem;font-weight:800;margin-top:0.2rem;color:#ffffff;">MTCNA</div>
               </div>
             </div>
@@ -242,8 +259,8 @@
           </div>
 
           <div class="glass-card" style="--stagger: 160ms;">
-            <div class="project-thumb" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);">
-              <div style="text-align:center;">
+            <div class="project-thumb cert-shine-bar" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);">
+              <div class="float-badge" style="text-align:center;">
                 <div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#93c5fd;">PENS PRACTICUM</div>
                 <div style="font-size:1.3rem;font-weight:800;margin-top:0.2rem;color:#ffffff;">Routing, ACL &amp; NAT</div>
               </div>
@@ -253,8 +270,8 @@
           </div>
 
           <div class="glass-card" style="--stagger: 260ms;">
-            <div class="project-thumb" style="background:linear-gradient(135deg,#042f2e,#115e59);">
-              <div style="text-align:center;">
+            <div class="project-thumb cert-shine-bar" style="background:linear-gradient(135deg,#042f2e,#115e59);">
+              <div class="float-badge" style="text-align:center;">
                 <div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#5eead4;">EMBEDDED &amp; SIGNALS</div>
                 <div style="font-size:1.3rem;font-weight:800;margin-top:0.2rem;color:#ffffff;">IoT Telemetry Systems</div>
               </div>

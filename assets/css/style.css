@@ -498,20 +498,66 @@ main {
 
 .svg-line-stroke { stroke: var(--svg-line); }
 
-.flow-dash { animation: packetFlow 1.6s linear infinite; }
+/* SVG Illustration Animations */
+.flow-dash { animation: packetFlow 1.5s linear infinite; }
 
 @keyframes packetFlow {
   to { stroke-dashoffset: -16; }
 }
 
 .wave-pulse {
-  stroke-dasharray: 260;
-  stroke-dashoffset: 260;
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
   animation: waveDraw 3.4s var(--ease-smooth) infinite alternate;
 }
 
 @keyframes waveDraw {
   to { stroke-dashoffset: 0; }
+}
+
+.svg-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svgPing 2.4s ease-out infinite;
+}
+
+@keyframes svgPing {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.svg-blink-block {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+.svg-node-float {
+  animation: floatGentle 3.2s ease-in-out infinite;
+}
+
+.svg-node-float-delay {
+  animation: floatGentle 3.2s ease-in-out 1.1s infinite;
+}
+
+.cert-shine-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.cert-shine-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: skewX(-20deg);
+  animation: certSweep 4.2s ease-in-out infinite;
+}
+
+@keyframes certSweep {
+  0%, 65% { left: -100%; }
+  100% { left: 150%; }
 }
 
 .console-box {
@@ -728,9 +774,7 @@ main {
   transition: transform 0.3s var(--ease-spring);
 }
 
-.glass-card:hover .card-tag {
-  transform: translateY(-2px);
-}
+.glass-card:hover .card-tag { transform: translateY(-2px); }
 
 [data-theme="light"] .card-tag {
   color: #3730a3;
