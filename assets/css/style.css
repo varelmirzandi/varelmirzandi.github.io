@@ -982,10 +982,20 @@ footer {
 }
 
 .profile-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
   object-fit: cover;
-  border: 1px solid var(--border-glow);
+  background: #f8fafc;
+  padding: 2px;
+  border: 2px solid rgba(168, 85, 247, 0.72);
+  box-shadow: 0 0 24px -4px rgba(168, 85, 247, 0.65);
+  flex-shrink: 0;
   animation: floatGentle 3.6s ease-in-out infinite;
+}
+
+[data-theme="light"] .profile-avatar {
+  background: #ffffff;
+  border-color: var(--border-glow);
+  box-shadow: 0 10px 22px -10px rgba(79, 70, 229, 0.35);
 }
