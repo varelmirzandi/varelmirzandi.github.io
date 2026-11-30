@@ -4,7 +4,7 @@
   const pagePanels = document.querySelectorAll('.page-panel');
   const navGlider = document.getElementById('navGlider');
 
-  // 1. Rotating Typewriter Role (Khas Portofolio_V5)
+  // 1. Rotating Typewriter Role
   const roles = [
     'Network Engineer & Linux SysAdmin',
     'MikroTik MTCNA Certified Engineer',
@@ -104,7 +104,7 @@
     });
   }
 
-  // 3. Portfolio Showcase Sub-tabs (Projects / Certificates / Tech Stack)
+  // 3. Portfolio Showcase Sub-tabs
   const showcaseTabs = document.querySelectorAll('.showcase-tab');
   const showcasePanes = document.querySelectorAll('.showcase-pane');
 
@@ -287,7 +287,43 @@
     t2 = setTimeout(() => swipeEl.classList.remove('is-active'), 1150);
   });
 
-  // 7. Dynamic Copyright Year
+  // 7. Cursor Spotlight on Glass Cards
+  document.querySelectorAll('.glass-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  // 8. Subtle 3D Tilt on Hero Visual
+  const heroVisual = document.querySelector('.hero-visual');
+  if (heroVisual) {
+    heroVisual.addEventListener('pointermove', (e) => {
+      const rect = heroVisual.getBoundingClientRect();
+      const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
+      const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -7;
+      heroVisual.style.transform = `perspective(950px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+    });
+    heroVisual.addEventListener('pointerleave', () => {
+      heroVisual.style.transform = 'perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    });
+  }
+
+  // 9. Magnetic Pull on Primary CTA Buttons
+  document.querySelectorAll('.btn-grad').forEach((btn) => {
+    btn.addEventListener('pointermove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
+      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+      btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(1.02)`;
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.transform = '';
+    });
+  });
+
+  // 10. Dynamic Copyright Year
   const yrEl = document.getElementById('copyYear');
   if (yrEl) yrEl.textContent = String(new Date().getFullYear());
 })();
