@@ -14,6 +14,9 @@
   --accent-3: #38bdf8;
   --grad: linear-gradient(135deg, #6366f1 0%, #a855f7 52%, #38bdf8 100%);
   --nav-bg: rgba(4, 3, 18, 0.84);
+  --canvas-bg: #070c1c;
+  --canvas-grid: rgba(148, 163, 184, 0.08);
+  --canvas-text: #cbd5e1;
   --shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.82);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --spring: cubic-bezier(0.22, 1.18, 0.36, 1);
@@ -34,6 +37,9 @@
   --accent-3: #0369a1;
   --grad: linear-gradient(135deg, #4338ca 0%, #7e22ce 55%, #0369a1 100%);
   --nav-bg: rgba(248, 250, 252, 0.9);
+  --canvas-bg: #eef2ff;
+  --canvas-grid: rgba(79, 70, 229, 0.09);
+  --canvas-text: #1e293b;
   --shadow: 0 20px 44px -20px rgba(15, 23, 42, 0.14);
 }
 
@@ -141,12 +147,13 @@ header {
 }
 
 .brand-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--media-bg);
-  border: 1.5px solid var(--border-active);
-  padding: 3px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 2px solid var(--accent-2);
+  box-shadow: 0 0 18px -4px rgba(168, 85, 247, 0.65);
+  padding: 2px;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
@@ -158,7 +165,7 @@ header {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 6px;
+  border-radius: 7px;
 }
 
 .nav-right {
@@ -917,9 +924,10 @@ section.sec { padding: 3.6rem 0; }
   height: 270px;
   border-radius: 14px;
   border: 1px solid var(--border-active);
-  background: #070c1c;
+  background: var(--canvas-bg);
   display: block;
   touch-action: none;
+  transition: background-color 0.35s var(--ease);
 }
 
 .arcade-hint {

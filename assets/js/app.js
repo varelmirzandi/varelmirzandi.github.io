@@ -208,27 +208,68 @@
   const catcher = { x: 450, y: 235, w: 112, h: 20, speed: 7.5 };
   let drops = [];
 
-  function drawIdleScene() {
-    if (!ctx || !canvas) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.14)';
-    ctx.font = '600 16px "JetBrains Mono", monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('NODE: Nginx + RouterOS Ready • Catch [200] & [TLS], Avoid [ERR]', canvas.width / 2, canvas.height / 2 - 8);
-    drawCatcher();
+  function getThemePalette() {
+    const styles = getComputedStyle(document.documentElement);
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    return {
+      isLight,
+      bg: styles.getPropertyValue('--canvas-bg').trim() || (isLight ? '#eef2ff' : '#070c1c'),
+      grid: styles.getPropertyValue('--canvas-grid').trim() || 'rgba(148, 163, 184, 0.08)',
+      text: styles.getPropertyValue('--canvas-text').trim() || (isLight ? '#1e293b' : '#cbd5e1'),
+      nodeFill: isLight ? '#4f46e5' : '#6366f1',
+      nodeStroke: isLight ? '#0284c7' : '#38bdf8',
+      goodFill: isLight ? 'rgba(5, 150, 105, 0.16)' : 'rgba(16, 185, 129, 0.22)',
+      goodStroke: isLight ? '#059669' : '#34d399',
+      goodText: isLight ? '#065f46' : '#a7f3d0',
+      badFill: isLight ? 'rgba(220, 38, 38, 0.15)' : 'rgba(239, 68, 68, 0.22)',
+      badStroke: isLight ? '#dc2626' : '#f87171',
+      badText: isLight ? '#991b1b' : '#fca5a5'
+    };
   }
 
-  function drawCatcher() {
+  function paintCanvasBackdrop(pal) {
+    if (!ctx || !canvas) return;
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = pal.grid;
+    ctx.lineWidth = 1;
+    const step = 36;
+    for (let x = 0; x <= canvas.width; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, canvas.height);
+      ctx.stroke();
+    }
+    for (let y = 0; y <= canvas.height; y += step) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(canvas.width, y);
+      ctx.stroke();
+    }
+  }
+
+  function drawIdleScene() {
+    if (!ctx || !canvas) return;
+    const pal = getThemePalette();
+    paintCanvasBackdrop(pal);
+    ctx.fillStyle = pal.text;
+    ctx.font = '600 15px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('NODE: Nginx + RouterOS Ready • Catch [200] & [TLS], Avoid [ERR]', canvas.width / 2, canvas.height / 2 - 12);
+    drawCatcher(pal);
+  }
+
+  function drawCatcher(pal = getThemePalette()) {
     if (!ctx) return;
     ctx.save();
-    ctx.fillStyle = '#6366f1';
+    ctx.fillStyle = pal.nodeFill;
     ctx.beginPath();
     ctx.roundRect(catcher.x - catcher.w / 2, catcher.y, catcher.w, catcher.h, 8);
     ctx.fill();
-    ctx.strokeStyle = '#38bdf8';
+    ctx.strokeStyle = pal.nodeStroke;
     ctx.lineWidth = 2;
     ctx.stroke();
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#ffffff';
     ctx.font = '700 11px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('GATEWAY NODE', catcher.x, catcher.y + 14);
@@ -254,7 +295,8 @@
 
   function updateGame() {
     if (!running || !ctx || !canvas) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const pal = getThemePalette();
+    paintCanvasBackdrop(pal);
 
     if (keys.left) catcher.x -= catcher.speed;
     if (keys.right) catcher.x += catcher.speed;
@@ -308,12 +350,12 @@
       ctx.save();
       ctx.beginPath();
       ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fillStyle = d.bad ? 'rgba(239, 68, 68, 0.22)' : 'rgba(16, 185, 129, 0.2)';
+      ctx.fillStyle = d.bad ? pal.badFill : pal.goodFill;
       ctx.fill();
       ctx.lineWidth = 1.8;
-      ctx.strokeStyle = d.bad ? '#f87171' : '#34d399';
+      ctx.strokeStyle = d.bad ? pal.badStroke : pal.goodStroke;
       ctx.stroke();
-      ctx.fillStyle = d.bad ? '#fca5a5' : '#a7f3d0';
+      ctx.fillStyle = d.bad ? pal.badText : pal.goodText;
       ctx.font = '700 9px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(d.label, d.x, d.y + 3);
@@ -532,6 +574,7 @@
     htmlEl.setAttribute('data-theme', next);
     localStorage.setItem('portfolio-theme', next);
     syncThemeText();
+    if (!running) drawIdleScene();
     document.body.classList.remove('theme-flash');
     void document.body.offsetWidth;
     document.body.classList.add('theme-flash');
