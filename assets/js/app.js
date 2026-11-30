@@ -34,8 +34,16 @@
   }
   tickRole();
 
-  // Scroll Reveal
+  // Staggered Directional Scroll Reveal
   const reveals = document.querySelectorAll('.reveal');
+  reveals.forEach((el) => {
+    const parentGrid = el.parentElement;
+    if (parentGrid && (parentGrid.classList.contains('grid-3') || parentGrid.classList.contains('stats-row'))) {
+      const idx = Array.from(parentGrid.children).indexOf(el);
+      el.style.setProperty('--delay', (idx * 105) + 'ms');
+    }
+  });
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (en.isIntersecting) {
@@ -43,30 +51,57 @@
         io.unobserve(en.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
   reveals.forEach((el) => io.observe(el));
 
-  // Active Nav Link on Scroll
+  // Scroll Progress Bar + Subtle Orb & Avatar Parallax
+  const progressBar = document.getElementById('scrollProgress');
+  const orbLeft = document.querySelector('.orb-left');
+  const orbRight = document.querySelector('.orb-right');
+  const avatarCard = document.querySelector('.avatar-card');
   const sections = ['home', 'about', 'portfolio', 'contact'].map((id) => document.getElementById(id));
   const navLinks = document.querySelectorAll('.nav-link');
 
-  function syncNav() {
-    const pos = window.scrollY + 180;
+  function onScroll() {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
+    if (progressBar) progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+
+    const y = window.scrollY;
+    if (orbLeft) orbLeft.style.transform = `translate3d(${(y * 0.03).toFixed(1)}px, ${(y * 0.08).toFixed(1)}px, 0)`;
+    if (orbRight) orbRight.style.transform = `translate3d(${(-y * 0.04).toFixed(1)}px, ${(y * 0.06).toFixed(1)}px, 0)`;
+    if (avatarCard) {
+      const shift = Math.max(-16, Math.min(16, (y - 320) * -0.04));
+      avatarCard.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+    }
+
+    const pos = y + 180;
     let activeId = 'home';
     sections.forEach((sec) => {
       if (sec && sec.offsetTop <= pos) activeId = sec.id;
     });
     navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + activeId));
   }
-  window.addEventListener('scroll', syncNav, { passive: true });
-  syncNav();
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   // Showcase Sub-tabs
   document.querySelectorAll('.subtab').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.pane;
       document.querySelectorAll('.subtab').forEach((b) => b.classList.toggle('is-active', b === btn));
-      document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('is-active', p.id === 'pane-' + target));
+      document.querySelectorAll('.pane').forEach((p) => {
+        const match = p.id === 'pane-' + target;
+        p.classList.toggle('is-active', match);
+        if (match) {
+          p.querySelectorAll('.card').forEach((c) => {
+            c.style.animation = 'none';
+            void c.offsetWidth;
+            c.style.animation = '';
+          });
+        }
+      });
     });
   });
 
