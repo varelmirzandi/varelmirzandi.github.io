@@ -517,10 +517,9 @@
     showToast('Pesan berhasil dikirim!');
   });
 
-  // Theme Toggle with Bottom-Left -> Top-Right Swipe
+  // Theme Toggle (Instant & Smooth Without Blocking Scroll)
   const htmlEl = document.documentElement;
   const tBtn = document.getElementById('themeToggle');
-  const swipe = document.getElementById('themeSwipe');
 
   function syncThemeText() {
     const light = htmlEl.getAttribute('data-theme') === 'light';
@@ -530,16 +529,13 @@
 
   tBtn.addEventListener('click', () => {
     const next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    swipe.style.setProperty('--swipe-bg', next === 'light' ? '#f8fafc' : '#050814');
-    swipe.classList.remove('is-active');
-    void swipe.offsetWidth;
-    swipe.classList.add('is-active');
-    setTimeout(() => {
-      htmlEl.setAttribute('data-theme', next);
-      localStorage.setItem('portfolio-theme', next);
-      syncThemeText();
-    }, 380);
-    setTimeout(() => swipe.classList.remove('is-active'), 1100);
+    htmlEl.setAttribute('data-theme', next);
+    localStorage.setItem('portfolio-theme', next);
+    syncThemeText();
+    document.body.classList.remove('theme-flash');
+    void document.body.offsetWidth;
+    document.body.classList.add('theme-flash');
+    setTimeout(() => document.body.classList.remove('theme-flash'), 380);
   });
 
   const yr = document.getElementById('yr');
