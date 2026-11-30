@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Varel Bambang Mirzandi — Network Engineer & Linux SysAdmin</title>
+  <title>Varel Bambang Mirzandi — Network & Linux Systems Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
   <link rel="icon" type="image/png" href="assets/img/favicon-vm.png" />
-  <link rel="shortcut icon" type="image/png" href="assets/img/favicon-vm.png" />
-<link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
   <script>
     (function () {
       const saved = localStorage.getItem('portfolio-theme');
@@ -20,375 +18,319 @@
   </script>
 </head>
 <body>
+  <!-- Welcome Screen -->
+  <div class="welcome-splash" id="welcomeSplash">
+    <div class="welcome-icons">
+      <span class="w-icon-pill">&lt;/&gt;</span>
+      <span class="w-icon-pill">VM</span>
+      <span class="w-icon-pill">NET</span>
+    </div>
+    <div class="welcome-title">Welcome To My<br/>Portfolio Website</div>
+    <div class="welcome-domain">varelmirzandi</div>
+  </div>
+
   <div class="theme-swipe" id="themeSwipe" aria-hidden="true"></div>
 
-  <div class="bg-canvas" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
   </div>
 
   <header>
-    <div class="nav-inner">
-      <a href="#home" class="logo" data-page="home" style="display:inline-flex;align-items:center;gap:0.6rem;"><span class="nav-logo-frame"><img src="assets/img/favicon-vm.png" alt="VM" /></span><span>VarelMirzandi</span></a>
-      <div class="nav-controls">
-        <nav class="nav-tabs" aria-label="Navigasi utama">
-          <div class="nav-glider" id="navGlider" aria-hidden="true"></div>
-          <button type="button" class="nav-tab is-active" data-page="home">Home</button>
-          <button type="button" class="nav-tab" data-page="about">About</button>
-          <button type="button" class="nav-tab" data-page="portfolio">Portfolio</button>
-          <button type="button" class="nav-tab" data-page="contact">Contact</button>
+    <div class="nav-wrap">
+      <a href="#home" class="brand-link">
+        <span class="brand-badge"><img src="assets/img/favicon-vm.png" alt="VM" /></span>
+        <span>VarelMirzandi</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Navigasi bagian">
+          <a href="#home" class="nav-item is-active">Home</a>
+          <a href="#about" class="nav-item">About</a>
+          <a href="#portfolio" class="nav-item">Portfolio</a>
+          <a href="#contact" class="nav-item">Contact</a>
         </nav>
-        <button type="button" class="theme-toggle" id="themeBtn">
-          <span id="themeIcon">☀</span>
-          <span id="themeText">Light</span>
-        </button>
+        <button type="button" class="theme-btn" id="themeToggle">☀ Light</button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main class="container">
     <!-- HOME -->
-    <section id="page-home" class="page-panel is-active">
-      <div class="hero">
-        <div>
-          <div class="anim" style="--stagger: 60ms;">
-            <div class="glow-badge float-badge">✦ Ready to Innovate</div>
-          </div>
-          <h1 class="hero-title anim" style="--stagger: 160ms;">
-            Network &amp;<br/><span class="grad">SysAdmin Engineer</span>
-          </h1>
-          <div class="typewriter-row anim" style="--stagger: 260ms;">
-            <span id="typewriterRole"></span><span class="type-cursor"></span>
-          </div>
-          <p class="hero-desc anim" style="--stagger: 360ms;">
-            Membangun infrastruktur jaringan yang andal, administrasi server Linux berbasis Nginx reverse proxy &amp; TLS, serta sistem telemetri IoT terintegrasi.
-          </p>
-          <div class="tech-chips anim" style="--stagger: 450ms;">
-            <span class="chip">MikroTik MTCNA</span>
-            <span class="chip">Ubuntu &amp; Nginx</span>
-            <span class="chip">Systemd &amp; Bash</span>
-            <span class="chip">ESP32 + LM35</span>
-          </div>
-          <div class="cta-group anim" style="--stagger: 540ms;">
-            <button type="button" class="btn btn-grad" data-page="portfolio">Projects ↗</button>
-            <button type="button" class="btn btn-glass" data-page="contact">Contact ✉</button>
-          </div>
+    <section id="home" class="hero">
+      <div class="reveal is-visible">
+        <div class="hero-pill">✦ Ready to Innovate</div>
+        <h1>
+          Network &amp; Linux
+          <span class="line-2">Engineer</span>
+        </h1>
+        <div class="hero-role"><span id="roleType"></span><span>|</span></div>
+        <p class="hero-desc">
+          Membangun infrastruktur jaringan yang inovatif, fungsional, dan andal—mencakup administrasi server Linux, Nginx reverse proxy &amp; TLS, serta telemetri IoT.
+        </p>
+        <div class="stack-badges">
+          <span class="s-badge">MikroTik MTCNA</span>
+          <span class="s-badge">Ubuntu &amp; Nginx</span>
+          <span class="s-badge">Systemd &amp; Bash</span>
+          <span class="s-badge">ESP32 + LM35</span>
         </div>
+        <div class="btn-row">
+          <a href="#portfolio" class="btn btn-primary">Projects ↗</a>
+          <a href="#contact" class="btn btn-outline">Contact ✉</a>
+        </div>
+        <div class="social-row">
+          <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="soc-btn" title="GitHub">GH</a>
+          <a href="https://varelmirzandi.github.io" target="_blank" rel="noopener" class="soc-btn" title="GitHub Pages">WEB</a>
+        </div>
+      </div>
 
-        <div class="hero-visual anim" style="--stagger: 300ms;">
-          <div class="visual-banner">
-            <svg viewBox="0 0 420 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <g class="svg-node-float">
-                <rect x="14" y="20" width="110" height="44" rx="10" class="svg-node-1-fill svg-node-1-stroke" stroke-width="1.6"/>
-                <text x="69" y="46" class="svg-node-1-text" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Nginx TLS</text>
-              </g>
-              <path d="M124 42 H164" class="svg-node-2-stroke flow-dash" stroke-width="2.2" stroke-dasharray="6 6"/>
-              <g class="svg-node-float-delay">
-                <rect x="164" y="20" width="110" height="44" rx="10" class="svg-node-2-fill svg-node-2-stroke" stroke-width="1.6"/>
-                <text x="219" y="46" class="svg-node-2-text" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Systemd API</text>
-              </g>
-              <path d="M274 42 H314" class="svg-node-3-stroke flow-dash" stroke-width="2.2" stroke-dasharray="6 6"/>
-              <g class="svg-node-float">
-                <rect x="314" y="20" width="92" height="44" rx="10" class="svg-node-3-fill svg-node-3-stroke" stroke-width="1.6"/>
-                <text x="360" y="46" class="svg-node-3-text" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">RouterOS</text>
-              </g>
-              <circle cx="394" cy="24" r="4" fill="#38bdf8" class="svg-pulse-ring"/>
-              <path d="M24 112 Q 95 76, 165 104 T 305 92 T 396 106" class="svg-node-3-stroke wave-pulse" stroke-width="2.4" fill="none"/>
-            </svg>
-          </div>
-          <div class="console-box">
-            <div><span class="c-green">$</span> ./scripts/lab-healthcheck.sh</div>
-            <div><span class="c-purple">[OK]</span> nginx.service &amp; iot-telemetry.service</div>
-            <div><span class="c-cyan">[200]</span> https://portfolio.local &amp; https://iot.local</div>
-            <div><span class="c-green">[TLS]</span> Local Root CA Verified • Active</div>
-          </div>
+      <div class="hero-card reveal is-visible">
+        <svg viewBox="0 0 400 130" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+          <rect x="16" y="18" width="108" height="42" rx="10" fill="rgba(99,102,241,0.22)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="70" y="43" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Nginx TLS</text>
+          <rect x="146" y="18" width="108" height="42" rx="10" fill="rgba(168,85,247,0.22)" stroke="#c084fc" stroke-width="1.5"/>
+          <text x="200" y="43" fill="#f3e8ff" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Systemd API</text>
+          <rect x="276" y="18" width="108" height="42" rx="10" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="330" y="43" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">RouterOS</text>
+          <path d="M20 100 Q 95 66, 170 94 T 380 86" stroke="#a855f7" stroke-width="2.5" fill="none"/>
+        </svg>
+        <div class="term-screen">
+          <div><span style="color:#34d399;">$</span> ./scripts/lab-healthcheck.sh</div>
+          <div><span style="color:#c084fc;">[OK]</span> nginx.service &amp; iot-telemetry.service</div>
+          <div><span style="color:#38bdf8;">[200]</span> https://portfolio.local &amp; https://iot.local</div>
+          <div><span style="color:#34d399;">[TLS]</span> Local Root CA Verified • Active</div>
         </div>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section id="page-about" class="page-panel section-block">
-      <div class="section-heading">
-        <h2 class="anim" style="--stagger: 60ms;">About Me</h2>
-        <p class="anim" style="--stagger: 150ms;">Transforming ideas into reliable network &amp; Linux infrastructure</p>
+    <section id="about" class="page-sec">
+      <div class="sec-title-wrap reveal">
+        <h2>About Me</h2>
+        <p>✦ Transforming ideas into reliable network &amp; Linux infrastructure ✦</p>
       </div>
-      <div class="about-layout">
-        <div class="glass-card anim" style="--stagger: 240ms;">
-          <div class="profile-row">
-            <img src="assets/img/favicon-V2.png" alt="Varel Bambang Mirzandi" class="profile-avatar" />
-            <div>
-              <h3 style="font-size:1.3rem;margin-bottom:0.15rem;">Hello, I'm Varel Bambang Mirzandi</h3>
-              <div style="font-size:0.78rem;color:var(--cyan);font-family:'JetBrains Mono',monospace;">D4 Computer Engineering • PENS</div>
-            </div>
-          </div>
-          <p style="color:var(--muted);font-size:0.93rem;">
-            Mahasiswa D4 Teknik Komputer di Politeknik Elektronika Negeri Surabaya (PENS) dengan fokus pada arsitektur jaringan komputer, administrasi server Linux, serta sistem telemetri IoT. Berpengalaman mengelola node jaringan ISP dan mengamankan layanan web berbasis Nginx reverse proxy.
+
+      <div class="about-top reveal">
+        <div>
+          <h3 style="font-size:1.7rem;font-weight:800;margin-bottom:0.65rem;">
+            Hello, I'm <span style="color:var(--accent);">Varel Bambang Mirzandi</span>
+          </h3>
+          <p style="color:var(--muted);">
+            Saya mahasiswa D4 Teknik Komputer di Politeknik Elektronika Negeri Surabaya (PENS) yang berfokus pada jaringan komputer, administrasi server Linux, serta sistem telemetri IoT. Terbiasa mengelola node jaringan ISP dan mengamankan layanan web berbasis Nginx reverse proxy.
           </p>
-          <div class="quote-strip">
-            "Leveraging automation and AI as a professional engineering accelerator, never a substitute for core fundamentals."
+          <div class="quote-callout">
+            "Leveraging automation and AI as a professional engineering tool, not a replacement."
           </div>
-          <div class="cta-group">
-            <button type="button" class="btn btn-grad" data-page="portfolio">View Projects</button>
-            <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="btn btn-glass">GitHub Profile ↗</a>
+          <div class="btn-row">
+            <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="btn btn-primary">GitHub Profile ↗</a>
+            <a href="#portfolio" class="btn btn-outline">View Projects</a>
           </div>
         </div>
 
-        <div class="stat-grid">
-          <div class="glass-card stat-box anim" style="--stagger: 320ms;">
-            <div>
-              <div style="font-weight:700;">Total Projects</div>
-              <div style="color:var(--muted);font-size:0.8rem;">Published infrastructure &amp; IoT labs</div>
-            </div>
-            <div class="stat-number">03</div>
+        <div class="avatar-ring-wrap">
+          <div class="avatar-circle">
+            <img src="assets/img/favicon-vm.png" alt="Varel Bambang Mirzandi" />
           </div>
-          <div class="glass-card stat-box anim" style="--stagger: 420ms;">
-            <div>
-              <div style="font-weight:700;">Certification</div>
-              <div style="color:var(--muted);font-size:0.8rem;">MikroTik Certified Network Associate</div>
-            </div>
-            <div class="stat-number">MTCNA</div>
-          </div>
-          <div class="glass-card stat-box anim" style="--stagger: 520ms;">
-            <div>
-              <div style="font-weight:700;">Academic Track</div>
-              <div style="color:var(--muted);font-size:0.8rem;">D4 Computer Engineering • PENS</div>
-            </div>
-            <div class="stat-number">PENS</div>
-          </div>
+        </div>
+      </div>
+
+      <div class="stats-3 reveal">
+        <div class="card">
+          <div class="stat-top"><span>TOTAL PROJECTS</span><span>↗</span></div>
+          <div class="stat-big">03</div>
+          <p style="color:var(--muted);font-size:0.84rem;margin:0.3rem 0 0;">Published network, Linux &amp; IoT labs</p>
+        </div>
+        <div class="card">
+          <div class="stat-top"><span>CERTIFICATION</span><span>↗</span></div>
+          <div class="stat-big">MTCNA</div>
+          <p style="color:var(--muted);font-size:0.84rem;margin:0.3rem 0 0;">MikroTik Certified Network Associate</p>
+        </div>
+        <div class="card">
+          <div class="stat-top"><span>ACADEMIC TRACK</span><span>↗</span></div>
+          <div class="stat-big">D4</div>
+          <p style="color:var(--muted);font-size:0.84rem;margin:0.3rem 0 0;">Computer Engineering • PENS</p>
         </div>
       </div>
     </section>
 
     <!-- PORTFOLIO -->
-    <section id="page-portfolio" class="page-panel section-block">
-      <div class="section-heading">
-        <h2 class="anim" style="--stagger: 60ms;">Portfolio Showcase</h2>
-        <p class="anim" style="--stagger: 150ms;">Explore my journey through projects, certifications, and technical expertise.</p>
+    <section id="portfolio" class="page-sec">
+      <div class="sec-title-wrap reveal">
+        <h2>Portfolio Showcase</h2>
+        <p>Explore my journey through projects, certifications, and technical expertise.</p>
       </div>
 
-      <div class="showcase-tabs anim" id="showcaseTabs" style="--stagger: 220ms;">
-        <div class="showcase-glider" id="showcaseGlider" aria-hidden="true"></div>
-        <button type="button" class="showcase-tab is-active" data-showcase="projects">Projects</button>
-        <button type="button" class="showcase-tab" data-showcase="certificates">Certificates</button>
-        <button type="button" class="showcase-tab" data-showcase="techstack">Tech Stack</button>
+      <div class="tab-bar reveal">
+        <button type="button" class="tab-btn is-active" data-pane="projects">Projects</button>
+        <button type="button" class="tab-btn" data-pane="certs">Certificates</button>
+        <button type="button" class="tab-btn" data-pane="stack">Tech Stack</button>
       </div>
 
       <!-- Pane 1: Projects -->
-      <div id="pane-projects" class="showcase-pane is-active">
-        <div class="cards-3">
-          <div class="glass-card anim" style="--stagger: 280ms;">
-            <div class="project-thumb" style="background:linear-gradient(135deg,#1e1b4b,#312e81);">
-              <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="28" y="28" width="264" height="84" rx="10" fill="rgba(15,23,42,0.88)" stroke="#818cf8" stroke-width="1.5"/>
-                <circle cx="46" cy="44" r="4" fill="#ef4444"/><circle cx="60" cy="44" r="4" fill="#f59e0b"/><circle cx="74" cy="44" r="4" fill="#10b981"/>
-                <text x="44" y="72" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11">$ systemctl status nginx</text>
-                <text x="44" y="92" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="11">Active: active (running)</text>
-                <rect x="196" y="83" width="7" height="11" fill="#38bdf8" class="svg-blink-block"/>
-              </svg>
+      <div id="pane-projects" class="pane is-active">
+        <div class="grid-3 reveal">
+          <div class="card">
+            <div class="thumb-box" style="background:linear-gradient(135deg,#1e1b4b,#312e81);">
+              <span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:#c7d2fe;">Nginx + TLS + Systemd</span>
             </div>
             <h3>Linux Server Automation</h3>
-            <p style="color:var(--muted);font-size:0.88rem;">Multi-domain Nginx reverse proxy dengan Local Root CA tepercaya, systemd service, dan Bash healthcheck.</p>
-            <div class="card-tags">
-              <span class="card-tag">Nginx</span><span class="card-tag">TLS/PKI</span><span class="card-tag">Systemd</span><span class="card-tag">Bash</span>
+            <p style="color:var(--muted);font-size:0.88rem;">Multi-domain Nginx reverse proxy dengan Local Root CA tepercaya, systemd service, dan skrip Bash health-check.</p>
+            <div class="tags">
+              <span class="tag">Nginx</span><span class="tag">TLS/PKI</span><span class="tag">Systemd</span><span class="tag">Bash</span>
             </div>
-            <div class="card-footer">
+            <div class="card-foot">
               <a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank" rel="noopener" style="color:var(--cyan);">GitHub ↗</a>
-              <button type="button" class="detail-btn" data-detail="linux">Details &rarr;</button>
+              <button type="button" class="btn btn-outline" style="padding:0.35rem 0.75rem;font-size:0.78rem;" data-proj="linux">Details →</button>
             </div>
           </div>
 
-          <div class="glass-card anim" style="--stagger: 380ms;">
-            <div class="project-thumb" style="background:linear-gradient(135deg,#0f172a,#164e63);">
-              <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M24 98 Q 74 96, 114 54 T 204 62 T 296 42" stroke="#38bdf8" stroke-width="3" fill="none" class="wave-pulse"/>
-                <circle cx="114" cy="54" r="5" fill="#38bdf8"/>
-                <circle cx="114" cy="54" r="5" stroke="#38bdf8" stroke-width="2" class="svg-pulse-ring"/>
-                <circle cx="204" cy="62" r="5" fill="#a855f7"/>
-                <circle cx="204" cy="62" r="5" stroke="#c084fc" stroke-width="2" class="svg-pulse-ring"/>
-                <text x="28" y="32" fill="#e0f2fe" font-family="JetBrains Mono, monospace" font-size="11">LM35 + Op-Amp + LPF • /api/telemetry</text>
-              </svg>
+          <div class="card">
+            <div class="thumb-box" style="background:linear-gradient(135deg,#0f172a,#164e63);">
+              <span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:#bae6fd;">ESP32 + LM35 + Python API</span>
             </div>
             <h3>ESP32 + LM35 Telemetry</h3>
             <p style="color:var(--muted);font-size:0.88rem;">Sistem pemantauan suhu dengan pengondisian sinyal hardware, API JSON Python, dan grafik real-time.</p>
-            <div class="card-tags">
-              <span class="card-tag">ESP32</span><span class="card-tag">LM35</span><span class="card-tag">Python API</span><span class="card-tag">Charts</span>
+            <div class="tags">
+              <span class="tag">ESP32</span><span class="tag">LM35</span><span class="tag">Python API</span><span class="tag">Telemetry</span>
             </div>
-            <div class="card-footer">
+            <div class="card-foot">
               <a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank" rel="noopener" style="color:var(--cyan);">GitHub ↗</a>
-              <button type="button" class="detail-btn" data-detail="iot">Details &rarr;</button>
+              <button type="button" class="btn btn-outline" style="padding:0.35rem 0.75rem;font-size:0.78rem;" data-proj="iot">Details →</button>
             </div>
           </div>
 
-          <div class="glass-card anim" style="--stagger: 480ms;">
-            <div class="project-thumb" style="background:linear-gradient(135deg,#2e1065,#3b0764);">
-              <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="93" y1="62" x2="141" y2="48" stroke="#e9d5ff" stroke-width="1.6" stroke-dasharray="5 5" class="flow-dash"/>
-                <line x1="93" y1="78" x2="141" y2="92" stroke="#e9d5ff" stroke-width="1.6" stroke-dasharray="5 5" class="flow-dash"/>
-                <line x1="179" y1="48" x2="227" y2="62" stroke="#e9d5ff" stroke-width="1.6" stroke-dasharray="5 5" class="flow-dash"/>
-                <line x1="179" y1="92" x2="227" y2="78" stroke="#e9d5ff" stroke-width="1.6" stroke-dasharray="5 5" class="flow-dash"/>
-                <g class="svg-node-float">
-                  <circle cx="72" cy="70" r="22" fill="rgba(168,85,247,0.28)" stroke="#c084fc" stroke-width="1.5"/>
-                </g>
-                <g class="svg-node-float-delay">
-                  <circle cx="160" cy="44" r="20" fill="rgba(99,102,241,0.28)" stroke="#818cf8" stroke-width="1.5"/>
-                  <circle cx="160" cy="98" r="20" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.5"/>
-                </g>
-                <g class="svg-node-float">
-                  <circle cx="248" cy="70" r="22" fill="rgba(168,85,247,0.28)" stroke="#c084fc" stroke-width="1.5"/>
-                </g>
-              </svg>
+          <div class="card">
+            <div class="thumb-box" style="background:linear-gradient(135deg,#2e1065,#4c1d95);">
+              <span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:#f3e8ff;">RouterOS + Cisco ACL/NAT</span>
             </div>
             <h3>Network Infrastructure Labs</h3>
-            <p style="color:var(--muted);font-size:0.88rem;">Konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer (ACL &amp; NAT).</p>
-            <div class="card-tags">
-              <span class="card-tag">RouterOS</span><span class="card-tag">Cisco ACL</span><span class="card-tag">NAT</span><span class="card-tag">MTCNA</span>
+            <p style="color:var(--muted);font-size:0.88rem;">Konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.</p>
+            <div class="tags">
+              <span class="tag">RouterOS</span><span class="tag">Cisco ACL</span><span class="tag">NAT</span><span class="tag">MTCNA</span>
             </div>
-            <div class="card-footer">
+            <div class="card-foot">
               <a href="https://github.com/varelmirzandi/network-infrastructure-labs" target="_blank" rel="noopener" style="color:var(--cyan);">GitHub ↗</a>
-              <button type="button" class="detail-btn" data-detail="network">Details &rarr;</button>
+              <button type="button" class="btn btn-outline" style="padding:0.35rem 0.75rem;font-size:0.78rem;" data-proj="net">Details →</button>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Pane 2: Certificates -->
-      <div id="pane-certificates" class="showcase-pane">
-        <div class="cards-3">
-          <div class="glass-card" style="--stagger: 60ms;">
-            <div class="project-thumb cert-shine-bar" style="background:linear-gradient(135deg,#1e1b4b,#4c1d95);">
-              <div class="float-badge" style="text-align:center;">
-                <div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#c4b5fd;">OFFICIAL CREDENTIAL</div>
-                <div style="font-size:1.5rem;font-weight:800;margin-top:0.2rem;color:#ffffff;">MTCNA</div>
-              </div>
-            </div>
+      <div id="pane-certs" class="pane">
+        <div class="grid-3">
+          <div class="card">
+            <div class="thumb-box" style="background:linear-gradient(135deg,#1e1b4b,#4338ca);color:#fff;font-weight:800;">MTCNA</div>
             <h3>MikroTik Certified Network Associate</h3>
-            <p style="color:var(--muted);font-size:0.88rem;">Sertifikasi resmi MikroTik meliputi manajemen RouterOS, routing statis, firewall filter/NAT, QoS, dan tunneling.</p>
+            <p style="color:var(--muted);font-size:0.88rem;">Sertifikasi resmi manajemen RouterOS, routing statis, firewall filter/NAT, QoS, dan tunneling.</p>
           </div>
+          <div class="card">
+            <div class="thumb-box" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;font-weight:800;">Routing &amp; ACL</div>
+            <h3>Computer Network Infrastructure Lab</h3>
+            <p style="color:var(--muted);font-size:0.88rem;">Praktikum topologi jaringan, subnetting, Access Control List, dan NAT pada Cisco Packet Tracer.</p>
+          </div>
+          <div class="card">
+            <div class="thumb-box" style="background:linear-gradient(135deg,#042f2e,#0f766e);color:#fff;font-weight:800;">IoT Telemetry</div>
+            <h3>Signal Conditioning &amp; Sensor Telemetry</h3>
+            <p style="color:var(--muted);font-size:0.88rem;">Pengondisian sinyal sensor suhu LM35 dengan op-amp &amp; low-pass filter serta integrasi backend web.</p>
+          </div>
+        </div>
 
-          <div class="glass-card" style="--stagger: 160ms;">
-            <div class="project-thumb cert-shine-bar" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);">
-              <div class="float-badge" style="text-align:center;">
-                <div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#93c5fd;">PENS PRACTICUM</div>
-                <div style="font-size:1.3rem;font-weight:800;margin-top:0.2rem;color:#ffffff;">Routing, ACL &amp; NAT</div>
-              </div>
-            </div>
-            <h3>Computer Network Infrastructure Labs</h3>
-            <p style="color:var(--muted);font-size:0.88rem;">Implementasi topologi multi-router, subnetting, Access Control List, dan translasi alamat pada Cisco Packet Tracer.</p>
+        <div id="extraCerts" class="grid-3 extra-certs">
+          <div class="card">
+            <div class="thumb-box" style="background:linear-gradient(135deg,#312e81,#6d28d9);color:#fff;font-weight:800;">Nginx &amp; TLS</div>
+            <h3>Linux Reverse Proxy &amp; Local PKI</h3>
+            <p style="color:var(--muted);font-size:0.88rem;">Konfigurasi virtual host HTTPS, Local Root CA tepercaya, serta daemon systemd pada Ubuntu Linux.</p>
           </div>
+          <div class="card">
+            <div class="thumb-box" style="background:linear-gradient(135deg,#1e293b,#334155);color:#fff;font-weight:800;">Bash &amp; Ops</div>
+            <h3>Automated Lab Healthcheck</h3>
+            <p style="color:var(--muted);font-size:0.88rem;">Pembuatan skrip automasi untuk memantau status layanan, endpoint API, sertifikat TLS, dan memori.</p>
+          </div>
+          <div class="card">
+            <div class="thumb-box" style="background:linear-gradient(135deg,#172554,#0369a1);color:#fff;font-weight:800;">Signals &amp; DSP</div>
+            <h3>Time &amp; Frequency Domain Analysis</h3>
+            <p style="color:var(--muted);font-size:0.88rem;">Pembangkitan sinyal, analisis spektrum FFT, dan pemrosesan sinyal sistem di perkuliahan.</p>
+          </div>
+        </div>
 
-          <div class="glass-card" style="--stagger: 260ms;">
-            <div class="project-thumb cert-shine-bar" style="background:linear-gradient(135deg,#042f2e,#115e59);">
-              <div class="float-badge" style="text-align:center;">
-                <div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#5eead4;">EMBEDDED &amp; SIGNALS</div>
-                <div style="font-size:1.3rem;font-weight:800;margin-top:0.2rem;color:#ffffff;">IoT Telemetry Systems</div>
-              </div>
-            </div>
-            <h3>Analog Signal Conditioning &amp; Telemetry</h3>
-            <p style="color:var(--muted);font-size:0.88rem;">Pengondisian sinyal sensor suhu LM35 menggunakan penguat operasional dan low-pass filter terhubung ke backend web.</p>
-          </div>
+        <div class="see-more-wrap">
+          <button type="button" class="btn btn-outline" id="seeMoreCerts">See More ↓</button>
         </div>
       </div>
 
       <!-- Pane 3: Tech Stack -->
-      <div id="pane-techstack" class="showcase-pane">
-        <div class="cards-3">
-          <div class="glass-card" style="--stagger: 60ms;">
-            <h3>Networking &amp; Security</h3>
-            <p style="color:var(--muted);font-size:0.88rem;">Perancangan dan pengamanan infrastruktur jaringan skala kampus maupun node ISP.</p>
-            <div class="card-tags">
-              <span class="card-tag">MikroTik RouterOS</span><span class="card-tag">Cisco IOS</span><span class="card-tag">ACL &amp; NAT</span><span class="card-tag">TCP/IP</span>
-            </div>
-          </div>
-
-          <div class="glass-card" style="--stagger: 160ms;">
-            <h3>Linux Server &amp; DevOps</h3>
-            <p style="color:var(--muted);font-size:0.88rem;">Administrasi sistem Ubuntu, web server Nginx, sertifikat TLS, dan automasi Bash.</p>
-            <div class="card-tags">
-              <span class="card-tag">Ubuntu Linux</span><span class="card-tag">Nginx Proxy</span><span class="card-tag">Systemd</span><span class="card-tag">OpenSSL &amp; Bash</span>
-            </div>
-          </div>
-
-          <div class="glass-card" style="--stagger: 260ms;">
-            <h3>Embedded &amp; Web Telemetry</h3>
-            <p style="color:var(--muted);font-size:0.88rem;">Akuisisi data sensor analog, layanan backend ringan, dan antarmuka pemantauan.</p>
-            <div class="card-tags">
-              <span class="card-tag">ESP32</span><span class="card-tag">Python</span><span class="card-tag">HTML / CSS / JS</span><span class="card-tag">Firebase RTDB</span>
-            </div>
-          </div>
+      <div id="pane-stack" class="pane">
+        <div class="stack-grid-6">
+          <div class="card stack-tile"><div class="s-icon">MT</div><div style="font-weight:700;font-size:0.85rem;">MikroTik</div></div>
+          <div class="card stack-tile"><div class="s-icon">CS</div><div style="font-weight:700;font-size:0.85rem;">Cisco IOS</div></div>
+          <div class="card stack-tile"><div class="s-icon">LN</div><div style="font-weight:700;font-size:0.85rem;">Ubuntu Linux</div></div>
+          <div class="card stack-tile"><div class="s-icon">NX</div><div style="font-weight:700;font-size:0.85rem;">Nginx</div></div>
+          <div class="card stack-tile"><div class="s-icon">32</div><div style="font-weight:700;font-size:0.85rem;">ESP32</div></div>
+          <div class="card stack-tile"><div class="s-icon">PY</div><div style="font-weight:700;font-size:0.85rem;">Python</div></div>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="page-contact" class="page-panel section-block">
-      <div class="section-heading">
-        <h2 class="anim" style="--stagger: 60ms;">Contact Me</h2>
-        <p class="anim" style="--stagger: 150ms;">Got a question or collaboration idea? Send a message or connect on GitHub.</p>
+    <section id="contact" class="page-sec">
+      <div class="sec-title-wrap reveal">
+        <h2>Hubungi Saya</h2>
+        <p>Punya pertanyaan? Kirimi saya pesan atau terhubung melalui tautan berikut.</p>
       </div>
 
-      <div class="contact-layout">
-        <div class="glass-card anim" style="--stagger: 240ms;">
-          <h3 style="margin-bottom:0.5rem;">Connect With Me</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1.1rem;">Seluruh kode sumber, konfigurasi lab, dan dokumentasi tersedia di GitHub.</p>
-          <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="connect-link">
-            <div>
-              <div style="font-weight:700;">GitHub</div>
-              <div style="font-size:0.78rem;color:var(--muted);">@varelmirzandi</div>
+      <div class="contact-2 reveal">
+        <div class="card">
+          <h3 style="margin-bottom:0.45rem;">Hubungi</h3>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1rem;">Ada yang ingin didiskusikan? Kirim catatan atau kunjungi profil GitHub saya.</p>
+          <form id="commentForm">
+            <div class="field">
+              <label for="cName">Name *</label>
+              <input id="cName" type="text" placeholder="Nama Anda" required />
             </div>
-            <span style="color:var(--cyan);font-weight:700;">↗</span>
-          </a>
-          <a href="https://varelmirzandi.github.io" target="_blank" rel="noopener" class="connect-link">
-            <div>
-              <div style="font-weight:700;">GitHub Pages</div>
-              <div style="font-size:0.78rem;color:var(--muted);">varelmirzandi.github.io</div>
+            <div class="field">
+              <label for="cMsg">Message *</label>
+              <textarea id="cMsg" placeholder="Tulis pesan Anda..." required></textarea>
             </div>
-            <span style="color:var(--cyan);font-weight:700;">↗</span>
-          </a>
-        </div>
-
-        <div class="glass-card anim" style="--stagger: 340ms;">
-          <h3 style="margin-bottom:0.85rem;">Comments (<span id="notesCount">1</span>)</h3>
-          <form id="noteForm">
-            <div class="form-group">
-              <label for="noteName">Name *</label>
-              <input id="noteName" type="text" placeholder="Enter your name" required />
-            </div>
-            <div class="form-group">
-              <label for="noteText">Message *</label>
-              <textarea id="noteText" placeholder="Write your message here..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-grad">Post Comment</button>
+            <button type="submit" class="btn btn-primary">Kirim Pesan</button>
           </form>
+
+          <div class="social-list">
+            <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="social-card">
+              <span><strong>GitHub</strong><br/><small style="color:var(--muted);">@varelmirzandi</small></span>
+              <span>↗</span>
+            </a>
+            <a href="https://varelmirzandi.github.io" target="_blank" rel="noopener" class="social-card">
+              <span><strong>GitHub Pages</strong><br/><small style="color:var(--muted);">Portfolio Web</small></span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:0.9rem;">Comments (<span id="commentNum">1</span>)</h3>
+          <div id="commentList"></div>
         </div>
       </div>
-
-      <div id="notesList" class="anim" style="--stagger: 420ms;"></div>
     </section>
   </main>
 
-  <!-- Project Detail Modal -->
-  <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.75rem;">
-        <h3 id="mTitle" style="font-size:1.25rem;">Project Detail</h3>
-        <button type="button" id="mClose" class="detail-btn">&times;</button>
+  <!-- Project Modal -->
+  <div class="modal-bg" id="projModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+        <h3 id="pmTitle" style="font-size:1.2rem;">Project</h3>
+        <button type="button" id="pmClose" class="btn btn-outline" style="padding:0.3rem 0.65rem;">&times;</button>
       </div>
-      <p id="mDesc" style="color:var(--muted);font-size:0.9rem;"></p>
-      <ul class="modal-list" id="mList"></ul>
-      <a href="#" target="_blank" rel="noopener" id="mRepo" class="btn btn-grad">Open Repository ↗</a>
+      <p id="pmDesc" style="color:var(--muted);font-size:0.9rem;margin-bottom:1.2rem;"></p>
+      <a href="#" target="_blank" rel="noopener" id="pmLink" class="btn btn-primary">Open Repository ↗</a>
     </div>
   </div>
 
   <footer>
-    <span>&copy; <span id="copyYear">2026</span> Varel Bambang Mirzandi. All Rights Reserved.</span>
-    <span>Powered by Nginx &bull; TLS Secured</span>
+    &copy; <span id="yr">2026</span> Varel Bambang Mirzandi. All Rights Reserved.
   </footer>
 
-  <script src="assets/js/ui-effects.js"></script>
-  <script src="assets/js/showcase.js"></script>
-  <script src="assets/js/comments.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
