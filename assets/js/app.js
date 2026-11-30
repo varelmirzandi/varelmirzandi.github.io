@@ -1,4 +1,15 @@
 (function () {
+  // Toast Helper
+  const toastEl = document.getElementById('uiToast');
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2500);
+  }
+
   // Hero Typewriter
   const phrases = [
     'Network & Telecom Student',
@@ -54,13 +65,15 @@
   }, { threshold: 0.18, rootMargin: '0px 0px -55px 0px' });
   reveals.forEach((el) => io.observe(el));
 
-  // Scroll Progress Bar + Subtle Orb & Avatar Parallax
+  // Scroll Progress, Parallax, Active Nav & Back-to-Top
   const progressBar = document.getElementById('scrollProgress');
   const orbLeft = document.querySelector('.orb-left');
   const orbRight = document.querySelector('.orb-right');
   const avatarCard = document.querySelector('.avatar-card');
+  const backTopBtn = document.getElementById('backToTop');
   const sections = ['home', 'about', 'portfolio', 'contact'].map((id) => document.getElementById(id));
   const navLinks = document.querySelectorAll('.nav-link');
+  const mNavLinks = document.querySelectorAll('.m-nav-item');
 
   function onScroll() {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -75,24 +88,69 @@
       avatarCard.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
     }
 
+    if (backTopBtn) backTopBtn.classList.toggle('is-visible', y > 420);
+
     const pos = y + 180;
     let activeId = 'home';
     sections.forEach((sec) => {
       if (sec && sec.offsetTop <= pos) activeId = sec.id;
     });
     navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + activeId));
+    mNavLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + activeId));
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Showcase Sub-tabs
+  if (backTopBtn) {
+    backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  // Mobile Menu Drawer
+  const mobileToggle = document.getElementById('mobileToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  if (mobileToggle && mobileDrawer) {
+    mobileToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('is-open');
+      mobileToggle.setAttribute('aria-expanded', String(open));
+    });
+    mNavLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('is-open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Showcase Sub-tabs + Category Filter + Search
+  const toolbar = document.getElementById('showcaseToolbar');
+  const searchInput = document.getElementById('showcaseSearch');
+  const filterPills = document.querySelectorAll('.f-pill');
+  const seeMoreBtn = document.getElementById('seeMoreCerts');
+  const extraCerts = document.getElementById('extraCerts');
+  let activePane = 'projects';
+  let activeCat = 'all';
+
+  function applyShowcaseFilters() {
+    const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    const targetPane = document.getElementById('pane-' + activePane);
+    if (!targetPane) return;
+
+    targetPane.querySelectorAll('.searchable-card').forEach((card) => {
+      const cat = card.dataset.cat || '';
+      const hay = (card.dataset.search || '') + ' ' + card.textContent.toLowerCase();
+      const catOk = activeCat === 'all' || cat === activeCat;
+      const qOk = !q || hay.includes(q);
+      card.classList.toggle('is-hidden-item', !(catOk && qOk));
+    });
+  }
+
   document.querySelectorAll('.subtab').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const target = btn.dataset.pane;
+      activePane = btn.dataset.pane;
       document.querySelectorAll('.subtab').forEach((b) => b.classList.toggle('is-active', b === btn));
       document.querySelectorAll('.pane').forEach((p) => {
-        const match = p.id === 'pane-' + target;
+        const match = p.id === 'pane-' + activePane;
         p.classList.toggle('is-active', match);
         if (match) {
           p.querySelectorAll('.card').forEach((c) => {
@@ -102,64 +160,128 @@
           });
         }
       });
+      if (toolbar) toolbar.style.display = activePane === 'stack' ? 'none' : 'flex';
+      applyShowcaseFilters();
     });
   });
 
-  // See More / See Less Certificates
-  const seeMoreBtn = document.getElementById('seeMoreCerts');
-  const extraCerts = document.getElementById('extraCerts');
+  filterPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      activeCat = pill.dataset.cat;
+      filterPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+      applyShowcaseFilters();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyShowcaseFilters);
+  }
+
   if (seeMoreBtn && extraCerts) {
     seeMoreBtn.addEventListener('click', () => {
       const opened = extraCerts.classList.toggle('is-open');
       seeMoreBtn.textContent = opened ? 'See Less ↑' : 'See More ↓';
+      applyShowcaseFilters();
     });
   }
 
-  // Project Detail Modal
+  // Project Detail Modal + Copy Link
   const info = {
     linux: {
       title: 'Linux Server Automation',
       desc: 'Konfigurasi multi-domain Nginx reverse proxy dengan Local Root CA tepercaya, systemd service, dan skrip Bash health-check.',
+      bullets: [
+        'Virtual host HTTPS berbasis Local Root CA yang dipercaya sistem.',
+        'Layanan systemd dengan auto-restart dan pengecekan status berkala.',
+        'Skrip Bash health-check untuk layanan, endpoint HTTP, dan sertifikat TLS.'
+      ],
       repo: 'https://github.com/varelmirzandi/linux-server-automation'
     },
     iot: {
       title: 'ESP32 + LM35 Telemetry',
       desc: 'Sistem pemantauan suhu terdistribusi dengan op-amp + low-pass filter, API JSON Python, dan dashboard grafik real-time.',
+      bullets: [
+        'Pengondisian sinyal analog LM35 dengan penguat operasional dan filter low-pass.',
+        'Endpoint telemetri JSON dan simulasi lonjakan data.',
+        'Pemantauan suhu dan ambang batas secara real-time.'
+      ],
       repo: 'https://github.com/varelmirzandi/esp32-temp-monitoring'
     },
     net: {
       title: 'Network Infrastructure Labs',
       desc: 'Kumpulan konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.',
+      bullets: [
+        'Ekspor konfigurasi MikroTik RouterOS yang sudah disanitasi.',
+        'Praktikum routing, Access Control List (ACL), dan NAT di Cisco Packet Tracer.',
+        'Dokumentasi terstruktur untuk arsip praktikum jaringan.'
+      ],
       repo: 'https://github.com/varelmirzandi/network-infrastructure-labs'
     }
   };
 
   const modalBg = document.getElementById('projModal');
+  const pmBullets = document.getElementById('pmBullets');
+  const pmCopy = document.getElementById('pmCopy');
+  let activeRepoUrl = '';
+
   document.querySelectorAll('[data-proj]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const item = info[btn.dataset.proj];
       if (!item || !modalBg) return;
+      activeRepoUrl = item.repo;
       document.getElementById('pmTitle').textContent = item.title;
       document.getElementById('pmDesc').textContent = item.desc;
       document.getElementById('pmLink').href = item.repo;
+      if (pmBullets) {
+        pmBullets.innerHTML = item.bullets.map((b) => `<li>${b}</li>`).join('');
+      }
       modalBg.classList.add('is-open');
     });
   });
 
-  document.getElementById('pmClose').addEventListener('click', () => modalBg.classList.remove('is-open'));
-  modalBg.addEventListener('click', (e) => { if (e.target === modalBg) modalBg.classList.remove('is-open'); });
+  function closeModal() {
+    if (modalBg) modalBg.classList.remove('is-open');
+  }
 
-  // Comments (Local Storage)
+  document.getElementById('pmClose').addEventListener('click', closeModal);
+  modalBg.addEventListener('click', (e) => { if (e.target === modalBg) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  if (pmCopy) {
+    pmCopy.addEventListener('click', async () => {
+      if (!activeRepoUrl) return;
+      try {
+        await navigator.clipboard.writeText(activeRepoUrl);
+        showToast('URL repositori berhasil disalin!');
+      } catch (_) {
+        showToast(activeRepoUrl);
+      }
+    });
+  }
+
+  // Comments (Local Storage) with Char Counter & Delete for Visitor Notes
   const KEY = 'varel-comments-v2';
   const defaults = [
-    { name: 'Varel', pinned: true, date: '2026', msg: 'Thank you for visiting! Feel free to explore my Linux, network, and IoT labs.' }
+    { id: 'pinned-1', name: 'Varel', pinned: true, date: '2026', msg: 'Thank you for visiting! Feel free to explore my Linux, network, and IoT labs.' }
   ];
+
+  const mEl = document.getElementById('cMsg');
+  const msgCounter = document.getElementById('msgCounter');
+  if (mEl && msgCounter) {
+    mEl.addEventListener('input', () => {
+      msgCounter.textContent = `${mEl.value.length} / 280`;
+    });
+  }
 
   function getComments() {
     try {
       const d = JSON.parse(localStorage.getItem(KEY));
       return Array.isArray(d) && d.length ? d : defaults;
     } catch (_) { return defaults; }
+  }
+
+  function saveComments(items) {
+    localStorage.setItem(KEY, JSON.stringify(items));
   }
 
   function esc(s) {
@@ -172,34 +294,52 @@
     const items = getComments();
     if (cnt) cnt.textContent = String(items.length);
     if (!list) return;
-    list.innerHTML = items.map((c) => `
+    list.innerHTML = items.map((c, idx) => `
       <div class="comment-card">
-        <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;font-size:0.85rem;">
-          <strong>${esc(c.name)} ${c.pinned ? '<span style="color:#a855f7;font-size:0.72rem;margin-left:6px;">Pinned</span>' : ''}</strong>
-          <span style="color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:0.75rem;">${esc(c.date)}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem;font-size:0.85rem;">
+          <div>
+            <strong>${esc(c.name)}</strong>
+            ${c.pinned ? '<span style="color:#a855f7;font-size:0.72rem;margin-left:6px;">Pinned</span>' : ''}
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span style="color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:0.75rem;">${esc(c.date)}</span>
+            ${!c.pinned ? `<button type="button" class="del-btn" data-del="${idx}" title="Hapus komentar">Hapus</button>` : ''}
+          </div>
         </div>
         <p style="color:var(--muted);font-size:0.88rem;margin:0;">${esc(c.msg)}</p>
       </div>
     `).join('');
+
+    list.querySelectorAll('[data-del]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.del);
+        const next = getComments().filter((_, k) => k !== i);
+        saveComments(next.length ? next : defaults);
+        renderComments();
+        showToast('Komentar dihapus.');
+      });
+    });
   }
   renderComments();
 
   document.getElementById('commentForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const nEl = document.getElementById('cName');
-    const mEl = document.getElementById('cMsg');
     if (!nEl.value.trim() || !mEl.value.trim()) return;
     const items = getComments();
     items.unshift({
+      id: String(Date.now()),
       name: nEl.value.trim(),
       pinned: false,
       date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
       msg: mEl.value.trim()
     });
-    localStorage.setItem(KEY, JSON.stringify(items));
+    saveComments(items);
     nEl.value = '';
     mEl.value = '';
+    if (msgCounter) msgCounter.textContent = '0 / 280';
     renderComments();
+    showToast('Pesan berhasil dikirim!');
   });
 
   // Theme Toggle with Bottom-Left -> Top-Right Swipe

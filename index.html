@@ -40,7 +40,14 @@
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
         <button type="button" class="theme-btn" id="themeToggle">☀ Light</button>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-label="Buka menu">☰</button>
       </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#home" class="m-nav-item">Home</a>
+      <a href="#about" class="m-nav-item">About</a>
+      <a href="#portfolio" class="m-nav-item">Portfolio</a>
+      <a href="#contact" class="m-nav-item">Contact</a>
     </div>
   </header>
 
@@ -179,10 +186,20 @@
         <button type="button" class="subtab" data-pane="stack">Tech Stack</button>
       </div>
 
+      <div class="toolbar-row reveal" id="showcaseToolbar">
+        <div class="filter-pills" id="categoryFilters">
+          <button type="button" class="f-pill is-active" data-cat="all">All</button>
+          <button type="button" class="f-pill" data-cat="linux">Linux &amp; SysAdmin</button>
+          <button type="button" class="f-pill" data-cat="iot">IoT &amp; Embedded</button>
+          <button type="button" class="f-pill" data-cat="network">Networking</button>
+        </div>
+        <input type="search" class="search-input" id="showcaseSearch" placeholder="Cari proyek atau sertifikat..." aria-label="Cari proyek atau sertifikat" />
+      </div>
+
       <!-- Pane 1: Projects -->
       <div id="pane-projects" class="pane is-active">
         <div class="grid-3 reveal">
-          <div class="card">
+          <div class="card searchable-card" data-cat="linux" data-search="linux server automation nginx tls pki systemd bash reverse proxy">
             <div class="banner-box"><img src="assets/img/nginx.png" alt="Linux Server Automation" /></div>
             <h3>Linux Server Automation</h3>
             <p class="card-desc">Multi-domain Nginx reverse proxy dengan Local Root CA tepercaya, systemd service, dan skrip Bash health-check.</p>
@@ -195,7 +212,7 @@
             </div>
           </div>
 
-          <div class="card">
+          <div class="card searchable-card" data-cat="iot" data-search="esp32 lm35 telemetry suhu op-amp low-pass filter python api grafik">
             <div class="banner-box"><img src="assets/img/esp32.jpeg" alt="ESP32 + LM35 Telemetry" /></div>
             <h3>ESP32 + LM35 Telemetry</h3>
             <p class="card-desc">Sistem pemantauan suhu dengan pengondisian sinyal hardware, API JSON Python, dan grafik real-time.</p>
@@ -208,7 +225,7 @@
             </div>
           </div>
 
-          <div class="card">
+          <div class="card searchable-card" data-cat="network" data-search="network infrastructure labs mikrotik routeros cisco packet tracer acl nat routing">
             <div class="banner-box"><img src="assets/img/cisco.jpeg" alt="Network Infrastructure Labs" /></div>
             <h3>Network Infrastructure Labs</h3>
             <p class="card-desc">Konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.</p>
@@ -226,17 +243,17 @@
       <!-- Pane 2: Certificates -->
       <div id="pane-certs" class="pane">
         <div class="grid-3">
-          <div class="card">
+          <div class="card searchable-card" data-cat="network" data-search="mtcna mikrotik certified network associate routeros routing firewall nat qos">
             <div class="banner-box"><img src="assets/img/mtcna.png" alt="MTCNA Certificate" /></div>
             <h3>MikroTik Certified Network Associate</h3>
             <p class="card-desc">Sertifikasi resmi manajemen RouterOS, routing statis, firewall filter/NAT, QoS, dan tunneling.</p>
           </div>
-          <div class="card">
+          <div class="card searchable-card" data-cat="network" data-search="computer network infrastructure lab routing subnetting acl nat cisco packet tracer">
             <div class="banner-box"><img src="assets/img/routing.png" alt="Routing and ACL" /></div>
             <h3>Computer Network Infrastructure Lab</h3>
             <p class="card-desc">Praktikum topologi jaringan, subnetting, Access Control List, dan NAT pada Cisco Packet Tracer.</p>
           </div>
-          <div class="card">
+          <div class="card searchable-card" data-cat="iot" data-search="signal conditioning sensor telemetry lm35 op-amp low-pass filter web">
             <div class="banner-box"><img src="assets/img/iot.png" alt="IoT Telemetry" /></div>
             <h3>Signal Conditioning &amp; Sensor Telemetry</h3>
             <p class="card-desc">Pengondisian sinyal sensor suhu LM35 dengan op-amp &amp; low-pass filter serta integrasi backend web.</p>
@@ -244,17 +261,17 @@
         </div>
 
         <div id="extraCerts" class="grid-3 extra-certs">
-          <div class="card">
+          <div class="card searchable-card" data-cat="network" data-search="routeros firewall traffic control nat queue mikrotik">
             <div class="banner-box"><img src="assets/img/mikrotik.png" alt="MikroTik RouterOS" /></div>
             <h3>RouterOS Firewall &amp; Traffic Control</h3>
             <p class="card-desc">Konfigurasi NAT, filter rule, bandwidth queue, dan manajemen antarmuka jaringan.</p>
           </div>
-          <div class="card">
+          <div class="card searchable-card" data-cat="linux" data-search="linux server reverse proxy nginx tls systemd bash ubuntu">
             <div class="banner-box"><img src="assets/img/ubuntu.png" alt="Ubuntu Linux" /></div>
             <h3>Linux Server &amp; Reverse Proxy</h3>
             <p class="card-desc">Pengelolaan layanan Nginx, sertifikat TLS lokal, daemon systemd, dan skrip Bash.</p>
           </div>
-          <div class="card">
+          <div class="card searchable-card" data-cat="iot" data-search="python telemetry automation json endpoint sensor">
             <div class="banner-box"><img src="assets/img/python.png" alt="Python API" /></div>
             <h3>Python Telemetry &amp; Automation</h3>
             <p class="card-desc">Pengembangan endpoint JSON telemetri sensor dan skrip pengujian sistem.</p>
@@ -293,11 +310,14 @@
           <form id="commentForm">
             <div class="field">
               <label for="cName">Name *</label>
-              <input id="cName" type="text" placeholder="Nama Anda" required />
+              <input id="cName" type="text" placeholder="Nama Anda" maxlength="40" required />
             </div>
             <div class="field">
-              <label for="cMsg">Message *</label>
-              <textarea id="cMsg" placeholder="Tulis pesan Anda..." required></textarea>
+              <label for="cMsg">
+                <span>Message *</span>
+                <span id="msgCounter" style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;">0 / 280</span>
+              </label>
+              <textarea id="cMsg" placeholder="Tulis pesan Anda..." maxlength="280" required></textarea>
             </div>
             <button type="submit" class="btn btn-primary">Kirim Pesan</button>
           </form>
@@ -315,13 +335,20 @@
   <div class="modal-bg" id="projModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-        <h3 id="pmTitle" style="font-size:1.2rem;">Project</h3>
-        <button type="button" id="pmClose" class="btn btn-secondary" style="padding:0.28rem 0.65rem;">&times;</button>
+        <h3 id="pmTitle" style="font-size:1.2rem;margin:0;">Project</h3>
+        <button type="button" id="pmClose" class="btn btn-secondary" style="padding:0.28rem 0.65rem;" aria-label="Tutup modal">&times;</button>
       </div>
-      <p id="pmDesc" style="color:var(--muted);font-size:0.9rem;margin-bottom:1.2rem;"></p>
-      <a href="#" target="_blank" rel="noopener" id="pmLink" class="btn btn-primary">Open Repository ↗</a>
+      <p id="pmDesc" style="color:var(--muted);font-size:0.9rem;"></p>
+      <ul class="modal-bullets" id="pmBullets"></ul>
+      <div class="btn-row" style="margin-bottom:0;">
+        <a href="#" target="_blank" rel="noopener" id="pmLink" class="btn btn-primary">Open Repository ↗</a>
+        <button type="button" class="btn btn-secondary" id="pmCopy">Copy Repo URL</button>
+      </div>
     </div>
   </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas">↑</button>
+  <div class="ui-toast" id="uiToast" role="status" aria-live="polite"></div>
 
   <footer>
     &copy; <span id="yr">2026</span> Varel Bambang Mirzandi. All Rights Reserved.
