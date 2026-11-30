@@ -1134,3 +1134,23 @@ footer {
     transform: none !important;
   }
 }
+
+
+/* High-Contrast Backing for Light-Base ESP32 Logo */
+.banner-box:has(img[src*="esp32-removebg-preview.png"]) {
+  background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 100%);
+  border-color: rgba(79, 70, 229, 0.35);
+}
+
+.banner-box img[src*="esp32-removebg-preview.png"] {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)) contrast(1.25) brightness(1.04);
+}
+
+.stack-img:has(img[src*="esp32-removebg-preview.png"]) {
+  background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 100%);
+  border-color: rgba(79, 70, 229, 0.38);
+}
+
+.stack-img img[src*="esp32-removebg-preview.png"] {
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5)) contrast(1.25) brightness(1.04);
+}
