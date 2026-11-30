@@ -1,10 +1,4 @@
 (function () {
-  // Welcome Splash Auto-Hide
-  const splash = document.getElementById('welcomeSplash');
-  if (splash) {
-    setTimeout(() => splash.classList.add('is-hidden'), 1350);
-  }
-
   // Hero Typewriter
   const phrases = [
     'Network & Telecom Student',
@@ -54,7 +48,7 @@
 
   // Active Nav Link on Scroll
   const sections = ['home', 'about', 'portfolio', 'contact'].map((id) => document.getElementById(id));
-  const navLinks = document.querySelectorAll('.nav-item');
+  const navLinks = document.querySelectorAll('.nav-link');
 
   function syncNav() {
     const pos = window.scrollY + 180;
@@ -68,10 +62,10 @@
   syncNav();
 
   // Showcase Sub-tabs
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
+  document.querySelectorAll('.subtab').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.pane;
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+      document.querySelectorAll('.subtab').forEach((b) => b.classList.toggle('is-active', b === btn));
       document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('is-active', p.id === 'pane-' + target));
     });
   });
@@ -144,7 +138,7 @@
     if (cnt) cnt.textContent = String(items.length);
     if (!list) return;
     list.innerHTML = items.map((c) => `
-      <div class="comment-item">
+      <div class="comment-card">
         <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;font-size:0.85rem;">
           <strong>${esc(c.name)} ${c.pinned ? '<span style="color:#a855f7;font-size:0.72rem;margin-left:6px;">Pinned</span>' : ''}</strong>
           <span style="color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:0.75rem;">${esc(c.date)}</span>
@@ -186,7 +180,7 @@
 
   tBtn.addEventListener('click', () => {
     const next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    swipe.style.setProperty('--swipe-bg', next === 'light' ? '#f8fafc' : '#040212');
+    swipe.style.setProperty('--swipe-bg', next === 'light' ? '#f8fafc' : '#050814');
     swipe.classList.remove('is-active');
     void swipe.offsetWidth;
     swipe.classList.add('is-active');
@@ -194,8 +188,8 @@
       htmlEl.setAttribute('data-theme', next);
       localStorage.setItem('portfolio-theme', next);
       syncThemeText();
-    }, 420);
-    setTimeout(() => swipe.classList.remove('is-active'), 1180);
+    }, 380);
+    setTimeout(() => swipe.classList.remove('is-active'), 1100);
   });
 
   const yr = document.getElementById('yr');
