@@ -1,267 +1,549 @@
+sudo tee /var/www/html/index.html > /dev/null <<'EOF'
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Varel Bambang Mirzandi | Network Engineer & Linux SysAdmin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
+      --bg: #060b16;
+      --bg-soft: #0c1424;
+      --card: rgba(15, 23, 42, 0.72);
+      --card-hover: rgba(22, 34, 58, 0.9);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(56, 189, 248, 0.42);
+      --text: #f1f5f9;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --green: #34d399;
+      --blue: #3b82f6;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.11), transparent 36%),
+        radial-gradient(circle at 85% 22%, rgba(59, 130, 246, 0.11), transparent 38%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       color: var(--text);
       line-height: 1.65;
+      overflow-x: hidden;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+    a { color: inherit; text-decoration: none; }
 
     /* Navbar */
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(11, 17, 32, 0.88);
-      backdrop-filter: blur(10px);
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(6, 11, 22, 0.78);
       border-bottom: 1px solid var(--border);
     }
-    .nav {
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      height: 64px;
+      justify-content: space-between;
     }
-    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); }
-    .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 1.25rem; font-size: 0.9rem; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span { color: var(--cyan); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
 
     /* Hero */
-    .hero { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid var(--border); }
-    .pill {
+    .hero {
+      padding: 4.5rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      margin-bottom: 1.35rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      font-weight: 600;
+      background: linear-gradient(90deg, var(--cyan), #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 58ch;
+      margin-bottom: 2rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(52, 211, 153, 0.12);
-      color: var(--green);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
+      padding: 0.72rem 1.3rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
       font-weight: 600;
-      margin-bottom: 1.25rem;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
     }
-    .hero h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 0.75rem; }
-    .hero .subtitle {
-      font-size: 1.15rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 1rem;
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff;
+      box-shadow: 0 8px 24px -6px rgba(37, 99, 235, 0.55);
     }
-    .hero p { color: var(--muted); max-width: 680px; margin-bottom: 1.75rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
-    .btn {
-      display: inline-block;
-      padding: 0.65rem 1.25rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: background 0.2s;
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -6px rgba(56, 189, 248, 0.65);
     }
-    .btn-primary { background: var(--accent-dark); color: #fff; }
-    .btn-primary:hover { background: #0369a1; text-decoration: none; }
-    .btn-outline { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
-    .btn-outline:hover { border-color: var(--accent); text-decoration: none; }
+
+    .btn-secondary {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-accent);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Terminal Card */
+    .terminal {
+      background: #090f1d;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 22px 50px -15px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .term-bar {
+      background: #111a2e;
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .term-dots { display: flex; gap: 6px; }
+    .term-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .term-dots span:nth-child(1) { background: #ef4444; }
+    .term-dots span:nth-child(2) { background: #f59e0b; }
+    .term-dots span:nth-child(3) { background: #10b981; }
+
+    .term-title { font-size: 0.75rem; color: var(--muted); }
+
+    .term-body {
+      padding: 1.15rem 1.25rem;
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+
+    .t-prompt { color: var(--green); }
+    .t-cmd { color: #f8fafc; font-weight: 600; }
+    .t-head { color: var(--cyan); margin-top: 0.35rem; display: block; }
+    .t-ok { color: #34d399; }
+    .t-dim { color: #64748b; }
 
     /* Sections */
-    section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
-    h2 { font-size: 1.5rem; margin-bottom: 1.5rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    section {
+      padding: 3.75rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-head {
+      margin-bottom: 2rem;
+    }
+
+    .sec-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Stack Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1.4rem;
+      transition: all 0.22s ease;
     }
-    .card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--text); }
-    .card .meta { font-size: 0.85rem; color: var(--accent); margin-bottom: 0.75rem; font-weight: 600; }
-    .card p, .card li { color: var(--muted); font-size: 0.93rem; }
-    .card ul { padding-left: 1.15rem; margin-top: 0.4rem; }
-    .card li { margin-bottom: 0.35rem; }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
+    .card:hover {
+      border-color: var(--border-accent);
+      background: var(--card-hover);
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
     .tag {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 0.78rem;
-      padding: 0.2rem 0.6rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 0.25rem 0.6rem;
       border-radius: 6px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      color: #bae6fd;
     }
 
-    footer { padding: 2.25rem 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    /* Project Cards */
+    .proj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 1.1rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--cyan);
+    }
 
-    @media (max-width: 640px) {
-      .hero h1 { font-size: 1.85rem; }
-      .nav-links { display: none; }
+    .proj-link:hover { text-decoration: underline; }
+
+    /* Experience / Certs */
+    .exp-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .exp-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--cyan);
+      margin-bottom: 0.3rem;
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(14, 116, 144, 0.18));
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; padding: 3rem 0 2.5rem; }
+      .grid-3, .exp-list { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; font-size: 0.84rem; }
     }
   </style>
 </head>
 <body>
-
   <header>
-    <div class="container nav">
-      <div class="brand">varel<span>.mirzandi</span></div>
+    <div class="nav-wrap">
+      <a href="#" class="brand">varel<span>.mirzandi</span></a>
       <nav class="nav-links">
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
+        <a href="#experience">Credentials</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="pill">● Available for Network &amp; SysAdmin Roles</div>
-      <h1>Varel Bambang Mirzandi</h1>
-      <div class="subtitle">D4 Computer Engineering Student @ PENS | Network Engineer &amp; Linux SysAdmin</div>
-      <p>
-        Berfokus pada infrastruktur jaringan, administrasi server Linux, otomatisasi container/DevOps, serta sistem embedded &amp; IoT. Berpengalaman membangun node jaringan ISP, mengelola infrastruktur web hosting berbasis Linux, dan memegang lisensi MikroTik Certified Network Associate (MTCNA).
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/varelmirzandi" target="_blank">Explore GitHub</a>
-        <a class="btn btn-outline" href="#projects">View Technical Labs</a>
-        <a class="btn btn-outline" href="mailto:varelmirzandi@gmail.com">Contact via Email</a>
+  <main>
+    <!-- Hero -->
+    <div class="hero">
+      <div>
+        <div class="status-badge">
+          <span class="dot"></span>
+          Available for Network &amp; SysAdmin Roles
+        </div>
+        <h1>Varel Bambang Mirzandi</h1>
+        <p class="subtitle">D4 Computer Engineering Student @ PENS | Network Engineer &amp; Linux SysAdmin</p>
+        <p class="hero-desc">
+          Berfokus pada arsitektur jaringan, administrasi server Linux, keamanan TLS &amp; reverse proxy, serta sistem telemetri IoT berbasis mikrokontroler. Berpengalaman membangun node jaringan ISP, mengelola infrastruktur web Linux, dan memegang sertifikasi MikroTik Certified Network Associate (MTCNA).
+        </p>
+        <div class="cta-row">
+          <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="btn btn-primary">Explore GitHub</a>
+          <a href="#projects" class="btn btn-secondary">View Technical Labs</a>
+          <a href="#contact" class="btn btn-secondary">Contact</a>
+        </div>
       </div>
-    </section>
 
+      <!-- Terminal Showcase -->
+      <div class="terminal" aria-label="Linux lab healthcheck terminal preview">
+        <div class="term-bar">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <div class="term-title">bmbngsh@desktop:~/linux-server-automation</div>
+        </div>
+        <div class="term-body">
+          <div><span class="t-prompt">$</span> <span class="t-cmd">./scripts/lab-healthcheck.sh</span></div>
+          <span class="t-head">[1/3] Systemd Services</span>
+          <div>  - nginx.service         : <span class="t-ok">ACTIVE</span></div>
+          <div>  - iot-telemetry.service : <span class="t-ok">ACTIVE</span></div>
+          <span class="t-head">[2/3] Reverse Proxy &amp; Local TLS</span>
+          <div>  - https://portfolio.local     -&gt; <span class="t-ok">HTTP 200</span></div>
+          <div>  - https://iot.local/api/stats -&gt; <span class="t-ok">HTTP 200</span></div>
+          <span class="t-head">[3/3] Network &amp; Routing</span>
+          <div>  - MikroTik RB951Ui-2nD  : <span class="t-ok">NAT / Firewall OK</span></div>
+          <div class="t-dim" style="margin-top:0.45rem;"># Local Root CA verified • Zero TLS warnings</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
     <section id="skills">
-      <h2>Core Technical Stack</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Networking &amp; Infrastructure</h3>
-          <p>Perancangan topologi, routing &amp; switching, manajemen bandwidth, serta VPN tunneling.</p>
-          <div class="tags">
-            <span class="tag">MikroTik RouterOS</span>
-            <span class="tag">MTCNA Certified</span>
-            <span class="tag">Routing &amp; Switching</span>
-            <span class="tag">L2TP / VPN Tunneling</span>
-            <span class="tag">Cisco Packet Tracer</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Linux, Automation &amp; Embedded</h3>
-          <p>Administrasi server multi-distro, deployment container, otomasi konfigurasi, dan akuisisi sensor.</p>
-          <div class="tags">
-            <span class="tag">Ubuntu / Debian / AlmaLinux</span>
-            <span class="tag">Nginx &amp; DirectAdmin</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Ansible</span>
-            <span class="tag">Bash Scripting</span>
-            <span class="tag">ESP32 / LM35</span>
-          </div>
-        </div>
+      <div class="sec-head">
+        <div class="sec-kicker">// Core Technical Stack</div>
+        <h2>Infrastruktur, Jaringan &amp; Sistem</h2>
       </div>
-    </section>
-
-    <section id="projects">
-      <h2>Featured Repositories</h2>
       <div class="grid-3">
         <div class="card">
-          <h3>network-infrastructure-labs</h3>
-          <div class="meta">MikroTik RouterOS &amp; Packet Tracer</div>
-          <p>Konfigurasi router RB951Ui-2nD tersanitasi (segmentasi subnet, DHCP, Simple Queue, NAT) dan panduan troubleshooting jaringan.</p>
+          <h3>Network Engineering</h3>
+          <p>Perancangan topologi routing, segmentasi VLAN, firewall filter, NAT, dan analisis trafik jaringan skala kampus maupun node ISP.</p>
           <div class="tags">
-            <span class="tag">RouterOS 7</span>
-            <span class="tag">Simple Queue</span>
-            <span class="tag">Troubleshooting</span>
+            <span class="tag">MikroTik RouterOS</span>
+            <span class="tag">Cisco IOS / Packet Tracer</span>
+            <span class="tag">ACL &amp; NAT</span>
+            <span class="tag">TCP/IP &amp; Subnetting</span>
           </div>
-          <p style="margin-top:0.9rem;"><a href="https://github.com/varelmirzandi/network-infrastructure-labs" target="_blank">Buka Repository →</a></p>
+        </div>
+        <div class="card">
+          <h3>Linux SysAdmin &amp; Web</h3>
+          <p>Administrasi server Ubuntu, konfigurasi virtual host &amp; reverse proxy Nginx, manajemen daemon systemd, dan automasi Bash.</p>
+          <div class="tags">
+            <span class="tag">Ubuntu Linux</span>
+            <span class="tag">Nginx Reverse Proxy</span>
+            <span class="tag">OpenSSL / Local CA</span>
+            <span class="tag">Systemd &amp; Bash</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Embedded &amp; IoT Telemetry</h3>
+          <p>Akuisisi data sensor analog, pengondisian sinyal hardware, serta integrasi backend telemetri dan visualisasi web real-time.</p>
+          <div class="tags">
+            <span class="tag">ESP32 / Arduino</span>
+            <span class="tag">LM35 + Op-Amp + LPF</span>
+            <span class="tag">Python HTTP API</span>
+            <span class="tag">Firebase RTDB</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="sec-head">
+        <div class="sec-kicker">// Featured Repositories</div>
+        <h2>Dokumentasi Lab &amp; Proyek Teknis</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Linux Server Automation</h3>
+          <p>Konfigurasi multi-domain Nginx reverse proxy dengan HTTPS Local Root CA tepercaya, layanan daemon systemd, dan skrip Bash health-check.</p>
+          <div class="tags">
+            <span class="tag">Nginx</span>
+            <span class="tag">TLS/PKI</span>
+            <span class="tag">Systemd</span>
+            <span class="tag">Bash</span>
+          </div>
+          <a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank" rel="noopener" class="proj-link">Lihat Repository &rarr;</a>
         </div>
 
         <div class="card">
-          <h3>esp32-temp-monitoring</h3>
-          <div class="meta">Embedded IoT &amp; Analog Conditioning</div>
-          <p>Node pemantauan suhu menggunakan ESP32 dan sensor LM35 dengan pengondisi sinyal (op-amp &amp; low-pass filter) serta antarmuka web.</p>
+          <h3>ESP32 + LM35 Telemetry</h3>
+          <p>Sistem pemantauan suhu terdistribusi dengan penguat operasional, low-pass filter, API JSON Python, dan dashboard grafik real-time.</p>
           <div class="tags">
             <span class="tag">ESP32</span>
             <span class="tag">LM35</span>
-            <span class="tag">Op-Amp &amp; LPF</span>
+            <span class="tag">Python API</span>
+            <span class="tag">Telemetry UI</span>
           </div>
-          <p style="margin-top:0.9rem;"><a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank">Buka Repository →</a></p>
+          <a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank" rel="noopener" class="proj-link">Lihat Repository &rarr;</a>
         </div>
 
         <div class="card">
-          <h3>linux-server-automation</h3>
-          <div class="meta">SysAdmin, Ansible &amp; Docker</div>
-          <p>Kumpulan skrip Bash health-check, playbook Ansible baseline server, serta contoh konfigurasi container Docker.</p>
+          <h3>Network Infrastructure Labs</h3>
+          <p>Kumpulan konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.</p>
           <div class="tags">
-            <span class="tag">Bash</span>
-            <span class="tag">Ansible</span>
-            <span class="tag">Docker</span>
+            <span class="tag">RouterOS</span>
+            <span class="tag">Cisco ACL</span>
+            <span class="tag">NAT</span>
+            <span class="tag">Lab Docs</span>
           </div>
-          <p style="margin-top:0.9rem;"><a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank">Buka Repository →</a></p>
+          <a href="https://github.com/varelmirzandi/network-infrastructure-labs" target="_blank" rel="noopener" class="proj-link">Lihat Repository &rarr;</a>
         </div>
       </div>
     </section>
 
+    <!-- Experience & Certification -->
     <section id="experience">
-      <h2>Experience &amp; Credentials</h2>
-      <div class="grid-2">
+      <div class="sec-head">
+        <div class="sec-kicker">// Background &amp; Certification</div>
+        <h2>Sertifikasi &amp; Pengalaman Praktis</h2>
+      </div>
+      <div class="exp-list">
         <div class="card">
-          <h3>Network &amp; Server Intern</h3>
-          <div class="meta">APJII Jawa Timur</div>
-          <ul>
-            <li>Membangun dan mengonfigurasi infrastruktur teknis Node 2 APJII Jawa Timur serta pengujian server utama.</li>
-            <li>Instalasi perangkat jaringan, konfigurasi router/AP Wi-Fi, dan troubleshooting jalur internet ISP klien.</li>
-            <li>Pemateri teknis dan asisten pelatihan jaringan bagi peserta eksternal.</li>
-          </ul>
+          <div class="exp-meta">CERTIFICATION • MIKROTIK</div>
+          <h3>MikroTik Certified Network Associate (MTCNA)</h3>
+          <p>Tersertifikasi resmi dalam manajemen RouterOS, routing statis, firewall filter/NAT, QoS bandwidth management, serta wireless &amp; tunneling.</p>
         </div>
         <div class="card">
-          <h3>Cloud &amp; Server Administrator</h3>
-          <div class="meta">Independent Hosting Infrastructure</div>
-          <ul>
-            <li>Mengelola lingkungan web hosting berbasis Linux dan panel DirectAdmin untuk layanan web, database, dan email.</li>
-            <li>Mengamankan akses remote administrasi melalui kebijakan routing, firewall, dan VPN tunneling.</li>
-            <li>Tersertifikasi MTCNA, Linux System Admin, Docker, Ansible, dan Cloud Engineering 101.</li>
-          </ul>
+          <div class="exp-meta">ACADEMIC &amp; FIELD LABS • PENS</div>
+          <h3>D4 Teknik Komputer — Politeknik Elektronika Negeri Surabaya</h3>
+          <p>Aktif mengerjakan praktikum jaringan komputer, pemrosesan sinyal &amp; sistem, serta pengelolaan node jaringan ISP dan hosting web berbasis Linux.</p>
         </div>
       </div>
     </section>
 
-    <section id="contact" style="border-bottom:none;">
-      <h2>Get in Touch</h2>
-      <div class="card">
-        <p>Terbuka untuk peluang magang (internship), posisi entry-level Network Engineer / Linux SysAdmin, maupun kolaborasi proyek infrastruktur dan IoT.</p>
-        <p style="margin-top:0.75rem;">
-          <strong>Email:</strong> <a href="mailto:varelmirzandi@gmail.com">varelmirzandi@gmail.com</a> &nbsp;•&nbsp;
-          <strong>GitHub:</strong> <a href="https://github.com/varelmirzandi" target="_blank">github.com/varelmirzandi</a>
-        </p>
+    <!-- Contact -->
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <div class="sec-kicker">// Get In Touch</div>
+          <h2 style="margin-bottom:0.35rem;">Terbuka untuk Diskusi &amp; Peluang Kolaborasi</h2>
+          <p style="color:var(--muted);font-size:0.92rem;">Tertarik berdiskusi seputar administrasi server Linux, infrastruktur jaringan, atau proyek IoT? Silakan hubungi melalui GitHub.</p>
+        </div>
+        <div class="cta-row">
+          <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="btn btn-primary">GitHub @varelmirzandi</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      Served locally via Nginx on Ubuntu • Varel Bambang Mirzandi (Surabaya, Indonesia)
-    </div>
+    <span>&copy; 2026 Varel Bambang Mirzandi</span>
+    <span>Served via Nginx &bull; TLS Secured</span>
   </footer>
-
 </body>
 </html>
+EOF
