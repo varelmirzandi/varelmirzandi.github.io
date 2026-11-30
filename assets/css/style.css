@@ -1159,3 +1159,29 @@ footer {
     transform: none !important;
   }
 }
+
+
+/* Adaptive Logo Visibility Across Dark & Light Modes */
+[data-theme="dark"] .m-icon-wrap img,
+[data-theme="dark"] .stack-img img,
+[data-theme="dark"] .banner-box img {
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65)) brightness(1.18) contrast(1.12);
+}
+
+[data-theme="light"] .m-icon-wrap img,
+[data-theme="light"] .stack-img img,
+[data-theme="light"] .banner-box img {
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.25)) contrast(1.22) saturate(1.15);
+}
+
+[data-theme="light"] .m-icon-wrap,
+[data-theme="light"] .stack-img {
+  background: rgba(15, 23, 42, 0.07);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="dark"] .m-icon-wrap,
+[data-theme="dark"] .stack-img {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(148, 163, 184, 0.24);
+}
