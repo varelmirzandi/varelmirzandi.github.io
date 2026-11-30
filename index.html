@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="assets/img/favicon-vm.png" />
+  <link rel="icon" type="image/png" href="assets/img/favicon-V2.png" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <script>
     (function () {
@@ -28,7 +28,7 @@
   <header>
     <div class="nav-inner">
       <a href="#home" class="brand">
-        <span class="brand-icon"><img src="assets/img/favicon-vm.png" alt="VM" /></span>
+        <span class="brand-icon"><img src="assets/img/favicon-V2.png" alt="VM Logo" /></span>
         <span>VarelMirzandi</span>
       </a>
       <div class="nav-right">
@@ -83,16 +83,25 @@
 
         <div class="mini-metrics">
           <div class="m-box">
-            <div class="m-label">REVERSE PROXY</div>
-            <div class="m-val">Nginx TLS</div>
+            <img src="assets/img/nginx.png" alt="Nginx" />
+            <div>
+              <div class="m-label">PROXY</div>
+              <div class="m-val">Nginx TLS</div>
+            </div>
           </div>
           <div class="m-box">
-            <div class="m-label">DAEMON</div>
-            <div class="m-val">Systemd</div>
+            <img src="assets/img/ubuntu.png" alt="Ubuntu" />
+            <div>
+              <div class="m-label">SYSTEM</div>
+              <div class="m-val">Ubuntu</div>
+            </div>
           </div>
           <div class="m-box">
-            <div class="m-label">ROUTING</div>
-            <div class="m-val">RouterOS</div>
+            <img src="assets/img/mikrotik.png" alt="MikroTik" />
+            <div>
+              <div class="m-label">ROUTER</div>
+              <div class="m-val">RouterOS</div>
+            </div>
           </div>
         </div>
 
@@ -131,7 +140,7 @@
 
         <div class="avatar-wrap">
           <div class="avatar-frame">
-            <img src="assets/img/favicon-vm.png" alt="Varel Bambang Mirzandi" />
+            <img src="assets/img/favicon-V2.png" alt="Varel Bambang Mirzandi" />
           </div>
         </div>
       </div>
@@ -172,7 +181,7 @@
       <div id="pane-projects" class="pane is-active">
         <div class="grid-3 reveal">
           <div class="card">
-            <div class="banner-box" style="background:linear-gradient(135deg,#1e1b4b,#3730a3);">Nginx + TLS + Systemd</div>
+            <div class="banner-box"><img src="assets/img/nginx.png" alt="Linux Server Automation" /></div>
             <h3>Linux Server Automation</h3>
             <p style="color:var(--muted);font-size:0.88rem;">Multi-domain Nginx reverse proxy dengan Local Root CA tepercaya, systemd service, dan skrip Bash health-check.</p>
             <div class="tags">
@@ -185,7 +194,7 @@
           </div>
 
           <div class="card">
-            <div class="banner-box" style="background:linear-gradient(135deg,#0f172a,#0369a1);">ESP32 + LM35 + Python API</div>
+            <div class="banner-box"><img src="assets/img/esp32.jpeg" alt="ESP32 + LM35 Telemetry" /></div>
             <h3>ESP32 + LM35 Telemetry</h3>
             <p style="color:var(--muted);font-size:0.88rem;">Sistem pemantauan suhu dengan pengondisian sinyal hardware, API JSON Python, dan grafik real-time.</p>
             <div class="tags">
@@ -198,7 +207,7 @@
           </div>
 
           <div class="card">
-            <div class="banner-box" style="background:linear-gradient(135deg,#2e1065,#6d28d9);">RouterOS + Cisco ACL/NAT</div>
+            <div class="banner-box"><img src="assets/img/cisco.jpeg" alt="Network Infrastructure Labs" /></div>
             <h3>Network Infrastructure Labs</h3>
             <p style="color:var(--muted);font-size:0.88rem;">Konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.</p>
             <div class="tags">
@@ -216,17 +225,17 @@
       <div id="pane-certs" class="pane">
         <div class="grid-3">
           <div class="card">
-            <div class="banner-box" style="background:linear-gradient(135deg,#1e1b4b,#4338ca);">MTCNA</div>
+            <div class="banner-box"><img src="assets/img/mtcna.png" alt="MTCNA Certificate" /></div>
             <h3>MikroTik Certified Network Associate</h3>
             <p style="color:var(--muted);font-size:0.88rem;">Sertifikasi resmi manajemen RouterOS, routing statis, firewall filter/NAT, QoS, dan tunneling.</p>
           </div>
           <div class="card">
-            <div class="banner-box" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);">Routing &amp; ACL</div>
+            <div class="banner-box"><img src="assets/img/routing.png" alt="Routing and ACL" /></div>
             <h3>Computer Network Infrastructure Lab</h3>
             <p style="color:var(--muted);font-size:0.88rem;">Praktikum topologi jaringan, subnetting, Access Control List, dan NAT pada Cisco Packet Tracer.</p>
           </div>
           <div class="card">
-            <div class="banner-box" style="background:linear-gradient(135deg,#042f2e,#0f766e);">IoT Telemetry</div>
+            <div class="banner-box"><img src="assets/img/iot.png" alt="IoT Telemetry" /></div>
             <h3>Signal Conditioning &amp; Sensor Telemetry</h3>
             <p style="color:var(--muted);font-size:0.88rem;">Pengondisian sinyal sensor suhu LM35 dengan op-amp &amp; low-pass filter serta integrasi backend web.</p>
           </div>
@@ -234,19 +243,19 @@
 
         <div id="extraCerts" class="grid-3 extra-certs">
           <div class="card">
-            <div class="banner-box" style="background:linear-gradient(135deg,#312e81,#6d28d9);">Nginx &amp; TLS</div>
-            <h3>Linux Reverse Proxy &amp; Local PKI</h3>
-            <p style="color:var(--muted);font-size:0.88rem;">Konfigurasi virtual host HTTPS, Local Root CA tepercaya, serta daemon systemd pada Ubuntu Linux.</p>
+            <div class="banner-box"><img src="assets/img/mikrotik.png" alt="MikroTik RouterOS" /></div>
+            <h3>RouterOS Firewall &amp; Traffic Control</h3>
+            <p style="color:var(--muted);font-size:0.88rem;">Konfigurasi NAT, filter rule, bandwidth queue, dan manajemen antarmuka jaringan.</p>
           </div>
           <div class="card">
-            <div class="banner-box" style="background:linear-gradient(135deg,#1e293b,#334155);">Bash &amp; Ops</div>
-            <h3>Automated Lab Healthcheck</h3>
-            <p style="color:var(--muted);font-size:0.88rem;">Pembuatan skrip automasi untuk memantau status layanan, endpoint API, sertifikat TLS, dan memori.</p>
+            <div class="banner-box"><img src="assets/img/ubuntu.png" alt="Ubuntu Linux" /></div>
+            <h3>Linux Server &amp; Reverse Proxy</h3>
+            <p style="color:var(--muted);font-size:0.88rem;">Pengelolaan layanan Nginx, sertifikat TLS lokal, daemon systemd, dan skrip Bash.</p>
           </div>
           <div class="card">
-            <div class="banner-box" style="background:linear-gradient(135deg,#172554,#0369a1);">Signals &amp; DSP</div>
-            <h3>Time &amp; Frequency Domain Analysis</h3>
-            <p style="color:var(--muted);font-size:0.88rem;">Pembangkitan sinyal, analisis spektrum FFT, dan pemrosesan sinyal sistem di perkuliahan.</p>
+            <div class="banner-box"><img src="assets/img/python.png" alt="Python API" /></div>
+            <h3>Python Telemetry &amp; Automation</h3>
+            <p style="color:var(--muted);font-size:0.88rem;">Pengembangan endpoint JSON telemetri sensor dan skrip pengujian sistem.</p>
           </div>
         </div>
 
@@ -258,12 +267,12 @@
       <!-- Pane 3: Tech Stack -->
       <div id="pane-stack" class="pane">
         <div class="stack-grid">
-          <div class="card stack-card"><div class="stack-badge">MT</div><div style="font-weight:700;font-size:0.85rem;">MikroTik</div></div>
-          <div class="card stack-card"><div class="stack-badge">CS</div><div style="font-weight:700;font-size:0.85rem;">Cisco IOS</div></div>
-          <div class="card stack-card"><div class="stack-badge">LN</div><div style="font-weight:700;font-size:0.85rem;">Ubuntu Linux</div></div>
-          <div class="card stack-card"><div class="stack-badge">NX</div><div style="font-weight:700;font-size:0.85rem;">Nginx</div></div>
-          <div class="card stack-card"><div class="stack-badge">32</div><div style="font-weight:700;font-size:0.85rem;">ESP32</div></div>
-          <div class="card stack-card"><div class="stack-badge">PY</div><div style="font-weight:700;font-size:0.85rem;">Python</div></div>
+          <div class="card stack-card"><div class="stack-img"><img src="assets/img/mikrotik.png" alt="MikroTik" /></div><div style="font-weight:700;font-size:0.85rem;">MikroTik</div></div>
+          <div class="card stack-card"><div class="stack-img"><img src="assets/img/cisco.jpeg" alt="Cisco" /></div><div style="font-weight:700;font-size:0.85rem;">Cisco</div></div>
+          <div class="card stack-card"><div class="stack-img"><img src="assets/img/ubuntu.png" alt="Ubuntu" /></div><div style="font-weight:700;font-size:0.85rem;">Ubuntu</div></div>
+          <div class="card stack-card"><div class="stack-img"><img src="assets/img/nginx.png" alt="Nginx" /></div><div style="font-weight:700;font-size:0.85rem;">Nginx</div></div>
+          <div class="card stack-card"><div class="stack-img"><img src="assets/img/esp32.jpeg" alt="ESP32" /></div><div style="font-weight:700;font-size:0.85rem;">ESP32</div></div>
+          <div class="card stack-card"><div class="stack-img"><img src="assets/img/python.png" alt="Python" /></div><div style="font-weight:700;font-size:0.85rem;">Python</div></div>
         </div>
       </div>
     </section>
