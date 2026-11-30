@@ -49,9 +49,9 @@
   const reveals = document.querySelectorAll('.reveal');
   reveals.forEach((el) => {
     const parentGrid = el.parentElement;
-    if (parentGrid && (parentGrid.classList.contains('grid-3') || parentGrid.classList.contains('stats-row'))) {
+    if (parentGrid && (parentGrid.classList.contains('grid-3') || parentGrid.classList.contains('stats-row') || parentGrid.classList.contains('pillars-grid'))) {
       const idx = Array.from(parentGrid.children).indexOf(el);
-      el.style.setProperty('--delay', (idx * 180) + 'ms');
+      el.style.setProperty('--delay', (idx * 160) + 'ms');
     }
   });
 
@@ -62,7 +62,7 @@
         io.unobserve(en.target);
       }
     });
-  }, { threshold: 0.18, rootMargin: '0px 0px -55px 0px' });
+  }, { threshold: 0.16, rootMargin: '0px 0px -45px 0px' });
   reveals.forEach((el) => io.observe(el));
 
   // Scroll Progress, Parallax, Active Nav & Back-to-Top
@@ -71,7 +71,7 @@
   const orbRight = document.querySelector('.orb-right');
   const avatarCard = document.querySelector('.avatar-card');
   const backTopBtn = document.getElementById('backToTop');
-  const sections = ['home', 'about', 'portfolio', 'contact'].map((id) => document.getElementById(id));
+  const sections = ['home', 'about', 'portfolio', 'arcade', 'contact'].map((id) => document.getElementById(id));
   const navLinks = document.querySelectorAll('.nav-link');
   const mNavLinks = document.querySelectorAll('.m-nav-item');
 
@@ -173,9 +173,7 @@
     });
   });
 
-  if (searchInput) {
-    searchInput.addEventListener('input', applyShowcaseFilters);
-  }
+  if (searchInput) searchInput.addEventListener('input', applyShowcaseFilters);
 
   if (seeMoreBtn && extraCerts) {
     seeMoreBtn.addEventListener('click', () => {
@@ -183,6 +181,195 @@
       seeMoreBtn.textContent = opened ? 'See Less ↑' : 'See More ↓';
       applyShowcaseFilters();
     });
+  }
+
+  // Mini Game: Packet Catcher on Canvas
+  const canvas = document.getElementById('packetCanvas');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  const startBtn = document.getElementById('btnStartGame');
+  const leftBtn = document.getElementById('btnMoveLeft');
+  const rightBtn = document.getElementById('btnMoveRight');
+  const scoreEl = document.getElementById('gameScore');
+  const bestEl = document.getElementById('gameBest');
+  const livesEl = document.getElementById('gameLives');
+  const statusEl = document.getElementById('gameStatusText');
+  const BEST_KEY = 'varel-packet-best-v1';
+
+  let bestScore = Number(localStorage.getItem(BEST_KEY) || '0');
+  if (bestEl) bestEl.textContent = String(bestScore);
+
+  let running = false;
+  let score = 0;
+  let lives = 3;
+  let rafId = null;
+  let spawnTimer = 0;
+  let keys = { left: false, right: false };
+
+  const catcher = { x: 450, y: 235, w: 112, h: 20, speed: 7.5 };
+  let drops = [];
+
+  function drawIdleScene() {
+    if (!ctx || !canvas) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.14)';
+    ctx.font = '600 16px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('NODE: Nginx + RouterOS Ready • Catch [200] & [TLS], Avoid [ERR]', canvas.width / 2, canvas.height / 2 - 8);
+    drawCatcher();
+  }
+
+  function drawCatcher() {
+    if (!ctx) return;
+    ctx.save();
+    ctx.fillStyle = '#6366f1';
+    ctx.beginPath();
+    ctx.roundRect(catcher.x - catcher.w / 2, catcher.y, catcher.w, catcher.h, 8);
+    ctx.fill();
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 11px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('GATEWAY NODE', catcher.x, catcher.y + 14);
+    ctx.restore();
+  }
+
+  function spawnDrop() {
+    if (!canvas) return;
+    const isBad = Math.random() < 0.28;
+    const goodLabels = ['200 OK', 'TLS 1.3', 'PING 4ms', 'RTDB'];
+    const badLabels = ['502 ERR', 'DROP', 'TIMEOUT'];
+    drops.push({
+      x: 45 + Math.random() * (canvas.width - 90),
+      y: -18,
+      r: 18,
+      vy: 2.3 + Math.min(3.5, score * 0.06) + Math.random() * 1.1,
+      bad: isBad,
+      label: isBad
+        ? badLabels[Math.floor(Math.random() * badLabels.length)]
+        : goodLabels[Math.floor(Math.random() * goodLabels.length)]
+    });
+  }
+
+  function updateGame() {
+    if (!running || !ctx || !canvas) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (keys.left) catcher.x -= catcher.speed;
+    if (keys.right) catcher.x += catcher.speed;
+    catcher.x = Math.max(catcher.w / 2 + 8, Math.min(canvas.width - catcher.w / 2 - 8, catcher.x));
+
+    spawnTimer++;
+    const interval = Math.max(24, 52 - Math.floor(score / 4));
+    if (spawnTimer >= interval) {
+      spawnDrop();
+      spawnTimer = 0;
+    }
+
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const d = drops[i];
+      d.y += d.vy;
+
+      const hitX = Math.abs(d.x - catcher.x) < catcher.w / 2 + d.r * 0.65;
+      const hitY = d.y + d.r >= catcher.y && d.y - d.r <= catcher.y + catcher.h;
+
+      if (hitX && hitY) {
+        if (d.bad) {
+          lives--;
+          if (livesEl) livesEl.textContent = String(lives);
+          if (statusEl) statusEl.textContent = `Kena ${d.label}! Nyawa berkurang.`;
+          if (lives <= 0) {
+            running = false;
+            cancelAnimationFrame(rafId);
+            if (statusEl) statusEl.textContent = `Game Over! Skor akhir: ${score}. Klik Start Game untuk main lagi.`;
+            if (startBtn) startBtn.textContent = 'Play Again';
+            drawIdleScene();
+            return;
+          }
+        } else {
+          score++;
+          if (scoreEl) scoreEl.textContent = String(score);
+          if (score > bestScore) {
+            bestScore = score;
+            localStorage.setItem(BEST_KEY, String(bestScore));
+            if (bestEl) bestEl.textContent = String(bestScore);
+          }
+        }
+        drops.splice(i, 1);
+        continue;
+      }
+
+      if (d.y - d.r > canvas.height) {
+        drops.splice(i, 1);
+        continue;
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = d.bad ? 'rgba(239, 68, 68, 0.22)' : 'rgba(16, 185, 129, 0.2)';
+      ctx.fill();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = d.bad ? '#f87171' : '#34d399';
+      ctx.stroke();
+      ctx.fillStyle = d.bad ? '#fca5a5' : '#a7f3d0';
+      ctx.font = '700 9px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(d.label, d.x, d.y + 3);
+      ctx.restore();
+    }
+
+    drawCatcher();
+    rafId = requestAnimationFrame(updateGame);
+  }
+
+  function startGame() {
+    if (!canvas) return;
+    cancelAnimationFrame(rafId);
+    score = 0;
+    lives = 3;
+    drops = [];
+    spawnTimer = 0;
+    catcher.x = canvas.width / 2;
+    running = true;
+    if (scoreEl) scoreEl.textContent = '0';
+    if (livesEl) livesEl.textContent = '3';
+    if (statusEl) statusEl.textContent = 'Menangkap paket...';
+    if (startBtn) startBtn.textContent = 'Restart';
+    rafId = requestAnimationFrame(updateGame);
+  }
+
+  if (startBtn) startBtn.addEventListener('click', startGame);
+  if (leftBtn) {
+    leftBtn.addEventListener('pointerdown', () => { keys.left = true; });
+    leftBtn.addEventListener('pointerup', () => { keys.left = false; });
+    leftBtn.addEventListener('pointerleave', () => { keys.left = false; });
+  }
+  if (rightBtn) {
+    rightBtn.addEventListener('pointerdown', () => { keys.right = true; });
+    rightBtn.addEventListener('pointerup', () => { keys.right = false; });
+    rightBtn.addEventListener('pointerleave', () => { keys.right = false; });
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') keys.left = true;
+    if (e.key === 'ArrowRight') keys.right = true;
+  });
+  window.addEventListener('keyup', (e) => {
+    if (e.key === 'ArrowLeft') keys.left = false;
+    if (e.key === 'ArrowRight') keys.right = false;
+  });
+
+  if (canvas) {
+    const moveToClientX = (clientX) => {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      catcher.x = (clientX - rect.left) * scaleX;
+    };
+    canvas.addEventListener('pointermove', (e) => { if (running) moveToClientX(e.clientX); });
+    canvas.addEventListener('pointerdown', (e) => { if (running) moveToClientX(e.clientX); });
+    drawIdleScene();
   }
 
   // Project Detail Modal + Copy Link
@@ -232,17 +419,12 @@
       document.getElementById('pmTitle').textContent = item.title;
       document.getElementById('pmDesc').textContent = item.desc;
       document.getElementById('pmLink').href = item.repo;
-      if (pmBullets) {
-        pmBullets.innerHTML = item.bullets.map((b) => `<li>${b}</li>`).join('');
-      }
+      if (pmBullets) pmBullets.innerHTML = item.bullets.map((b) => `<li>${b}</li>`).join('');
       modalBg.classList.add('is-open');
     });
   });
 
-  function closeModal() {
-    if (modalBg) modalBg.classList.remove('is-open');
-  }
-
+  function closeModal() { if (modalBg) modalBg.classList.remove('is-open'); }
   document.getElementById('pmClose').addEventListener('click', closeModal);
   modalBg.addEventListener('click', (e) => { if (e.target === modalBg) closeModal(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
@@ -259,7 +441,7 @@
     });
   }
 
-  // Comments (Local Storage) with Char Counter & Delete for Visitor Notes
+  // Comments (Local Storage)
   const KEY = 'varel-comments-v2';
   const defaults = [
     { id: 'pinned-1', name: 'Varel', pinned: true, date: '2026', msg: 'Thank you for visiting! Feel free to explore my Linux, network, and IoT labs.' }
@@ -268,9 +450,7 @@
   const mEl = document.getElementById('cMsg');
   const msgCounter = document.getElementById('msgCounter');
   if (mEl && msgCounter) {
-    mEl.addEventListener('input', () => {
-      msgCounter.textContent = `${mEl.value.length} / 280`;
-    });
+    mEl.addEventListener('input', () => { msgCounter.textContent = `${mEl.value.length} / 280`; });
   }
 
   function getComments() {
@@ -280,13 +460,8 @@
     } catch (_) { return defaults; }
   }
 
-  function saveComments(items) {
-    localStorage.setItem(KEY, JSON.stringify(items));
-  }
-
-  function esc(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
+  function saveComments(items) { localStorage.setItem(KEY, JSON.stringify(items)); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
   function renderComments() {
     const list = document.getElementById('commentList');
