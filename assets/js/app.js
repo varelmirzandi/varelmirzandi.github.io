@@ -209,21 +209,18 @@
   let drops = [];
 
   function getThemePalette() {
-    const styles = getComputedStyle(document.documentElement);
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     return {
-      isLight,
-      bg: styles.getPropertyValue('--canvas-bg').trim() || (isLight ? '#eef2ff' : '#070c1c'),
-      grid: styles.getPropertyValue('--canvas-grid').trim() || 'rgba(148, 163, 184, 0.08)',
-      text: styles.getPropertyValue('--canvas-text').trim() || (isLight ? '#1e293b' : '#cbd5e1'),
-      nodeFill: isLight ? '#4f46e5' : '#6366f1',
-      nodeStroke: isLight ? '#0284c7' : '#38bdf8',
-      goodFill: isLight ? 'rgba(5, 150, 105, 0.16)' : 'rgba(16, 185, 129, 0.22)',
-      goodStroke: isLight ? '#059669' : '#34d399',
-      goodText: isLight ? '#065f46' : '#a7f3d0',
-      badFill: isLight ? 'rgba(220, 38, 38, 0.15)' : 'rgba(239, 68, 68, 0.22)',
-      badStroke: isLight ? '#dc2626' : '#f87171',
-      badText: isLight ? '#991b1b' : '#fca5a5'
+      bg: '#eaf0fb',
+      grid: 'rgba(79, 70, 229, 0.09)',
+      text: '#1e293b',
+      nodeFill: '#4f46e5',
+      nodeStroke: '#0284c7',
+      goodFill: 'rgba(5, 150, 105, 0.16)',
+      goodStroke: '#059669',
+      goodText: '#065f46',
+      badFill: 'rgba(220, 38, 38, 0.15)',
+      badStroke: '#dc2626',
+      badText: '#991b1b'
     };
   }
 
@@ -557,28 +554,6 @@
     if (msgCounter) msgCounter.textContent = '0 / 280';
     renderComments();
     showToast('Pesan berhasil dikirim!');
-  });
-
-  // Theme Toggle (Instant & Smooth Without Blocking Scroll)
-  const htmlEl = document.documentElement;
-  const tBtn = document.getElementById('themeToggle');
-
-  function syncThemeText() {
-    const light = htmlEl.getAttribute('data-theme') === 'light';
-    tBtn.textContent = light ? '☾ Dark' : '☀ Light';
-  }
-  syncThemeText();
-
-  tBtn.addEventListener('click', () => {
-    const next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    htmlEl.setAttribute('data-theme', next);
-    localStorage.setItem('portfolio-theme', next);
-    syncThemeText();
-    if (!running) drawIdleScene();
-    document.body.classList.remove('theme-flash');
-    void document.body.offsetWidth;
-    document.body.classList.add('theme-flash');
-    setTimeout(() => document.body.classList.remove('theme-flash'), 380);
   });
 
   const yr = document.getElementById('yr');
