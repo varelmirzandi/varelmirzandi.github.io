@@ -1,6 +1,5 @@
-sudo tee /var/www/html/index.html > /dev/null <<'EOF'
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,20 +7,70 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('portfolio-theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const theme = saved || (prefersLight ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <style>
-    :root {
+    :root,
+    [data-theme="dark"] {
       --bg: #060b16;
-      --bg-soft: #0c1424;
-      --card: rgba(15, 23, 42, 0.72);
-      --card-hover: rgba(22, 34, 58, 0.9);
-      --border: rgba(148, 163, 184, 0.14);
-      --border-accent: rgba(56, 189, 248, 0.42);
+      --bg-elevated: #0c1424;
+      --card: rgba(15, 23, 42, 0.74);
+      --card-hover: rgba(22, 34, 58, 0.92);
+      --border: rgba(148, 163, 184, 0.15);
+      --border-accent: rgba(56, 189, 248, 0.45);
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --blue: #3b82f6;
-      --cyan: #38bdf8;
+      --accent: #38bdf8;
+      --accent-2: #3b82f6;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --accent-border: rgba(56, 189, 248, 0.24);
+      --tag-text: #bae6fd;
       --green: #10b981;
-      --amber: #f59e0b;
+      --green-soft: rgba(16, 185, 129, 0.12);
+      --green-border: rgba(16, 185, 129, 0.35);
+      --green-text: #6ee7b7;
+      --grid-line: rgba(148, 163, 184, 0.045);
+      --orb-1: rgba(56, 189, 248, 0.16);
+      --orb-2: rgba(59, 130, 246, 0.15);
+      --header-bg: rgba(6, 11, 22, 0.78);
+      --term-bg: #090f1d;
+      --term-bar: #111a2e;
+      --term-text: #cbd5e1;
+      --shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.7);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --card: rgba(255, 255, 255, 0.85);
+      --card-hover: #ffffff;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-accent: rgba(2, 132, 199, 0.45);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #2563eb;
+      --accent-soft: rgba(2, 132, 199, 0.09);
+      --accent-border: rgba(2, 132, 199, 0.24);
+      --tag-text: #0369a1;
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.1);
+      --green-border: rgba(5, 150, 105, 0.3);
+      --green-text: #047857;
+      --grid-line: rgba(15, 23, 42, 0.045);
+      --orb-1: rgba(14, 165, 233, 0.14);
+      --orb-2: rgba(99, 102, 241, 0.11);
+      --header-bg: rgba(248, 250, 252, 0.82);
+      --term-bg: #0f172a;
+      --term-bar: #1e293b;
+      --term-text: #e2e8f0;
+      --shadow: 0 18px 38px -18px rgba(15, 23, 42, 0.18);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,17 +79,67 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.11), transparent 36%),
-        radial-gradient(circle at 85% 22%, rgba(59, 130, 246, 0.11), transparent 38%),
-        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
       color: var(--text);
       line-height: 1.65;
       overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     a { color: inherit; text-decoration: none; }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--green));
+      transition: width 0.08s linear;
+    }
+
+    /* Ambient Orbs */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      top: -110px;
+      left: -80px;
+      background: var(--orb-1);
+    }
+
+    .orb-2 {
+      width: 460px;
+      height: 460px;
+      top: 12%;
+      right: -120px;
+      background: var(--orb-2);
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, 24px) scale(1.06); }
+      100% { transform: translate(-18px, 36px) scale(0.96); }
+    }
 
     /* Navbar */
     header {
@@ -49,17 +148,19 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
       z-index: 50;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(6, 11, 22, 0.78);
+      background: var(--header-bg);
       border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
     }
 
     .nav-wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 0.95rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1rem;
     }
 
     .brand {
@@ -69,20 +170,67 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
       letter-spacing: -0.02em;
     }
 
-    .brand span { color: var(--cyan); }
+    .brand span { color: var(--accent); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
 
     .nav-links {
       display: flex;
-      gap: 1.75rem;
+      gap: 1.5rem;
       font-size: 0.9rem;
       color: var(--muted);
       font-weight: 500;
     }
 
+    .nav-links a {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
     .nav-links a:hover { color: var(--text); }
 
-    /* Container */
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.22s ease;
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-1px);
+    }
+
+    /* Main Layout */
     main {
+      position: relative;
+      z-index: 1;
       max-width: 1120px;
       margin: 0 auto;
       padding: 0 1.5rem;
@@ -97,6 +245,19 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
       align-items: center;
     }
 
+    .hero-enter {
+      animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-enter-delay {
+      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .status-badge {
       display: inline-flex;
       align-items: center;
@@ -105,9 +266,9 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: var(--green-text);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
       margin-bottom: 1.35rem;
     }
 
@@ -136,7 +297,7 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
     .subtitle {
       font-size: 1.08rem;
       font-weight: 600;
-      background: linear-gradient(90deg, var(--cyan), #60a5fa);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 1.25rem;
@@ -163,19 +324,19 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
       border-radius: 10px;
       font-size: 0.9rem;
       font-weight: 600;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
       border: 1px solid transparent;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #2563eb, #0284c7);
-      color: #fff;
-      box-shadow: 0 8px 24px -6px rgba(37, 99, 235, 0.55);
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #ffffff;
+      box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.5);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px -6px rgba(56, 189, 248, 0.65);
+      box-shadow: 0 14px 28px -8px rgba(56, 189, 248, 0.6);
     }
 
     .btn-secondary {
@@ -192,21 +353,28 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
 
     /* Terminal Card */
     .terminal {
-      background: #090f1d;
-      border: 1px solid var(--border);
+      background: var(--term-bg);
+      color: var(--term-text);
+      border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 14px;
-      box-shadow: 0 22px 50px -15px rgba(0, 0, 0, 0.75);
+      box-shadow: var(--shadow);
       overflow: hidden;
       font-family: 'JetBrains Mono', monospace;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .terminal:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
     }
 
     .term-bar {
-      background: #111a2e;
+      background: var(--term-bar);
       padding: 0.7rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
 
     .term-dots { display: flex; gap: 6px; }
@@ -215,20 +383,34 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
     .term-dots span:nth-child(2) { background: #f59e0b; }
     .term-dots span:nth-child(3) { background: #10b981; }
 
-    .term-title { font-size: 0.75rem; color: var(--muted); }
+    .term-title { font-size: 0.75rem; color: #94a3b8; }
 
     .term-body {
       padding: 1.15rem 1.25rem;
       font-size: 0.78rem;
       line-height: 1.7;
-      color: #cbd5e1;
     }
 
-    .t-prompt { color: var(--green); }
+    .t-prompt { color: #34d399; }
     .t-cmd { color: #f8fafc; font-weight: 600; }
-    .t-head { color: var(--cyan); margin-top: 0.35rem; display: block; }
+    .t-head { color: #38bdf8; margin-top: 0.35rem; display: block; }
     .t-ok { color: #34d399; }
     .t-dim { color: #64748b; }
+
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 13px;
+      background: #38bdf8;
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 1.1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
 
     /* Sections */
     section {
@@ -236,16 +418,14 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
       border-top: 1px solid var(--border);
     }
 
-    .sec-head {
-      margin-bottom: 2rem;
-    }
+    .sec-head { margin-bottom: 2rem; }
 
     .sec-kicker {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--cyan);
+      color: var(--accent);
       margin-bottom: 0.35rem;
     }
 
@@ -255,7 +435,7 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
       letter-spacing: -0.02em;
     }
 
-    /* Stack Grid */
+    /* Grids & Cards */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -263,34 +443,49 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
     }
 
     .card {
+      position: relative;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1.4rem;
-      transition: all 0.22s ease;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+      overflow: hidden;
     }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::before { opacity: 1; }
 
     .card:hover {
       border-color: var(--border-accent);
       background: var(--card-hover);
-      transform: translateY(-3px);
+      transform: translateY(-4px);
     }
 
     .card h3 {
+      position: relative;
       font-size: 1.05rem;
       margin-bottom: 0.65rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
     .card p {
+      position: relative;
       font-size: 0.88rem;
       color: var(--muted);
       margin-bottom: 1rem;
     }
 
     .tags {
+      position: relative;
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
@@ -301,25 +496,25 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
       font-size: 0.74rem;
       padding: 0.25rem 0.6rem;
       border-radius: 6px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      color: #bae6fd;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--tag-text);
     }
 
-    /* Project Cards */
     .proj-link {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
       margin-top: 1.1rem;
       font-size: 0.84rem;
       font-weight: 600;
-      color: var(--cyan);
+      color: var(--accent);
+      transition: transform 0.2s ease;
     }
 
-    .proj-link:hover { text-decoration: underline; }
+    .proj-link:hover { transform: translateX(3px); }
 
-    /* Experience / Certs */
     .exp-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -327,15 +522,29 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
     }
 
     .exp-meta {
+      position: relative;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.76rem;
-      color: var(--cyan);
+      color: var(--accent);
       margin-bottom: 0.3rem;
+    }
+
+    /* Reveal on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Contact Box */
     .contact-box {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(14, 116, 144, 0.18));
+      background: linear-gradient(135deg, var(--card), var(--accent-soft));
       border: 1px solid var(--border-accent);
       border-radius: 16px;
       padding: 2rem;
@@ -344,9 +553,12 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
+      box-shadow: var(--shadow);
     }
 
     footer {
+      position: relative;
+      z-index: 1;
       max-width: 1120px;
       margin: 0 auto;
       padding: 2rem 1.5rem 3rem;
@@ -362,27 +574,45 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
     @media (max-width: 880px) {
       .hero { grid-template-columns: 1fr; padding: 3rem 0 2.5rem; }
       .grid-3, .exp-list { grid-template-columns: 1fr; }
-      .nav-links { gap: 1rem; font-size: 0.84rem; }
+      .nav-links { gap: 0.9rem; font-size: 0.82rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .dot, .cursor, .hero-enter, .hero-enter-delay { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
   <header>
     <div class="nav-wrap">
       <a href="#" class="brand">varel<span>.mirzandi</span></a>
-      <nav class="nav-links">
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Credentials</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Credentials</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Ganti tema gelap atau terang">
+          <span id="themeIcon">☀</span>
+          <span id="themeLabel">Light</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
     <!-- Hero -->
     <div class="hero">
-      <div>
+      <div class="hero-enter">
         <div class="status-badge">
           <span class="dot"></span>
           Available for Network &amp; SysAdmin Roles
@@ -400,13 +630,13 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
       </div>
 
       <!-- Terminal Showcase -->
-      <div class="terminal" aria-label="Linux lab healthcheck terminal preview">
+      <div class="terminal hero-enter-delay" aria-label="Linux lab healthcheck terminal preview">
         <div class="term-bar">
           <div class="term-dots"><span></span><span></span><span></span></div>
           <div class="term-title">bmbngsh@desktop:~/linux-server-automation</div>
         </div>
         <div class="term-body">
-          <div><span class="t-prompt">$</span> <span class="t-cmd">./scripts/lab-healthcheck.sh</span></div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">./scripts/lab-healthcheck.sh</span><span class="cursor"></span></div>
           <span class="t-head">[1/3] Systemd Services</span>
           <div>  - nginx.service         : <span class="t-ok">ACTIVE</span></div>
           <div>  - iot-telemetry.service : <span class="t-ok">ACTIVE</span></div>
@@ -422,12 +652,12 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
 
     <!-- Skills -->
     <section id="skills">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div class="sec-kicker">// Core Technical Stack</div>
         <h2>Infrastruktur, Jaringan &amp; Sistem</h2>
       </div>
       <div class="grid-3">
-        <div class="card">
+        <div class="card reveal" style="--delay: 0ms;">
           <h3>Network Engineering</h3>
           <p>Perancangan topologi routing, segmentasi VLAN, firewall filter, NAT, dan analisis trafik jaringan skala kampus maupun node ISP.</p>
           <div class="tags">
@@ -437,7 +667,7 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
             <span class="tag">TCP/IP &amp; Subnetting</span>
           </div>
         </div>
-        <div class="card">
+        <div class="card reveal" style="--delay: 90ms;">
           <h3>Linux SysAdmin &amp; Web</h3>
           <p>Administrasi server Ubuntu, konfigurasi virtual host &amp; reverse proxy Nginx, manajemen daemon systemd, dan automasi Bash.</p>
           <div class="tags">
@@ -447,7 +677,7 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
             <span class="tag">Systemd &amp; Bash</span>
           </div>
         </div>
-        <div class="card">
+        <div class="card reveal" style="--delay: 180ms;">
           <h3>Embedded &amp; IoT Telemetry</h3>
           <p>Akuisisi data sensor analog, pengondisian sinyal hardware, serta integrasi backend telemetri dan visualisasi web real-time.</p>
           <div class="tags">
@@ -462,12 +692,12 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
 
     <!-- Projects -->
     <section id="projects">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div class="sec-kicker">// Featured Repositories</div>
         <h2>Dokumentasi Lab &amp; Proyek Teknis</h2>
       </div>
       <div class="grid-3">
-        <div class="card">
+        <div class="card reveal" style="--delay: 0ms;">
           <h3>Linux Server Automation</h3>
           <p>Konfigurasi multi-domain Nginx reverse proxy dengan HTTPS Local Root CA tepercaya, layanan daemon systemd, dan skrip Bash health-check.</p>
           <div class="tags">
@@ -479,7 +709,7 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
           <a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank" rel="noopener" class="proj-link">Lihat Repository &rarr;</a>
         </div>
 
-        <div class="card">
+        <div class="card reveal" style="--delay: 90ms;">
           <h3>ESP32 + LM35 Telemetry</h3>
           <p>Sistem pemantauan suhu terdistribusi dengan penguat operasional, low-pass filter, API JSON Python, dan dashboard grafik real-time.</p>
           <div class="tags">
@@ -491,7 +721,7 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
           <a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank" rel="noopener" class="proj-link">Lihat Repository &rarr;</a>
         </div>
 
-        <div class="card">
+        <div class="card reveal" style="--delay: 180ms;">
           <h3>Network Infrastructure Labs</h3>
           <p>Kumpulan konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.</p>
           <div class="tags">
@@ -507,17 +737,17 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
 
     <!-- Experience & Certification -->
     <section id="experience">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div class="sec-kicker">// Background &amp; Certification</div>
         <h2>Sertifikasi &amp; Pengalaman Praktis</h2>
       </div>
       <div class="exp-list">
-        <div class="card">
+        <div class="card reveal" style="--delay: 0ms;">
           <div class="exp-meta">CERTIFICATION • MIKROTIK</div>
           <h3>MikroTik Certified Network Associate (MTCNA)</h3>
           <p>Tersertifikasi resmi dalam manajemen RouterOS, routing statis, firewall filter/NAT, QoS bandwidth management, serta wireless &amp; tunneling.</p>
         </div>
-        <div class="card">
+        <div class="card reveal" style="--delay: 90ms;">
           <div class="exp-meta">ACADEMIC &amp; FIELD LABS • PENS</div>
           <h3>D4 Teknik Komputer — Politeknik Elektronika Negeri Surabaya</h3>
           <p>Aktif mengerjakan praktikum jaringan komputer, pemrosesan sinyal &amp; sistem, serta pengelolaan node jaringan ISP dan hosting web berbasis Linux.</p>
@@ -527,7 +757,7 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
 
     <!-- Contact -->
     <section id="contact">
-      <div class="contact-box">
+      <div class="contact-box reveal">
         <div>
           <div class="sec-kicker">// Get In Touch</div>
           <h2 style="margin-bottom:0.35rem;">Terbuka untuk Diskusi &amp; Peluang Kolaborasi</h2>
@@ -544,6 +774,58 @@ sudo tee /var/www/html/index.html > /dev/null <<'EOF'
     <span>&copy; 2026 Varel Bambang Mirzandi</span>
     <span>Served via Nginx &bull; TLS Secured</span>
   </footer>
+
+  <script>
+    // Theme Toggle
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function syncThemeButton() {
+      const isLight = htmlEl.getAttribute('data-theme') === 'light';
+      themeIcon.textContent = isLight ? '☾' : '☀';
+      themeLabel.textContent = isLight ? 'Dark' : 'Light';
+    }
+
+    syncThemeButton();
+
+    toggleBtn.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      htmlEl.setAttribute('data-theme', next);
+      localStorage.setItem('portfolio-theme', next);
+      syncThemeButton();
+    });
+
+    // Scroll Progress Bar
+    const progressEl = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      progressEl.style.width = pct.toFixed(2) + '%';
+    }, { passive: true });
+
+    // Reveal on Scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Card Spotlight Effect
+    document.querySelectorAll('.card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+  </script>
 </body>
 </html>
-EOF
