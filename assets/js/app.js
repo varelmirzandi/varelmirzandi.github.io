@@ -16,20 +16,20 @@
       roleEl.textContent = cur.slice(0, cIdx);
       if (cIdx === cur.length) {
         del = true;
-        setTimeout(tickRole, 1800);
+        setTimeout(tickRole, 2600);
         return;
       }
-      setTimeout(tickRole, 60);
+      setTimeout(tickRole, 95);
     } else {
       cIdx--;
       roleEl.textContent = cur.slice(0, cIdx);
       if (cIdx === 0) {
         del = false;
         pIdx = (pIdx + 1) % phrases.length;
-        setTimeout(tickRole, 350);
+        setTimeout(tickRole, 520);
         return;
       }
-      setTimeout(tickRole, 32);
+      setTimeout(tickRole, 50);
     }
   }
   tickRole();
@@ -40,7 +40,7 @@
     const parentGrid = el.parentElement;
     if (parentGrid && (parentGrid.classList.contains('grid-3') || parentGrid.classList.contains('stats-row'))) {
       const idx = Array.from(parentGrid.children).indexOf(el);
-      el.style.setProperty('--delay', (idx * 105) + 'ms');
+      el.style.setProperty('--delay', (idx * 180) + 'ms');
     }
   });
 
@@ -51,7 +51,7 @@
         io.unobserve(en.target);
       }
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  }, { threshold: 0.18, rootMargin: '0px 0px -55px 0px' });
   reveals.forEach((el) => io.observe(el));
 
   // Scroll Progress Bar + Subtle Orb & Avatar Parallax

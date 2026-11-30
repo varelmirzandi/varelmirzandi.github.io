@@ -24,7 +24,7 @@
   --surface: rgba(255, 255, 255, 0.94);
   --surface-hover: #ffffff;
   --elevated: #ffffff;
-  --img-stage: #f1f5f9;
+  --img-stage: #0f172a;
   --border: rgba(15, 23, 42, 0.11);
   --border-active: rgba(79, 70, 229, 0.48);
   --text: #0f172a;
@@ -234,10 +234,10 @@ header {
 
 .reveal {
   opacity: 0;
-  transform: translateY(28px) scale(0.98);
+  transform: translateY(34px) scale(0.975);
   transition:
-    opacity 0.78s var(--ease) var(--delay, 0ms),
-    transform 0.88s var(--spring) var(--delay, 0ms);
+    opacity 1.15s var(--ease) var(--delay, 0ms),
+    transform 1.25s var(--ease) var(--delay, 0ms);
   will-change: opacity, transform;
 }
 
@@ -471,7 +471,8 @@ header {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: #ffffff;
+  background: #0f172a;
+  border: 1px solid rgba(129, 140, 248, 0.32);
   padding: 3px;
   display: flex;
   align-items: center;
@@ -680,11 +681,11 @@ section.sec { padding: 3.75rem 0; }
 }
 
 .pane.is-active .card {
-  animation: panePop 0.55s var(--spring) both;
+  animation: panePop 0.85s var(--ease) both;
 }
 
-.pane.is-active .card:nth-child(2) { animation-delay: 80ms; }
-.pane.is-active .card:nth-child(3) { animation-delay: 160ms; }
+.pane.is-active .card:nth-child(2) { animation-delay: 140ms; }
+.pane.is-active .card:nth-child(3) { animation-delay: 280ms; }
 
 .grid-3 {
   display: grid;
@@ -770,13 +771,13 @@ section.sec { padding: 3.75rem 0; }
 }
 
 .stack-img {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   margin-bottom: 0.65rem;
   border-radius: 12px;
-  padding: 6px;
-  background: #ffffff;
-  border: 1px solid var(--border);
+  padding: 7px;
+  background: #0f172a;
+  border: 1px solid rgba(129, 140, 248, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
