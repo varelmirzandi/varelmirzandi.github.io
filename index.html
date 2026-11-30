@@ -6,7 +6,7 @@
   <title>Varel Bambang Mirzandi — Network Engineer & Linux SysAdmin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     (function () {
       const saved = localStorage.getItem('portfolio-theme');
@@ -18,11 +18,11 @@
   <style>
     :root,
     [data-theme="dark"] {
-      --bg: #050914;
-      --bg-elevated: #0b1222;
-      --card: rgba(13, 21, 38, 0.84);
-      --card-back: #091020;
-      --card-hover: rgba(19, 30, 54, 0.96);
+      --bg: #050811;
+      --bg-elevated: #0c1324;
+      --card: rgba(14, 22, 40, 0.86);
+      --card-hover: rgba(20, 32, 58, 0.98);
+      --modal-bg: #0b1222;
       --border: rgba(148, 163, 184, 0.14);
       --border-accent: rgba(56, 189, 248, 0.5);
       --text: #f8fafc;
@@ -36,23 +36,24 @@
       --green-soft: rgba(16, 185, 129, 0.12);
       --green-border: rgba(16, 185, 129, 0.35);
       --green-text: #6ee7b7;
-      --grid-line: rgba(148, 163, 184, 0.04);
-      --orb-1: rgba(56, 189, 248, 0.15);
-      --orb-2: rgba(99, 102, 241, 0.14);
-      --header-bg: rgba(5, 9, 20, 0.84);
-      --term-bg: #080e1c;
-      --term-bar: #10192e;
+      --grid-line: rgba(148, 163, 184, 0.035);
+      --glow-1: rgba(56, 189, 248, 0.16);
+      --glow-2: rgba(99, 102, 241, 0.15);
+      --header-bg: rgba(5, 8, 17, 0.82);
+      --term-bg: #070d1a;
+      --term-bar: #0f182e;
       --term-text: #e2e8f0;
-      --shadow: 0 22px 50px -20px rgba(0, 0, 0, 0.78);
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow: 0 24px 54px -22px rgba(0, 0, 0, 0.82);
+      --spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     [data-theme="light"] {
       --bg: #f8fafc;
       --bg-elevated: #ffffff;
       --card: rgba(255, 255, 255, 0.92);
-      --card-back: #f1f5f9;
       --card-hover: #ffffff;
+      --modal-bg: #ffffff;
       --border: rgba(15, 23, 42, 0.11);
       --border-accent: rgba(2, 132, 199, 0.48);
       --text: #0f172a;
@@ -60,20 +61,20 @@
       --accent: #0284c7;
       --accent-2: #4f46e5;
       --accent-soft: rgba(2, 132, 199, 0.1);
-      --accent-border: rgba(2, 132, 199, 0.25);
+      --accent-border: rgba(2, 132, 199, 0.24);
       --tag-text: #0369a1;
       --green: #059669;
       --green-soft: rgba(5, 150, 105, 0.1);
       --green-border: rgba(5, 150, 105, 0.3);
       --green-text: #047857;
-      --grid-line: rgba(15, 23, 42, 0.045);
-      --orb-1: rgba(14, 165, 233, 0.13);
-      --orb-2: rgba(99, 102, 241, 0.11);
-      --header-bg: rgba(248, 250, 252, 0.88);
+      --grid-line: rgba(15, 23, 42, 0.04);
+      --glow-1: rgba(14, 165, 233, 0.14);
+      --glow-2: rgba(99, 102, 241, 0.12);
+      --header-bg: rgba(248, 250, 252, 0.86);
       --term-bg: #0f172a;
       --term-bar: #1e293b;
       --term-text: #e2e8f0;
-      --shadow: 0 18px 38px -18px rgba(15, 23, 42, 0.16);
+      --shadow: 0 20px 42px -20px rgba(15, 23, 42, 0.18);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -89,22 +90,23 @@
       background: rgba(148, 163, 184, 0.25);
       border-radius: 999px;
     }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.42); }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       background-image:
+        radial-gradient(circle at 12% 10%, var(--glow-1), transparent 36%),
+        radial-gradient(circle at 88% 20%, var(--glow-2), transparent 38%),
         linear-gradient(var(--grid-line) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size: 36px 36px;
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      transition: background-color 0.45s var(--ease-smooth), color 0.45s var(--ease-smooth);
+      transition: background-color 0.45s var(--ease-out), color 0.45s var(--ease-out);
     }
 
     a { color: inherit; text-decoration: none; }
@@ -122,7 +124,7 @@
 
     .theme-swipe-layer.is-swiping {
       opacity: 1;
-      animation: swipeBottomLeftToTopRight 1.25s var(--ease-smooth) forwards;
+      animation: swipeBottomLeftToTopRight 1.15s var(--ease-out) forwards;
     }
 
     @keyframes swipeBottomLeftToTopRight {
@@ -131,100 +133,21 @@
       100% { clip-path: circle(190% at 0% 100%); opacity: 0; }
     }
 
-    /* Initial Page Intro */
-    .intro-curtain {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      animation: curtainOut 1.25s var(--ease-smooth) 0.22s forwards;
-    }
-
-    .intro-brand {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      animation: introTextPop 0.9s var(--ease-smooth) forwards;
-    }
-
-    .intro-brand span { color: var(--accent); }
-
-    @keyframes introTextPop {
-      from { opacity: 0; transform: translateY(12px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes curtainOut {
-      0% { opacity: 1; clip-path: inset(0 0 0 0); }
-      72% { opacity: 1; }
-      100% { opacity: 0; clip-path: inset(0 0 100% 0); visibility: hidden; }
-    }
-
-    /* Ambient Orbs */
-    .ambient-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      animation: floatOrb 22s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: 430px;
-      height: 430px;
-      top: -120px;
-      left: -80px;
-      background: var(--orb-1);
-    }
-
-    .orb-2 {
-      width: 470px;
-      height: 470px;
-      top: 15%;
-      right: -120px;
-      background: var(--orb-2);
-      animation-delay: -8s;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(28px, 24px) scale(1.06); }
-      100% { transform: translate(-18px, 36px) scale(0.96); }
-    }
-
     /* Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       background: var(--header-bg);
       border-bottom: 1px solid var(--border);
-      animation: headerDrop 1.05s var(--ease-smooth) 0.25s both;
-    }
-
-    @keyframes headerDrop {
-      from { opacity: 0; transform: translateY(-16px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .nav-wrap {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0.92rem 1.5rem;
+      padding: 0.9rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -239,12 +162,16 @@
       cursor: pointer;
     }
 
-    .brand span { color: var(--accent); }
+    .brand span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.9rem;
       flex-wrap: wrap;
     }
 
@@ -252,24 +179,23 @@
       position: relative;
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.2rem;
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 0.25rem;
-      border-radius: 10px;
+      padding: 0.24rem;
+      border-radius: 12px;
     }
 
     .tab-glider {
       position: absolute;
-      top: 0.25rem;
-      left: 0.25rem;
-      height: calc(100% - 0.5rem);
-      border-radius: 7px;
+      top: 0.24rem;
+      left: 0.24rem;
+      height: calc(100% - 0.48rem);
+      border-radius: 9px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      box-shadow: 0 2px 12px -4px var(--accent);
       pointer-events: none;
-      transition: transform 0.68s var(--ease-smooth), width 0.68s var(--ease-smooth);
+      transition: transform 0.6s var(--spring), width 0.6s var(--spring);
     }
 
     .tab-btn {
@@ -278,13 +204,13 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.86rem;
+      font-family: inherit;
+      font-size: 0.85rem;
       font-weight: 600;
       padding: 0.4rem 0.85rem;
-      border-radius: 7px;
+      border-radius: 9px;
       cursor: pointer;
-      transition: color 0.35s ease;
+      transition: color 0.3s ease;
     }
 
     .tab-btn:hover,
@@ -303,60 +229,53 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.45s var(--ease-smooth), border-color 0.35s ease;
+      transition: all 0.35s var(--ease-out);
     }
 
     .theme-btn:hover {
       border-color: var(--border-accent);
-      transform: translateY(-1px) scale(1.03);
+      transform: translateY(-1px);
     }
 
-    /* Main Container */
+    /* Main */
     main {
       position: relative;
       z-index: 1;
       flex: 1;
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
 
-    /* Tab Panels & Animations */
+    /* Framer-Motion-like Motion Primitives */
     .tab-panel { display: none; }
     .tab-panel.is-active { display: block; }
 
-    @keyframes maskSlideUp {
-      0% { opacity: 0; transform: translateY(115%); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes itemEnter {
-      0% { opacity: 0; transform: translateY(28px) scale(0.965); }
+    @keyframes fmReveal {
+      0% { opacity: 0; transform: translateY(26px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .mask-line { overflow: hidden; display: block; }
-    .mask-inner { display: block; opacity: 0; transform: translateY(115%); }
-    .tab-panel.is-animating .mask-inner {
-      animation: maskSlideUp 1.15s var(--ease-smooth) var(--d, 0ms) both;
+    .fm-item {
+      opacity: 0;
+      transform: translateY(26px) scale(0.97);
     }
 
-    .anim-item { opacity: 0; transform: translateY(28px) scale(0.965); }
-    .tab-panel.is-animating .anim-item {
-      animation: itemEnter 1.05s var(--ease-smooth) var(--d, 0ms) both;
+    .tab-panel.is-animating .fm-item {
+      animation: fmReveal 0.88s var(--spring) var(--delay, 0ms) both;
     }
 
-    /* Home Hero */
+    /* Hero */
     .hero {
-      padding: 4.5rem 0 3.5rem;
+      padding: 4.4rem 0 3.4rem;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 2.5rem;
       align-items: center;
     }
 
-    .status-badge {
+    .badge-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
@@ -367,21 +286,21 @@
       color: var(--green-text);
       background: var(--green-soft);
       border: 1px solid var(--green-border);
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.25rem;
     }
 
-    .dot {
+    .pulse-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--green);
       box-shadow: 0 0 10px var(--green);
-      animation: pulse 2.6s ease-in-out infinite;
+      animation: pulseDot 2.4s ease-in-out infinite;
     }
 
-    @keyframes pulse {
+    @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 0.45; transform: scale(0.82); }
     }
 
     h1 {
@@ -392,13 +311,17 @@
       margin-bottom: 0.7rem;
     }
 
-    .subtitle {
-      font-size: 1.08rem;
-      font-weight: 600;
+    .grad-text {
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 1.15rem;
+    }
+
+    .hero-sub {
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1.1rem;
     }
 
     .hero-desc {
@@ -408,31 +331,31 @@
       margin-bottom: 1.3rem;
     }
 
-    .pill-row {
+    .stack-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
       margin-bottom: 1.9rem;
     }
 
-    .pill {
+    .stack-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
+      font-size: 0.74rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 0.3rem 0.72rem;
-      border-radius: 999px;
-      transition: all 0.35s var(--ease-smooth);
+      color: var(--muted);
+      transition: all 0.3s var(--ease-out);
     }
 
-    .pill:hover {
+    .stack-pill:hover {
       color: var(--text);
       border-color: var(--border-accent);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
-    .cta-row {
+    .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.85rem;
@@ -442,54 +365,60 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.72rem 1.35rem;
-      border-radius: 10px;
+      padding: 0.74rem 1.35rem;
+      border-radius: 11px;
       font-size: 0.9rem;
       font-weight: 600;
-      transition: transform 0.5s var(--ease-smooth), box-shadow 0.45s ease, border-color 0.35s ease, background-color 0.35s ease;
-      border: 1px solid transparent;
       cursor: pointer;
+      border: 1px solid transparent;
       font-family: inherit;
+      transition: transform 0.45s var(--spring), box-shadow 0.35s ease, border-color 0.3s ease, background-color 0.3s ease;
       will-change: transform;
     }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent-2), var(--accent));
       color: #ffffff;
-      box-shadow: 0 10px 24px -8px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 26px -10px rgba(56, 189, 248, 0.5);
     }
 
     .btn-primary:hover {
-      box-shadow: 0 16px 32px -8px rgba(56, 189, 248, 0.65);
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 18px 34px -10px rgba(56, 189, 248, 0.65);
     }
 
-    .btn-secondary {
+    .btn-ghost {
       background: var(--card);
       border-color: var(--border);
       color: var(--text);
     }
 
-    .btn-secondary:hover {
+    .btn-ghost:hover {
       border-color: var(--border-accent);
       background: var(--card-hover);
+      transform: translateY(-2px);
     }
 
-    /* Terminal Showcase */
+    /* Terminal Widget */
     .terminal {
       background: var(--term-bg);
       color: var(--term-text);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 16px;
       box-shadow: var(--shadow);
       overflow: hidden;
       font-family: 'JetBrains Mono', monospace;
-      transform-style: preserve-3d;
-      will-change: transform;
+      transition: transform 0.5s var(--spring), border-color 0.35s ease;
+    }
+
+    .terminal:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-accent);
     }
 
     .term-bar {
       background: var(--term-bar);
-      padding: 0.65rem 1rem;
+      padding: 0.7rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -520,26 +449,19 @@
       padding: 0.22rem 0.6rem;
       border-radius: 6px;
       cursor: pointer;
-      transition: all 0.3s ease;
-      flex-shrink: 0;
-    }
-
-    .replay-btn:hover {
-      background: rgba(56, 189, 248, 0.22);
-      color: #e0f2fe;
     }
 
     .term-body {
       padding: 1.15rem 1.25rem;
       font-size: 0.78rem;
-      line-height: 1.7;
+      line-height: 1.72;
       min-height: 248px;
     }
 
     .t-line {
       opacity: 0;
       transform: translateY(6px);
-      transition: opacity 0.45s var(--ease-smooth), transform 0.45s var(--ease-smooth);
+      transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
     }
 
     .t-line.is-shown { opacity: 1; transform: translateY(0); }
@@ -556,23 +478,23 @@
       background: #38bdf8;
       vertical-align: middle;
       margin-left: 3px;
-      animation: blink 1.2s steps(1) infinite;
+      animation: blinkCursor 1.15s steps(1) infinite;
     }
 
-    @keyframes blink {
+    @keyframes blinkCursor {
       0%, 50% { opacity: 1; }
       51%, 100% { opacity: 0; }
     }
 
-    /* Tab Sections */
+    /* Sections */
     .tab-section { padding: 3.25rem 0 4rem; }
 
-    .sec-center {
+    .sec-header {
       text-align: center;
-      margin-bottom: 2.25rem;
+      margin-bottom: 2.2rem;
     }
 
-    .sec-kicker {
+    .sec-tag {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
       text-transform: uppercase;
@@ -582,42 +504,37 @@
     }
 
     h2 {
-      font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+      font-size: clamp(1.75rem, 3.2vw, 2.25rem);
       font-weight: 800;
       letter-spacing: -0.025em;
     }
 
     .sec-sub {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       max-width: 58ch;
       margin: 0.55rem auto 0;
     }
 
-    /* About Section Layout (ekizr inspired) */
+    /* About */
     .about-grid {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 2rem;
+      gap: 1.75rem;
       align-items: start;
     }
 
     .quote-box {
-      margin: 1.25rem 0 1.6rem;
+      margin: 1.2rem 0 1.5rem;
       padding: 0.95rem 1.15rem;
       border-left: 3px solid var(--accent);
       background: var(--accent-soft);
       border-radius: 0 10px 10px 0;
       font-style: italic;
-      color: var(--text);
       font-size: 0.92rem;
     }
 
-    .stats-stack {
-      display: grid;
-      gap: 1rem;
-      perspective: 1100px;
-    }
+    .stats-col { display: grid; gap: 1rem; }
 
     .stat-card {
       background: var(--card);
@@ -629,21 +546,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
+      transition: transform 0.45s var(--spring), border-color 0.3s ease;
     }
 
-    .stat-num {
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+    }
+
+    .stat-val {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--accent);
-      line-height: 1.1;
     }
 
-    .stat-label { font-weight: 700; font-size: 0.94rem; }
-    .stat-note { color: var(--muted); font-size: 0.8rem; }
-
-    /* Portfolio Sub-tabs & Filters */
-    .showcase-bar {
+    /* Portfolio Showcase */
+    .showcase-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -652,13 +571,13 @@
       margin-bottom: 1.75rem;
     }
 
-    .subtab-group {
+    .subtab-bar {
       display: inline-flex;
-      gap: 0.4rem;
+      gap: 0.35rem;
       background: var(--card);
       border: 1px solid var(--border);
       padding: 0.28rem;
-      border-radius: 10px;
+      border-radius: 11px;
     }
 
     .subtab-btn {
@@ -669,9 +588,9 @@
       font-size: 0.8rem;
       font-weight: 600;
       padding: 0.42rem 0.9rem;
-      border-radius: 7px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: all 0.3s var(--ease-smooth);
+      transition: all 0.3s var(--ease-out);
     }
 
     .subtab-btn.is-active {
@@ -680,26 +599,22 @@
       border: 1px solid var(--accent-border);
     }
 
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     .filter-pill {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.76rem;
       font-weight: 600;
-      padding: 0.35rem 0.8rem;
+      padding: 0.36rem 0.8rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.35s var(--ease-smooth);
+      transition: all 0.3s var(--ease-out);
     }
 
-    .filter-pill:hover { color: var(--text); border-color: var(--border-accent); }
+    .filter-pill:hover,
     .filter-pill.is-active {
       color: var(--text);
       background: var(--accent-soft);
@@ -709,211 +624,185 @@
     .subpanel { display: none; }
     .subpanel.is-active { display: block; }
 
-    /* Grids & Cards */
+    /* Cards & Framer-like Hover Lift */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.25rem;
-      perspective: 1200px;
     }
 
     .card {
-      position: relative;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 1.45rem;
       box-shadow: var(--shadow);
-      overflow: hidden;
-      transform-style: preserve-3d;
+      transition: transform 0.48s var(--spring), border-color 0.35s ease, background-color 0.35s ease;
       will-change: transform;
     }
 
-    .card.is-filtered-out { display: none; }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 65%);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      pointer-events: none;
-    }
-
-    .card:hover::before { opacity: 1; }
-    .card:hover { border-color: var(--border-accent); background: var(--card-hover); }
-
-    /* 3D Flip Project Card */
-    .flip-card {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 0 !important;
-      overflow: visible !important;
-      min-height: 295px;
-      cursor: pointer;
-    }
-
-    .flip-card::before { display: none; }
-    .flip-card:hover { background: transparent !important; }
-
-    .flip-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 295px;
-      transform-style: preserve-3d;
-      transition: transform 1.05s var(--ease-smooth);
-    }
-
-    .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
-
-    .flip-face {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 295px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.45rem;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.35s ease, background-color 0.35s ease;
-    }
-
-    .flip-front:hover { border-color: var(--border-accent); background: var(--card-hover); }
-
-    .flip-back {
-      position: absolute;
-      inset: 0;
-      transform: rotateY(180deg);
-      background: var(--card-back);
+    .card:hover {
+      transform: translateY(-6px) scale(1.01);
       border-color: var(--border-accent);
+      background: var(--card-hover);
     }
 
-    .flip-bullets {
-      list-style: none;
-      display: grid;
-      gap: 0.45rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin: 0.65rem 0 1rem;
-    }
+    .project-card { cursor: pointer; }
+    .project-card.is-filtered-out { display: none; }
 
-    .flip-bullets li::before {
-      content: "▹ ";
-      color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .flip-back-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 0.3rem 0.65rem;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .flip-back-btn:hover { color: var(--text); border-color: var(--border-accent); }
-
-    .card-cat {
-      position: relative;
+    .card-kicker {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
       color: var(--accent);
       margin-bottom: 0.35rem;
     }
 
-    .card h3 { position: relative; font-size: 1.06rem; margin-bottom: 0.55rem; }
-    .card p { position: relative; font-size: 0.88rem; color: var(--muted); margin-bottom: 0.9rem; }
+    .card h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 0.55rem; }
+    .card p { font-size: 0.89rem; color: var(--muted); margin-bottom: 1rem; }
 
-    .tags { position: relative; display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.42rem; }
 
     .tag {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.73rem;
-      padding: 0.22rem 0.58rem;
+      padding: 0.24rem 0.58rem;
       border-radius: 6px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--tag-text);
     }
 
-    .card-actions {
-      position: relative;
+    .card-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-top: 1rem;
-      padding-top: 0.65rem;
+      margin-top: 1.15rem;
+      padding-top: 0.7rem;
       border-top: 1px solid var(--border);
       font-size: 0.83rem;
       font-weight: 600;
     }
 
-    .detail-hint {
-      color: var(--muted);
+    .modal-hint {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
+      color: var(--muted);
     }
 
-    .proj-link {
-      display: inline-flex;
+    .repo-link { color: var(--accent); }
+    .repo-link:hover { text-decoration: underline; }
+
+    /* Framer-Motion-like Project Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(2, 6, 23, 0.74);
+      backdrop-filter: blur(8px);
+      display: none;
       align-items: center;
-      gap: 0.35rem;
-      color: var(--accent);
-      transition: transform 0.35s var(--ease-smooth);
+      justify-content: center;
+      padding: 1.25rem;
     }
 
-    .proj-link:hover { transform: translateX(3px); }
+    .modal-backdrop.is-open {
+      display: flex;
+      animation: backdropFade 0.28s var(--ease-out) forwards;
+    }
 
-    /* Contact & Comment Box (ekizr inspired) */
+    @keyframes backdropFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--modal-bg);
+      border: 1px solid var(--border-accent);
+      border-radius: 18px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+      animation: modalSpringIn 0.55s var(--spring) forwards;
+    }
+
+    @keyframes modalSpringIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { color: var(--text); border-color: var(--border-accent); }
+
+    .modal-list {
+      list-style: none;
+      margin: 1rem 0 1.35rem;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .modal-list li::before {
+      content: "▹ ";
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Contact & Notes */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.5rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
     }
 
-    .social-item {
+    .link-tile {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0.85rem 1rem;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
       margin-bottom: 0.75rem;
-      transition: all 0.35s var(--ease-smooth);
+      transition: all 0.35s var(--ease-out);
     }
 
-    .social-item:hover {
+    .link-tile:hover {
       border-color: var(--border-accent);
-      transform: translateX(3px);
+      transform: translateX(4px);
     }
 
-    .field-group { margin-bottom: 0.9rem; }
-    .field-label {
+    .field { margin-bottom: 0.9rem; }
+    .field label {
       display: block;
       font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 0.35rem;
       color: var(--muted);
+      margin-bottom: 0.35rem;
     }
 
-    .input-ctrl, .textarea-ctrl {
+    .field input, .field textarea {
       width: 100%;
       padding: 0.65rem 0.85rem;
       border-radius: 10px;
@@ -922,38 +811,35 @@
       color: var(--text);
       font-family: inherit;
       font-size: 0.88rem;
-      transition: border-color 0.25s ease;
     }
 
-    .input-ctrl:focus, .textarea-ctrl:focus {
+    .field input:focus, .field textarea:focus {
       outline: none;
       border-color: var(--border-accent);
     }
 
-    .textarea-ctrl { min-height: 92px; resize: vertical; }
+    .field textarea { min-height: 92px; resize: vertical; }
 
-    .comment-card {
+    .note-item {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1rem 1.2rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
 
-    .comment-head {
+    .note-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.4rem;
-      font-size: 0.84rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.85rem;
     }
 
-    .comment-author { font-weight: 700; }
-    .pinned-badge {
+    .pin-chip {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
-      padding: 0.15rem 0.5rem;
+      padding: 0.14rem 0.5rem;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
@@ -965,7 +851,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 1.75rem 1.5rem 2.5rem;
       border-top: 1px solid var(--border);
@@ -981,36 +867,25 @@
       .hero, .about-grid, .contact-grid { grid-template-columns: 1fr; }
       .grid-3 { grid-template-columns: 1fr; }
       .nav-wrap { flex-wrap: wrap; }
-      .tab-btn { padding: 0.34rem 0.6rem; font-size: 0.8rem; }
+      .tab-btn { padding: 0.34rem 0.62rem; font-size: 0.8rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .intro-curtain, .orb, .dot, .cursor, header, .theme-swipe-layer { animation: none; display: none; }
-      .mask-inner, .anim-item { opacity: 1; transform: none; animation: none !important; }
+      .pulse-dot, .cursor, .theme-swipe-layer { animation: none; display: none; }
+      .fm-item { opacity: 1; transform: none; animation: none !important; }
       .t-line { opacity: 1; transform: none; transition: none; }
-      .tab-glider, .flip-inner { transition: none; }
+      .tab-glider { transition: none; }
     }
   </style>
 </head>
 <body>
-  <!-- Diagonal Theme Swipe Overlay -->
   <div class="theme-swipe-layer" id="themeSwipeLayer" aria-hidden="true"></div>
-
-  <!-- Initial Page Intro -->
-  <div class="intro-curtain" aria-hidden="true">
-    <div class="intro-brand">varel<span>.mirzandi</span></div>
-  </div>
-
-  <div class="ambient-layer" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-  </div>
 
   <header>
     <div class="nav-wrap">
       <a href="#home" class="brand" data-tab-target="home">varel<span>.mirzandi</span></a>
       <div class="nav-right">
-        <nav class="tab-nav" id="tabNav" aria-label="Navigasi utama">
+        <nav class="tab-nav" aria-label="Navigasi portofolio">
           <div class="tab-glider" id="tabGlider" aria-hidden="true"></div>
           <button type="button" class="tab-btn is-active" data-tab-target="home">Home</button>
           <button type="button" class="tab-btn" data-tab-target="about">About</button>
@@ -1030,47 +905,51 @@
     <section id="panel-home" class="tab-panel is-active" aria-label="Home">
       <div class="hero">
         <div>
-          <div class="anim-item" style="--d: 180ms;">
-            <div class="status-badge">
-              <span class="dot"></span>
+          <div class="fm-item" style="--delay: 80ms;">
+            <div class="badge-pill">
+              <span class="pulse-dot"></span>
               Ready to Innovate • Network &amp; SysAdmin
             </div>
           </div>
-          <h1 class="mask-line"><span class="mask-inner" style="--d: 290ms;">Network &amp; Linux<br/>Systems Engineer</span></h1>
-          <p class="subtitle mask-line"><span class="mask-inner" style="--d: 420ms;">Varel Bambang Mirzandi • D4 Computer Engineering @ PENS</span></p>
-          <p class="hero-desc anim-item" style="--d: 540ms;">
+          <h1 class="fm-item" style="--delay: 180ms;">
+            <span class="grad-text">Network &amp; Linux</span><br/>Systems Engineer
+          </h1>
+          <p class="hero-sub fm-item" style="--delay: 280ms;">
+            Varel Bambang Mirzandi • D4 Computer Engineering @ PENS
+          </p>
+          <p class="hero-desc fm-item" style="--delay: 380ms;">
             Membangun infrastruktur jaringan yang andal, administrasi server Linux berbasis reverse proxy &amp; TLS, serta sistem telemetri IoT terintegrasi.
           </p>
-          <div class="pill-row anim-item" style="--d: 640ms;">
-            <span class="pill">MikroTik MTCNA</span>
-            <span class="pill">Nginx &amp; Systemd</span>
-            <span class="pill">ESP32 + LM35</span>
-            <span class="pill">Cisco Packet Tracer</span>
+          <div class="stack-pills fm-item" style="--delay: 480ms;">
+            <span class="stack-pill">MikroTik MTCNA</span>
+            <span class="stack-pill">Nginx &amp; Systemd</span>
+            <span class="stack-pill">ESP32 + LM35</span>
+            <span class="stack-pill">Cisco Packet Tracer</span>
           </div>
-          <div class="cta-row anim-item" style="--d: 740ms;">
-            <button type="button" class="btn btn-primary magnetic" data-tab-target="portfolio">View Portfolio</button>
-            <button type="button" class="btn btn-secondary magnetic" data-tab-target="about">About Me</button>
-            <button type="button" class="btn btn-secondary magnetic" data-tab-target="contact">Contact</button>
+          <div class="btn-row fm-item" style="--delay: 580ms;">
+            <button type="button" class="btn btn-primary" data-tab-target="portfolio">View Portfolio</button>
+            <button type="button" class="btn btn-ghost" data-tab-target="about">About Me</button>
+            <button type="button" class="btn btn-ghost" data-tab-target="contact">Contact</button>
           </div>
         </div>
 
-        <div class="terminal anim-item tilt-card" style="--d: 460ms;" aria-label="Linux lab healthcheck terminal">
+        <div class="terminal fm-item" style="--delay: 320ms;" aria-label="Terminal lab healthcheck">
           <div class="term-bar">
             <div class="term-dots"><span></span><span></span><span></span></div>
             <div class="term-title">bmbngsh@desktop:~/linux-server-automation</div>
-            <button type="button" class="replay-btn" id="replayTypingBtn" title="Putar ulang animasi ketik">↻ Replay</button>
+            <button type="button" class="replay-btn" id="replayTypingBtn">↻ Replay</button>
           </div>
           <div class="term-body" id="terminalBody">
-            <div><span class="t-prompt">$</span> <span class="t-cmd" id="typedCommand"></span><span class="cursor" id="termCursor"></span></div>
-            <span class="t-head t-line" data-step="1">[1/3] Systemd Services</span>
-            <div class="t-line" data-step="2">  - nginx.service         : <span class="t-ok">ACTIVE</span></div>
-            <div class="t-line" data-step="3">  - iot-telemetry.service : <span class="t-ok">ACTIVE</span></div>
-            <span class="t-head t-line" data-step="4">[2/3] Reverse Proxy &amp; Local TLS</span>
-            <div class="t-line" data-step="5">  - https://portfolio.local     -&gt; <span class="t-ok">HTTP 200</span></div>
-            <div class="t-line" data-step="6">  - https://iot.local/api/stats -&gt; <span class="t-ok">HTTP 200</span></div>
-            <span class="t-head t-line" data-step="7">[3/3] Network &amp; Routing</span>
-            <div class="t-line" data-step="8">  - MikroTik RB951Ui-2nD  : <span class="t-ok">NAT / Firewall OK</span></div>
-            <div class="t-dim t-line" data-step="9" style="margin-top:0.45rem;"># Local Root CA verified • Zero TLS warnings</div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd" id="typedCommand"></span><span class="cursor"></span></div>
+            <span class="t-head t-line">[1/3] Systemd Services</span>
+            <div class="t-line">  - nginx.service         : <span class="t-ok">ACTIVE</span></div>
+            <div class="t-line">  - iot-telemetry.service : <span class="t-ok">ACTIVE</span></div>
+            <span class="t-head t-line">[2/3] Reverse Proxy &amp; Local TLS</span>
+            <div class="t-line">  - https://portfolio.local     -&gt; <span class="t-ok">HTTP 200</span></div>
+            <div class="t-line">  - https://iot.local/api/stats -&gt; <span class="t-ok">HTTP 200</span></div>
+            <span class="t-head t-line">[3/3] Network &amp; Routing</span>
+            <div class="t-line">  - MikroTik RB951Ui-2nD  : <span class="t-ok">NAT / Firewall OK</span></div>
+            <div class="t-dim t-line" style="margin-top:0.45rem;"># Local Root CA verified • Zero TLS warnings</div>
           </div>
         </div>
       </div>
@@ -1078,51 +957,49 @@
 
     <!-- TAB 2: ABOUT -->
     <section id="panel-about" class="tab-panel tab-section" aria-label="About">
-      <div class="sec-center">
-        <div class="sec-kicker anim-item" style="--d: 60ms;">// Transforming Ideas Into Reliable Systems</div>
-        <h2 class="mask-line"><span class="mask-inner" style="--d: 140ms;">About Me</span></h2>
-        <p class="sec-sub anim-item" style="--d: 220ms;">Mahasiswa D4 Teknik Komputer PENS dengan fokus pada jaringan komputer, administrasi server Linux, dan sistem embedded.</p>
+      <div class="sec-header">
+        <div class="sec-tag fm-item" style="--delay: 60ms;">// Transforming Ideas Into Reliable Systems</div>
+        <h2 class="fm-item" style="--delay: 150ms;">About Me</h2>
+        <p class="sec-sub fm-item" style="--delay: 240ms;">Mahasiswa D4 Teknik Komputer PENS yang berfokus pada jaringan komputer, administrasi server Linux, dan sistem embedded.</p>
       </div>
 
       <div class="about-grid">
-        <div class="anim-item" style="--d: 280ms;">
-          <div class="card" style="padding:1.75rem;">
-            <div class="card-cat">// PROFILE</div>
-            <h3 style="font-size:1.35rem;">Hello, I'm Varel Bambang Mirzandi</h3>
-            <p>
-              Saya mahasiswa D4 Teknik Komputer di Politeknik Elektronika Negeri Surabaya (PENS) yang berfokus pada perancangan jaringan, administrasi server Linux, serta pengembangan sistem telemetri IoT. Terbiasa mengelola node jaringan ISP, mengamankan layanan lokal dengan TLS &amp; Nginx reverse proxy, serta mendokumentasikan praktikum jaringan.
-            </p>
-            <div class="quote-box">
-              "Menggunakan AI dan automasi sebagai akselerator rekayasa profesional—bukan pengganti pemahaman fundamental sistem."
-            </div>
-            <div class="cta-row">
-              <button type="button" class="btn btn-primary magnetic" data-tab-target="portfolio">View Portfolio</button>
-              <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="btn btn-secondary magnetic">GitHub @varelmirzandi</a>
-            </div>
+        <div class="card fm-item" style="--delay: 320ms;padding:1.75rem;">
+          <div class="card-kicker">// PROFILE</div>
+          <h3 style="font-size:1.35rem;">Hello, I'm Varel Bambang Mirzandi</h3>
+          <p>
+            Saya mahasiswa D4 Teknik Komputer di Politeknik Elektronika Negeri Surabaya (PENS) dengan fokus pada perancangan jaringan, administrasi server Linux, serta pengembangan sistem telemetri IoT. Berpengalaman mengelola node jaringan ISP, mengamankan layanan lokal dengan TLS &amp; Nginx reverse proxy, serta mendokumentasikan praktikum jaringan.
+          </p>
+          <div class="quote-box">
+            "Menggunakan AI dan automasi sebagai akselerator rekayasa profesional—bukan pengganti pemahaman fundamental sistem."
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-tab-target="portfolio">View Portfolio</button>
+            <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="btn btn-ghost">GitHub @varelmirzandi</a>
           </div>
         </div>
 
-        <div class="stats-stack">
-          <div class="stat-card anim-item tilt-card" style="--d: 340ms;">
+        <div class="stats-col">
+          <div class="stat-card fm-item" style="--delay: 380ms;">
             <div>
-              <div class="stat-label">Core Technical Labs</div>
-              <div class="stat-note">Linux Automation, IoT &amp; Network Labs</div>
+              <div style="font-weight:700;font-size:0.94rem;">Core Technical Labs</div>
+              <div style="color:var(--muted);font-size:0.8rem;">Linux Automation, IoT &amp; Network Labs</div>
             </div>
-            <div class="stat-num">03</div>
+            <div class="stat-val">03</div>
           </div>
-          <div class="stat-card anim-item tilt-card" style="--d: 450ms;">
+          <div class="stat-card fm-item" style="--delay: 480ms;">
             <div>
-              <div class="stat-label">Official Certification</div>
-              <div class="stat-note">MikroTik Certified Network Associate</div>
+              <div style="font-weight:700;font-size:0.94rem;">Official Certification</div>
+              <div style="color:var(--muted);font-size:0.8rem;">MikroTik Certified Network Associate</div>
             </div>
-            <div class="stat-num">MTCNA</div>
+            <div class="stat-val">MTCNA</div>
           </div>
-          <div class="stat-card anim-item tilt-card" style="--d: 560ms;">
+          <div class="stat-card fm-item" style="--delay: 580ms;">
             <div>
-              <div class="stat-label">Academic Track</div>
-              <div class="stat-note">D4 Teknik Komputer • PENS</div>
+              <div style="font-weight:700;font-size:0.94rem;">Academic Track</div>
+              <div style="color:var(--muted);font-size:0.8rem;">D4 Teknik Komputer • PENS</div>
             </div>
-            <div class="stat-num">D4</div>
+            <div class="stat-val">D4</div>
           </div>
         </div>
       </div>
@@ -1130,20 +1007,20 @@
 
     <!-- TAB 3: PORTFOLIO -->
     <section id="panel-portfolio" class="tab-panel tab-section" aria-label="Portfolio">
-      <div class="sec-center">
-        <div class="sec-kicker anim-item" style="--d: 60ms;">// Portfolio Showcase</div>
-        <h2 class="mask-line"><span class="mask-inner" style="--d: 140ms;">Projects, Certificates &amp; Tech Stack</span></h2>
-        <p class="sec-sub anim-item" style="--d: 220ms;">Jelajahi proyek lab teknis, sertifikasi jaringan, dan stack teknologi yang digunakan.</p>
+      <div class="sec-header">
+        <div class="sec-tag fm-item" style="--delay: 60ms;">// Portfolio Showcase</div>
+        <h2 class="fm-item" style="--delay: 150ms;">Projects, Certificates &amp; Tech Stack</h2>
+        <p class="sec-sub fm-item" style="--delay: 240ms;">Jelajahi proyek lab teknis, sertifikasi jaringan, dan stack teknologi yang digunakan.</p>
       </div>
 
-      <div class="showcase-bar anim-item" style="--d: 260ms;">
-        <div class="subtab-group" role="tablist" aria-label="Kategori portfolio">
+      <div class="showcase-top fm-item" style="--delay: 280ms;">
+        <div class="subtab-bar" role="tablist" aria-label="Kategori portfolio">
           <button type="button" class="subtab-btn is-active" data-subtab="projects">Projects</button>
           <button type="button" class="subtab-btn" data-subtab="certificates">Certificates</button>
           <button type="button" class="subtab-btn" data-subtab="stack">Tech Stack</button>
         </div>
 
-        <div class="filter-bar" id="projectFilters">
+        <div class="filter-pills" id="projectFilters">
           <button type="button" class="filter-pill is-active" data-filter="all">All (3)</button>
           <button type="button" class="filter-pill" data-filter="linux">Linux &amp; SysAdmin</button>
           <button type="button" class="filter-pill" data-filter="iot">IoT &amp; Embedded</button>
@@ -1151,117 +1028,54 @@
         </div>
       </div>
 
-      <!-- Sub-tab 1: Projects (3D Flip Cards) -->
+      <!-- Sub-tab 1: Projects -->
       <div id="subpanel-projects" class="subpanel is-active">
         <div class="grid-3">
-          <div class="card project-card flip-card anim-item" style="--d: 300ms;" data-category="linux">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div>
-                  <div class="card-cat">// LINUX &amp; SYSADMIN</div>
-                  <h3>Linux Server Automation</h3>
-                  <p>Multi-domain Nginx reverse proxy dengan HTTPS Local Root CA tepercaya, layanan systemd, dan skrip Bash health-check.</p>
-                  <div class="tags">
-                    <span class="tag">Nginx</span>
-                    <span class="tag">TLS/PKI</span>
-                    <span class="tag">Systemd</span>
-                    <span class="tag">Bash</span>
-                  </div>
-                </div>
-                <div class="card-actions">
-                  <span class="detail-hint">[ Klik kartu untuk flip ]</span>
-                  <a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank" rel="noopener" class="proj-link">Repo &rarr;</a>
-                </div>
-              </div>
-              <div class="flip-face flip-back">
-                <div>
-                  <div class="card-cat">// DETAIL IMPLEMENTASI</div>
-                  <h3>Linux Server Automation</h3>
-                  <ul class="flip-bullets">
-                    <li>Virtual host <code>portfolio.local</code> &amp; <code>iot.local</code> dengan Local Root CA.</li>
-                    <li>Unit <code>iot-telemetry.service</code> di systemd dengan auto-restart.</li>
-                    <li>Skrip <code>lab-healthcheck.sh</code> cek layanan, HTTP, TLS, &amp; memori.</li>
-                  </ul>
-                </div>
-                <div class="card-actions">
-                  <button type="button" class="flip-back-btn">&larr; Balik</button>
-                  <a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank" rel="noopener" class="proj-link">Buka GitHub &rarr;</a>
-                </div>
-              </div>
+          <div class="card project-card fm-item" style="--delay: 320ms;" data-category="linux" data-project="linux-server">
+            <div class="card-kicker">// LINUX &amp; SYSADMIN</div>
+            <h3>Linux Server Automation</h3>
+            <p>Multi-domain Nginx reverse proxy dengan HTTPS Local Root CA tepercaya, layanan systemd, dan skrip Bash health-check.</p>
+            <div class="tags">
+              <span class="tag">Nginx</span>
+              <span class="tag">TLS/PKI</span>
+              <span class="tag">Systemd</span>
+              <span class="tag">Bash</span>
+            </div>
+            <div class="card-foot">
+              <span class="modal-hint">[ Klik kartu untuk detail ]</span>
+              <a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank" rel="noopener" class="repo-link">Repo &rarr;</a>
             </div>
           </div>
 
-          <div class="card project-card flip-card anim-item" style="--d: 420ms;" data-category="iot">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div>
-                  <div class="card-cat">// IOT &amp; EMBEDDED</div>
-                  <h3>ESP32 + LM35 Telemetry</h3>
-                  <p>Sistem pemantauan suhu dengan penguat operasional, low-pass filter, API JSON Python, dan dashboard grafik real-time.</p>
-                  <div class="tags">
-                    <span class="tag">ESP32</span>
-                    <span class="tag">LM35</span>
-                    <span class="tag">Python API</span>
-                    <span class="tag">Telemetry UI</span>
-                  </div>
-                </div>
-                <div class="card-actions">
-                  <span class="detail-hint">[ Klik kartu untuk flip ]</span>
-                  <a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank" rel="noopener" class="proj-link">Repo &rarr;</a>
-                </div>
-              </div>
-              <div class="flip-face flip-back">
-                <div>
-                  <div class="card-cat">// DETAIL IMPLEMENTASI</div>
-                  <h3>ESP32 + LM35 Telemetry</h3>
-                  <ul class="flip-bullets">
-                    <li>Endpoint <code>/api/telemetry</code> &amp; pemicu lonjakan <code>/api/spike</code>.</li>
-                    <li>Perhitungan tegangan LM35 raw vs output op-amp + LPF.</li>
-                    <li>Grafik riwayat suhu real-time dengan ambang WARNING &amp; ALERT.</li>
-                  </ul>
-                </div>
-                <div class="card-actions">
-                  <button type="button" class="flip-back-btn">&larr; Balik</button>
-                  <a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank" rel="noopener" class="proj-link">Buka GitHub &rarr;</a>
-                </div>
-              </div>
+          <div class="card project-card fm-item" style="--delay: 420ms;" data-category="iot" data-project="esp32-temp">
+            <div class="card-kicker">// IOT &amp; EMBEDDED</div>
+            <h3>ESP32 + LM35 Telemetry</h3>
+            <p>Sistem pemantauan suhu dengan penguat operasional, low-pass filter, API JSON Python, dan dashboard grafik real-time.</p>
+            <div class="tags">
+              <span class="tag">ESP32</span>
+              <span class="tag">LM35</span>
+              <span class="tag">Python API</span>
+              <span class="tag">Telemetry UI</span>
+            </div>
+            <div class="card-foot">
+              <span class="modal-hint">[ Klik kartu untuk detail ]</span>
+              <a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank" rel="noopener" class="repo-link">Repo &rarr;</a>
             </div>
           </div>
 
-          <div class="card project-card flip-card anim-item" style="--d: 540ms;" data-category="network">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div>
-                  <div class="card-cat">// NETWORKING</div>
-                  <h3>Network Infrastructure Labs</h3>
-                  <p>Kumpulan konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.</p>
-                  <div class="tags">
-                    <span class="tag">RouterOS</span>
-                    <span class="tag">Cisco ACL</span>
-                    <span class="tag">NAT</span>
-                    <span class="tag">Lab Docs</span>
-                  </div>
-                </div>
-                <div class="card-actions">
-                  <span class="detail-hint">[ Klik kartu untuk flip ]</span>
-                  <a href="https://github.com/varelmirzandi/network-infrastructure-labs" target="_blank" rel="noopener" class="proj-link">Repo &rarr;</a>
-                </div>
-              </div>
-              <div class="flip-face flip-back">
-                <div>
-                  <div class="card-cat">// DETAIL IMPLEMENTASI</div>
-                  <h3>Network Infrastructure Labs</h3>
-                  <ul class="flip-bullets">
-                    <li>Skrip RouterOS RB951Ui-2nD yang telah disanitasi.</li>
-                    <li>Topologi routing statis, ACL, dan NAT di Cisco Packet Tracer.</li>
-                    <li>Dokumentasi terstruktur untuk referensi praktikum jaringan.</li>
-                  </ul>
-                </div>
-                <div class="card-actions">
-                  <button type="button" class="flip-back-btn">&larr; Balik</button>
-                  <a href="https://github.com/varelmirzandi/network-infrastructure-labs" target="_blank" rel="noopener" class="proj-link">Buka GitHub &rarr;</a>
-                </div>
-              </div>
+          <div class="card project-card fm-item" style="--delay: 520ms;" data-category="network" data-project="network-labs">
+            <div class="card-kicker">// NETWORKING</div>
+            <h3>Network Infrastructure Labs</h3>
+            <p>Kumpulan konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.</p>
+            <div class="tags">
+              <span class="tag">RouterOS</span>
+              <span class="tag">Cisco ACL</span>
+              <span class="tag">NAT</span>
+              <span class="tag">Lab Docs</span>
+            </div>
+            <div class="card-foot">
+              <span class="modal-hint">[ Klik kartu untuk detail ]</span>
+              <a href="https://github.com/varelmirzandi/network-infrastructure-labs" target="_blank" rel="noopener" class="repo-link">Repo &rarr;</a>
             </div>
           </div>
         </div>
@@ -1270,8 +1084,8 @@
       <!-- Sub-tab 2: Certificates -->
       <div id="subpanel-certificates" class="subpanel">
         <div class="grid-3">
-          <div class="card tilt-card">
-            <div class="card-cat">// MIKROTIK OFFICIAL</div>
+          <div class="card">
+            <div class="card-kicker">// MIKROTIK OFFICIAL</div>
             <h3>MikroTik Certified Network Associate (MTCNA)</h3>
             <p>Sertifikasi kompetensi fundamental RouterOS: DHCP, routing statis, firewall filter &amp; NAT, QoS, serta wireless dan tunneling.</p>
             <div class="tags">
@@ -1280,8 +1094,8 @@
               <span class="tag">QoS</span>
             </div>
           </div>
-          <div class="card tilt-card">
-            <div class="card-cat">// ACADEMIC LAB • PENS</div>
+          <div class="card">
+            <div class="card-kicker">// ACADEMIC LAB • PENS</div>
             <h3>Computer Networking &amp; Routing Practicum</h3>
             <p>Praktikum perancangan subnetting, VLAN, ACL, serta simulasi topologi enterprise menggunakan Cisco Packet Tracer.</p>
             <div class="tags">
@@ -1290,8 +1104,8 @@
               <span class="tag">NAT</span>
             </div>
           </div>
-          <div class="card tilt-card">
-            <div class="card-cat">// SIGNALS &amp; EMBEDDED</div>
+          <div class="card">
+            <div class="card-kicker">// SIGNALS &amp; EMBEDDED</div>
             <h3>Signal Conditioning &amp; Telemetry Systems</h3>
             <p>Pengondisian sinyal sensor suhu LM35 dengan op-amp dan low-pass filter serta integrasi API telemetri berbasis Python.</p>
             <div class="tags">
@@ -1306,7 +1120,7 @@
       <!-- Sub-tab 3: Tech Stack -->
       <div id="subpanel-stack" class="subpanel">
         <div class="grid-3">
-          <div class="card tilt-card">
+          <div class="card">
             <h3>Networking</h3>
             <p>Routing, switching, segmentasi jaringan, firewall, dan translasi alamat.</p>
             <div class="tags">
@@ -1316,7 +1130,7 @@
               <span class="tag">TCP/IP</span>
             </div>
           </div>
-          <div class="card tilt-card">
+          <div class="card">
             <h3>Linux &amp; Automation</h3>
             <p>Administrasi server Linux, reverse proxy, sertifikat TLS, dan daemon.</p>
             <div class="tags">
@@ -1326,7 +1140,7 @@
               <span class="tag">Bash &amp; OpenSSL</span>
             </div>
           </div>
-          <div class="card tilt-card">
+          <div class="card">
             <h3>Embedded &amp; Backend</h3>
             <p>Mikrokontroler, akuisisi data analog, dan layanan API ringan.</p>
             <div class="tags">
@@ -1342,25 +1156,25 @@
 
     <!-- TAB 4: CONTACT -->
     <section id="panel-contact" class="tab-panel tab-section" aria-label="Contact">
-      <div class="sec-center">
-        <div class="sec-kicker anim-item" style="--d: 60ms;">// Get In Touch</div>
-        <h2 class="mask-line"><span class="mask-inner" style="--d: 140ms;">Hubungi Saya</span></h2>
-        <p class="sec-sub anim-item" style="--d: 220ms;">Punya pertanyaan, diskusi teknis, atau peluang kolaborasi? Silakan terhubung atau tinggalkan pesan.</p>
+      <div class="sec-header">
+        <div class="sec-tag fm-item" style="--delay: 60ms;">// Get In Touch</div>
+        <h2 class="fm-item" style="--delay: 150ms;">Hubungi Saya</h2>
+        <p class="sec-sub fm-item" style="--delay: 240ms;">Punya pertanyaan, diskusi teknis, atau peluang kolaborasi? Silakan terhubung atau tinggalkan pesan.</p>
       </div>
 
       <div class="contact-grid">
-        <div class="card anim-item" style="--d: 280ms;">
-          <div class="card-cat">// CONNECT WITH ME</div>
+        <div class="card fm-item" style="--delay: 300ms;">
+          <div class="card-kicker">// CONNECT WITH ME</div>
           <h3>Profil &amp; Repositori</h3>
           <p>Akses seluruh dokumentasi lab, skrip automasi, dan proyek sistem telemetri melalui tautan berikut.</p>
-          <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="social-item">
+          <a href="https://github.com/varelmirzandi" target="_blank" rel="noopener" class="link-tile">
             <div>
               <div style="font-weight:700;font-size:0.92rem;">GitHub</div>
               <div style="font-size:0.78rem;color:var(--muted);">@varelmirzandi</div>
             </div>
             <span style="color:var(--accent);font-weight:600;">Buka &rarr;</span>
           </a>
-          <a href="https://varelmirzandi.github.io" target="_blank" rel="noopener" class="social-item">
+          <a href="https://varelmirzandi.github.io" target="_blank" rel="noopener" class="link-tile">
             <div>
               <div style="font-weight:700;font-size:0.92rem;">GitHub Pages</div>
               <div style="font-size:0.78rem;color:var(--muted);">varelmirzandi.github.io</div>
@@ -1369,26 +1183,45 @@
           </a>
         </div>
 
-        <div class="card anim-item" style="--d: 380ms;">
-          <div class="card-cat">// GUESTBOOK &amp; NOTES</div>
+        <div class="card fm-item" style="--delay: 400ms;">
+          <div class="card-kicker">// GUESTBOOK &amp; NOTES</div>
           <h3>Tinggalkan Pesan (<span id="commentCount">1</span>)</h3>
           <form id="commentForm">
-            <div class="field-group">
-              <label class="field-label" for="visitorName">Name *</label>
-              <input id="visitorName" type="text" class="input-ctrl" placeholder="Nama Anda" required />
+            <div class="field">
+              <label for="visitorName">Name *</label>
+              <input id="visitorName" type="text" placeholder="Nama Anda" required />
             </div>
-            <div class="field-group">
-              <label class="field-label" for="visitorMsg">Message *</label>
-              <textarea id="visitorMsg" class="textarea-ctrl" placeholder="Tulis pesan atau catatan..." required></textarea>
+            <div class="field">
+              <label for="visitorMsg">Message *</label>
+              <textarea id="visitorMsg" placeholder="Tulis pesan atau catatan..." required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary magnetic">Post Message</button>
+            <button type="submit" class="btn btn-primary">Post Message</button>
           </form>
         </div>
       </div>
 
-      <div id="commentsList" class="anim-item" style="--d: 440ms;"></div>
+      <div id="commentsList" class="fm-item" style="--delay: 460ms;"></div>
     </section>
   </main>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <div class="card-kicker" id="modalCat">// PROJECT DETAIL</div>
+          <h3 id="modalTitle" style="font-size:1.22rem;margin-bottom:0;">Judul Proyek</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Tutup">&times;</button>
+      </div>
+      <p id="modalDesc" style="color:var(--muted);font-size:0.9rem;"></p>
+      <ul class="modal-list" id="modalHighlights"></ul>
+      <div class="btn-row">
+        <a href="#" target="_blank" rel="noopener" id="modalRepoLink" class="btn btn-primary">Buka di GitHub &rarr;</a>
+        <button type="button" class="btn btn-ghost" id="modalDoneBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <span>&copy; <span id="copyrightYear">2026</span> Varel Bambang Mirzandi</span>
@@ -1401,7 +1234,7 @@
     const tabPanels = document.querySelectorAll('.tab-panel');
     const tabGlider = document.getElementById('tabGlider');
 
-    // Terminal Typing Animation (Slower & Enjoyable)
+    // Terminal Typing Animation
     const cmdText = './scripts/lab-healthcheck.sh';
     const typedCommandEl = document.getElementById('typedCommand');
     const termLines = Array.from(document.querySelectorAll('#terminalBody .t-line'));
@@ -1426,8 +1259,8 @@
         return;
       }
 
-      const startDelay = 750;
-      const charInterval = 62;
+      const startDelay = 650;
+      const charInterval = 55;
 
       for (let i = 0; i <= cmdText.length; i++) {
         const id = setTimeout(() => {
@@ -1436,11 +1269,11 @@
         terminalTimerIds.push(id);
       }
 
-      const cmdFinishTime = startDelay + cmdText.length * charInterval + 340;
+      const cmdFinishTime = startDelay + cmdText.length * charInterval + 300;
       termLines.forEach((line, idx) => {
         const id = setTimeout(() => {
           line.classList.add('is-shown');
-        }, cmdFinishTime + idx * 180);
+        }, cmdFinishTime + idx * 165);
         terminalTimerIds.push(id);
       });
     }
@@ -1449,12 +1282,6 @@
       e.stopPropagation();
       runTerminalTyping();
     });
-
-    function resetAllFlips() {
-      document.querySelectorAll('.flip-card.is-flipped').forEach((fc) => {
-        fc.classList.remove('is-flipped');
-      });
-    }
 
     function moveGlider(activeBtn) {
       if (!activeBtn || !tabGlider) return;
@@ -1465,9 +1292,6 @@
     function triggerPanelAnimation(panel) {
       if (!panel) return;
       panel.classList.remove('is-animating');
-      panel.querySelectorAll('.tilt-card').forEach((card) => {
-        card.style.transform = '';
-      });
       void panel.offsetWidth;
       requestAnimationFrame(() => {
         panel.classList.add('is-animating');
@@ -1476,7 +1300,6 @@
 
     function activateTab(tabName, updateHash = true) {
       const target = validTabs.includes(tabName) ? tabName : 'home';
-      resetAllFlips();
 
       tabPanels.forEach((panel) => {
         const isTarget = panel.id === 'panel-' + target;
@@ -1537,7 +1360,7 @@
       });
     }
 
-    // Portfolio Sub-tabs (Projects / Certificates / Tech Stack)
+    // Portfolio Sub-tabs
     const subtabButtons = document.querySelectorAll('.subtab-btn');
     const subpanels = document.querySelectorAll('.subpanel');
     const projectFiltersEl = document.getElementById('projectFilters');
@@ -1545,7 +1368,6 @@
     subtabButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const sub = btn.dataset.subtab;
-        resetAllFlips();
         subtabButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
         subpanels.forEach((sp) => sp.classList.toggle('is-active', sp.id === 'subpanel-' + sub));
         if (projectFiltersEl) {
@@ -1562,7 +1384,6 @@
       pill.addEventListener('click', () => {
         const selected = pill.dataset.filter;
         filterPills.forEach((p) => p.classList.toggle('is-active', p === pill));
-        resetAllFlips();
 
         projectCards.forEach((card) => {
           const match = selected === 'all' || card.dataset.category === selected;
@@ -1576,17 +1397,81 @@
       });
     });
 
-    // 3D Flip on Project Cards
+    // Project Detail Modal
+    const projectDetails = {
+      'linux-server': {
+        cat: '// LINUX & SYSADMIN',
+        title: 'Linux Server Automation',
+        desc: 'Infrastruktur reverse proxy lokal dengan Nginx, sertifikat Local Root CA tepercaya, layanan systemd, serta skrip health-check.',
+        highlights: [
+          'Konfigurasi virtual host portfolio.local dan iot.local berbasis HTTPS Local Root CA.',
+          'Manajemen daemon iot-telemetry.service menggunakan systemd dengan auto-restart.',
+          'Skrip scripts/lab-healthcheck.sh untuk memeriksa layanan, endpoint HTTP, TLS, dan memori.'
+        ],
+        url: 'https://github.com/varelmirzandi/linux-server-automation'
+      },
+      'esp32-temp': {
+        cat: '// IOT & EMBEDDED',
+        title: 'ESP32 + LM35 Telemetry',
+        desc: 'Simulasi dan integrasi telemetri suhu berbasis sensor LM35, pengondisi sinyal op-amp + low-pass filter, serta API JSON.',
+        highlights: [
+          'Endpoint JSON /api/telemetry dan pemicu lonjakan /api/spike di backend Python.',
+          'Visualisasi grafik riwayat suhu real-time, tegangan raw LM35, dan output terfilter.',
+          'Indikator ambang batas WARNING dan ALERT yang dapat disesuaikan langsung.'
+        ],
+        url: 'https://github.com/varelmirzandi/esp32-temp-monitoring'
+      },
+      'network-labs': {
+        cat: '// NETWORKING',
+        title: 'Network Infrastructure Labs',
+        desc: 'Dokumentasi konfigurasi RouterOS (MTCNA) dan skenario jaringan pada Cisco Packet Tracer.',
+        highlights: [
+          'Ekspor konfigurasi MikroTik RB951Ui-2nD yang telah disanitasi dari data sensitif.',
+          'Praktikum routing, Access Control List (ACL), dan Network Address Translation (NAT).',
+          'Disusun terstruktur sebagai arsip lab teknis dan pembelajaran jaringan.'
+        ],
+        url: 'https://github.com/varelmirzandi/network-infrastructure-labs'
+      }
+    };
+
+    const modalEl = document.getElementById('projectModal');
+    const modalCat = document.getElementById('modalCat');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalHighlights = document.getElementById('modalHighlights');
+    const modalRepoLink = document.getElementById('modalRepoLink');
+
+    function openProjectModal(key) {
+      const item = projectDetails[key];
+      if (!item || !modalEl) return;
+      modalCat.textContent = item.cat;
+      modalTitle.textContent = item.title;
+      modalDesc.textContent = item.desc;
+      modalRepoLink.href = item.url;
+      modalHighlights.innerHTML = item.highlights.map((h) => `<li>${h}</li>`).join('');
+      modalEl.classList.add('is-open');
+    }
+
+    function closeProjectModal() {
+      modalEl.classList.remove('is-open');
+    }
+
     projectCards.forEach((card) => {
       card.addEventListener('click', (e) => {
-        if (e.target.closest('a.proj-link')) return;
-        if (e.target.closest('.flip-back-btn')) {
-          e.stopPropagation();
-          card.classList.remove('is-flipped');
-          return;
-        }
-        card.classList.toggle('is-flipped');
+        if (e.target.closest('a.repo-link')) return;
+        openProjectModal(card.dataset.project);
       });
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeProjectModal);
+    document.getElementById('modalDoneBtn').addEventListener('click', closeProjectModal);
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalEl.classList.contains('is-open')) {
+        closeProjectModal();
+      }
     });
 
     // Local Guestbook Notes
@@ -1596,7 +1481,7 @@
         name: 'Varel',
         pinned: true,
         date: '2026',
-        message: 'Selamat datang di portofolio lab saya. Klik kartu proyek untuk membalik detail implementasi atau gunakan toggle tema di pojok kanan atas.'
+        message: 'Selamat datang di portofolio lab saya. Klik kartu proyek untuk melihat detail implementasi atau gunakan toggle tema di pojok kanan atas.'
       }
     ];
 
@@ -1627,11 +1512,11 @@
       if (!listEl) return;
 
       listEl.innerHTML = notes.map((n) => `
-        <div class="comment-card">
-          <div class="comment-head">
+        <div class="note-item">
+          <div class="note-head">
             <div>
-              <span class="comment-author">${escapeHtml(n.name)}</span>
-              ${n.pinned ? '<span class="pinned-badge">Pinned</span>' : ''}
+              <span style="font-weight:700;">${escapeHtml(n.name)}</span>
+              ${n.pinned ? '<span class="pin-chip">Pinned</span>' : ''}
             </div>
             <span style="color:var(--muted);font-size:0.76rem;font-family:'JetBrains Mono',monospace;">${escapeHtml(n.date)}</span>
           </div>
@@ -1694,7 +1579,7 @@
 
       clearTimeout(swipeTimerId);
       clearTimeout(clearSwipeTimerId);
-      swipeLayer.style.setProperty('--swipe-color', next === 'light' ? '#f8fafc' : '#050914');
+      swipeLayer.style.setProperty('--swipe-color', next === 'light' ? '#f8fafc' : '#050811');
       swipeLayer.classList.remove('is-swiping');
       void swipeLayer.offsetWidth;
       swipeLayer.classList.add('is-swiping');
@@ -1703,50 +1588,11 @@
         htmlEl.setAttribute('data-theme', next);
         localStorage.setItem('portfolio-theme', next);
         syncThemeButton();
-      }, 460);
+      }, 420);
 
       clearSwipeTimerId = setTimeout(() => {
         swipeLayer.classList.remove('is-swiping');
-      }, 1300);
-    });
-
-    // 3D Tilt & Spotlight on Cards
-    document.querySelectorAll('.tilt-card').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mx', x + 'px');
-        card.style.setProperty('--my', y + 'px');
-
-        const rotateY = ((x / rect.width) - 0.5) * 6;
-        const rotateX = ((y / rect.height) - 0.5) * -6;
-        card.style.animation = 'none';
-        card.style.opacity = '1';
-        card.style.transition = 'border-color 0.35s ease, background-color 0.35s ease';
-        card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
-      });
-
-      card.addEventListener('pointerleave', () => {
-        card.style.transition = 'transform 0.85s var(--ease-smooth), border-color 0.35s ease, background-color 0.35s ease';
-        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-      });
-    });
-
-    // Magnetic Buttons
-    document.querySelectorAll('.magnetic').forEach((btn) => {
-      btn.addEventListener('pointermove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
-        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
-        btn.style.transition = 'transform 0.2s var(--ease-smooth), box-shadow 0.45s ease, border-color 0.35s ease, background-color 0.35s ease';
-        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-      });
-
-      btn.addEventListener('pointerleave', () => {
-        btn.style.transition = 'transform 0.7s var(--ease-smooth), box-shadow 0.45s ease, border-color 0.35s ease, background-color 0.35s ease';
-        btn.style.transform = 'translate(0px, 0px)';
-      });
+      }, 1200);
     });
 
     // Dynamic Copyright Year
