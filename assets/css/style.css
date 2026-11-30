@@ -618,13 +618,12 @@ section.sec { padding: 3.6rem 0; }
 
 .avatar-card {
   width: 100%;
-  max-width: 310px;
+  max-width: 330px;
   border-radius: 20px;
-  padding: 0.9rem;
+  padding: 1.2rem;
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
-  text-align: center;
   transition: transform 0.35s var(--spring), border-color 0.3s ease;
 }
 
@@ -633,20 +632,58 @@ section.sec { padding: 3.6rem 0; }
   border-color: var(--border-active);
 }
 
-.avatar-card img {
+.id-badge-top {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.id-badge-mark {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  background: #ffffff;
+  border: 2px solid var(--accent-2);
+  padding: 3px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.id-badge-mark img {
   width: 100%;
-  max-height: 165px;
-  border-radius: 14px;
+  height: 100%;
   object-fit: contain;
-  background: var(--media-bg);
-  padding: 0.4rem;
+  border-radius: 11px;
   display: block;
 }
 
-.avatar-caption {
-  margin-top: 0.65rem;
+.id-badge-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.id-badge-role {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-3);
+  margin-top: 0.2rem;
+}
+
+.id-badge-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
   color: var(--muted);
 }
 
