@@ -867,6 +867,7 @@ section.sec { padding: 3.6rem 0; }
   object-fit: contain;
   display: block;
   filter: var(--logo-shadow);
+  filter: var(--logo-shadow);
   transition: transform 0.35s var(--ease);
 }
 
