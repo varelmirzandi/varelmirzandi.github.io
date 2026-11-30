@@ -5,6 +5,7 @@
   --surface-hover: rgba(24, 32, 64, 0.94);
   --elevated: #0b1124;
   --media-bg: rgba(255, 255, 255, 0.04);
+  --logo-shadow: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
   --border: rgba(148, 163, 184, 0.15);
   --border-active: rgba(139, 92, 246, 0.6);
   --text: #f8fafc;
@@ -28,6 +29,7 @@
   --surface-hover: #ffffff;
   --elevated: #ffffff;
   --media-bg: rgba(15, 23, 42, 0.04);
+  --logo-shadow: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.2));
   --border: rgba(15, 23, 42, 0.12);
   --border-active: rgba(79, 70, 229, 0.52);
   --text: #0f172a;
@@ -864,6 +866,7 @@ section.sec { padding: 3.6rem 0; }
   border-radius: 8px;
   object-fit: contain;
   display: block;
+  filter: var(--logo-shadow);
   transition: transform 0.35s var(--ease);
 }
 
@@ -938,7 +941,7 @@ section.sec { padding: 3.6rem 0; }
   border-color: var(--border-active);
 }
 
-.stack-img img { width: 100%; height: 100%; object-fit: contain; }
+.stack-img img { width: 100%; height: 100%; object-fit: contain; filter: var(--logo-shadow); }
 
 /* Mini Arcade: Packet Catcher */
 .arcade-card { padding: 1.4rem; }
