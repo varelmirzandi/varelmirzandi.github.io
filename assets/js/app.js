@@ -349,6 +349,7 @@
       r: 18,
       vy: 2.3 + Math.min(3.5, score * 0.06) + Math.random() * 1.1,
       bad: isBad,
+      trail: [],
       label: isBad
         ? badLabels[Math.floor(Math.random() * badLabels.length)]
         : goodLabels[Math.floor(Math.random() * goodLabels.length)]
@@ -373,6 +374,8 @@
 
     for (let i = drops.length - 1; i >= 0; i--) {
       const d = drops[i];
+      d.trail.push({ x: d.x, y: d.y });
+      if (d.trail.length > 6) d.trail.shift();
       d.y += d.vy;
 
       const hitX = Math.abs(d.x - catcher.x) < catcher.w / 2 + d.r * 0.65;
@@ -382,6 +385,10 @@
         if (d.bad) {
           ripples.push({ x: d.x, y: d.y, r: 10, maxR: 46, alpha: 0.9, bad: true });
           popups.push({ x: d.x, y: d.y - 8, vy: -1.3, alpha: 1, text: '-1 LIFE', bad: true });
+          canvas.classList.remove('is-shaking');
+          void canvas.offsetWidth;
+          canvas.classList.add('is-shaking');
+          setTimeout(() => canvas.classList.remove('is-shaking'), 300);
           lives--;
           if (livesEl) livesEl.textContent = String(lives);
           if (statusEl) statusEl.textContent = `Kena ${d.label}! Nyawa berkurang.`;
@@ -411,6 +418,19 @@
       if (d.y - d.r > canvas.height) {
         drops.splice(i, 1);
         continue;
+      }
+
+      for (let tIdx = 0; tIdx < d.trail.length; tIdx++) {
+        const pt = d.trail[tIdx];
+        const ratio = (tIdx + 1) / (d.trail.length + 1);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, d.r * (0.45 + ratio * 0.35), 0, Math.PI * 2);
+        ctx.fillStyle = d.bad
+          ? `rgba(220, 38, 38, ${(ratio * 0.14).toFixed(3)})`
+          : `rgba(5, 150, 105, ${(ratio * 0.14).toFixed(3)})`;
+        ctx.fill();
+        ctx.restore();
       }
 
       ctx.save();

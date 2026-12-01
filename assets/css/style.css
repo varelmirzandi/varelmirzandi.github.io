@@ -1309,3 +1309,42 @@ footer {
     transform: none !important;
   }
 }
+
+
+/* Extra Lively Micro-Animations */
+.brand:hover .brand-icon {
+  transform: rotate(-8deg) scale(1.06);
+  transition: transform 0.35s var(--spring);
+}
+
+.brand-icon {
+  transition: transform 0.35s var(--spring);
+}
+
+.f-pill {
+  transition: transform 0.25s var(--spring), color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.f-pill:active {
+  transform: scale(0.95);
+}
+
+#packetCanvas.is-shaking {
+  animation: canvasShake 0.28s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes canvasShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-5px, 2px, 0); }
+  45% { transform: translate3d(5px, -2px, 0); }
+  70% { transform: translate3d(-3px, -1px, 0); }
+  85% { transform: translate3d(3px, 1px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #packetCanvas.is-shaking, .brand-icon, .f-pill {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
