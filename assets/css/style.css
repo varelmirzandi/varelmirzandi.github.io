@@ -1348,3 +1348,42 @@ footer {
     transform: none !important;
   }
 }
+
+
+/* Stack Badge & Role Labels */
+.stack-img.stack-badge {
+  width: auto;
+  min-width: 68px;
+  height: 52px;
+  padding: 0 0.85rem;
+  background: var(--b-grad, var(--grad));
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 18px -8px rgba(79, 70, 229, 0.45);
+}
+
+.stack-title {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.stack-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 960px) {
+  .stack-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .stack-grid { grid-template-columns: repeat(2, 1fr); }
+}
