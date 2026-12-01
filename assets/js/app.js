@@ -1,4 +1,16 @@
 (function () {
+  // Always Start on Home When Loaded or Refreshed
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  if (window.location.hash && window.location.hash !== '#home') {
+    history.replaceState(null, '', window.location.pathname + window.location.search + '#home');
+  }
+  window.scrollTo(0, 0);
+  window.addEventListener('pageshow', () => {
+    window.scrollTo(0, 0);
+  });
+
   // Toast Helper
   const toastEl = document.getElementById('uiToast');
   let toastTimer = null;
