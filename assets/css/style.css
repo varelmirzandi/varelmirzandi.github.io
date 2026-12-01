@@ -73,15 +73,6 @@ a { color: inherit; text-decoration: none; }
   animation: orbFloat 11s ease-in-out infinite alternate;
 }
 
-.orb-right {
-  animation-delay: -5.5s;
-}
-
-@keyframes orbFloat {
-  0% { translate: 0px 0px; scale: 1; }
-  100% { translate: 18px -22px; scale: 1.06; }
-}
-
 .orb-left {
   width: 440px;
   height: 440px;
@@ -96,6 +87,12 @@ a { color: inherit; text-decoration: none; }
   top: 26%;
   right: -120px;
   background: #c084fc;
+  animation-delay: -5.5s;
+}
+
+@keyframes orbFloat {
+  0% { translate: 0px 0px; scale: 1; }
+  100% { translate: 18px -22px; scale: 1.06; }
 }
 
 /* Navbar */
@@ -169,7 +166,7 @@ header {
   color: var(--muted);
   padding: 0.42rem 0.82rem;
   border-radius: 8px;
-  transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--spring);
+  transition: color 0.25s ease, background-color 0.25s ease;
 }
 
 .nav-link::after {
@@ -186,15 +183,15 @@ header {
   transition: transform 0.32s var(--spring);
 }
 
-.nav-link.is-active::after,
-.nav-link:hover::after {
-  transform: scaleX(1);
-}
-
 .nav-link:hover,
 .nav-link.is-active {
   color: var(--accent-1);
   background: rgba(79, 70, 229, 0.1);
+}
+
+.nav-link.is-active::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
 }
 
 .mobile-toggle {
@@ -250,8 +247,8 @@ header {
   opacity: 0;
   transform: translateY(32px) scale(0.98);
   transition:
-    opacity 1.1s var(--ease) var(--delay, 0ms),
-    transform 1.2s var(--ease) var(--delay, 0ms);
+    opacity 1.35s var(--ease) var(--delay, 0ms),
+    transform 1.45s var(--ease) var(--delay, 0ms);
   will-change: opacity, transform;
 }
 
@@ -383,13 +380,7 @@ header {
   transition: transform 0.35s var(--spring), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.btn:active {
-  transform: scale(0.965);
-}
-
-.hero > .reveal:nth-child(2) {
-  transition-delay: 160ms;
-}
+.btn:active { transform: scale(0.965); }
 
 .btn-primary {
   position: relative;
@@ -412,14 +403,12 @@ header {
   pointer-events: none;
 }
 
-.btn-primary:hover::after {
-  left: 165%;
-}
-
 .btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 16px 28px -10px rgba(79, 70, 229, 0.65);
 }
+
+.btn-primary:hover::after { left: 165%; }
 
 .btn-secondary {
   background: var(--surface);
@@ -754,10 +743,7 @@ section.sec { padding: 3.6rem 0; }
   backdrop-filter: blur(14px);
   display: flex;
   flex-direction: column;
-  --rx: 0deg;
-  --ry: 0deg;
-  transform-style: preserve-3d;
-  transition: transform 0.32s var(--spring), border-color 0.3s ease, background-color 0.3s ease;
+  transition: transform 0.4s var(--spring), border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .card::before {
@@ -770,19 +756,17 @@ section.sec { padding: 3.6rem 0; }
   transition: opacity 0.25s ease;
 }
 
-.card:hover::before {
-  opacity: 1;
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-active);
+  background: var(--surface-hover);
 }
+
+.card:hover::before { opacity: 1; }
 
 .card > * {
   position: relative;
   z-index: 1;
-}
-
-.card:hover {
-  transform: translateY(-5px) perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
-  border-color: var(--border-active);
-  background: var(--surface-hover);
 }
 
 .card h3 {
@@ -898,9 +882,9 @@ section.sec { padding: 3.6rem 0; }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.pane.is-active .card { animation: panePop 0.75s var(--ease) both; }
-.pane.is-active .card:nth-child(2) { animation-delay: 110ms; }
-.pane.is-active .card:nth-child(3) { animation-delay: 220ms; }
+.pane.is-active .card:not(.flip-card) { animation: panePop 0.75s var(--ease) both; }
+.pane.is-active .card:not(.flip-card):nth-child(2) { animation-delay: 110ms; }
+.pane.is-active .card:not(.flip-card):nth-child(3) { animation-delay: 220ms; }
 
 .is-hidden-item { display: none !important; }
 
@@ -908,6 +892,105 @@ section.sec { padding: 3.6rem 0; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.3rem;
+}
+
+/* Slow, Clean 3D Flip Cards (Zero Overlap) */
+.flip-card {
+  position: relative;
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+  min-height: 410px;
+  perspective: 1600px;
+}
+
+.flip-card::before,
+.flip-card::after {
+  display: none !important;
+}
+
+.flip-card:hover {
+  transform: none !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 410px;
+  transform-style: preserve-3d;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 1.3rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.flip-front {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+
+.flip-back {
+  background: linear-gradient(155deg, #ffffff 0%, #eef2ff 100%);
+  border: 1px solid var(--border-active);
+  transform: rotateY(180deg);
+  justify-content: space-between;
+  z-index: 1;
+}
+
+.flip-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-2);
+  margin-bottom: 0.35rem;
+}
+
+.flip-bullets {
+  list-style: none;
+  margin: 0.75rem 0 1.1rem;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.flip-bullets li::before {
+  content: "▹ ";
+  color: var(--accent-3);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.flip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
 }
 
 /* Anti-Crop Media Stage on Soft Indigo-Slate Backdrop */
@@ -938,6 +1021,25 @@ section.sec { padding: 3.6rem 0; }
 
 .card:hover .banner-box img { transform: scale(1.04); }
 
+/* High-Contrast Backing for Light-Base ESP32 Logo */
+.banner-box:has(img[src*="esp32-removebg-preview.png"]) {
+  background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 100%);
+  border-color: rgba(79, 70, 229, 0.35);
+}
+
+.banner-box img[src*="esp32-removebg-preview.png"] {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)) contrast(1.25) brightness(1.04);
+}
+
+.stack-img:has(img[src*="esp32-removebg-preview.png"]) {
+  background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 100%);
+  border-color: rgba(79, 70, 229, 0.38);
+}
+
+.stack-img img[src*="esp32-removebg-preview.png"] {
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5)) contrast(1.25) brightness(1.04);
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -964,6 +1066,7 @@ section.sec { padding: 3.6rem 0; }
   border-top: 1px solid var(--border);
   font-size: 0.84rem;
   font-weight: 700;
+  margin-top: auto;
 }
 
 .extra-certs { display: none; margin-top: 1.3rem; }
@@ -1103,54 +1206,6 @@ section.sec { padding: 3.6rem 0; }
 
 .del-btn:hover { color: #dc2626; border-color: rgba(220, 38, 38, 0.45); }
 
-/* Modal */
-.modal-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 220;
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(8px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-}
-
-.modal-bg.is-open { display: flex; }
-
-.modal-card {
-  width: 100%;
-  max-width: 540px;
-  background: #ffffff;
-  border: 1px solid var(--border-active);
-  border-radius: 18px;
-  padding: 1.55rem;
-  box-shadow: var(--shadow);
-  transform: translateY(14px) scale(0.96);
-  opacity: 0;
-  transition: transform 0.32s var(--spring), opacity 0.25s ease;
-}
-
-.modal-bg.is-open .modal-card {
-  transform: translateY(0) scale(1);
-  opacity: 1;
-}
-
-.modal-bullets {
-  list-style: none;
-  margin: 0.9rem 0 1.25rem;
-  display: grid;
-  gap: 0.45rem;
-  font-size: 0.86rem;
-  color: var(--muted);
-}
-
-.modal-bullets li::before {
-  content: "▹ ";
-  color: var(--accent-3);
-  font-family: 'JetBrains Mono', monospace;
-}
-
 /* Back to Top & Toast */
 .back-to-top {
   position: fixed;
@@ -1229,150 +1284,10 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-progress, .reveal, .pane.is-active .card, .comment-card, .marquee-track, .glow-orb, .nav-link::after, .card::before, .modal-card, .btn-primary::after, .role-line span:last-child {
+  .scroll-progress, .reveal, .pane.is-active .card:not(.flip-card), .comment-card, .marquee-track, .glow-orb, .nav-link::after, .btn-primary::after, .role-line span:last-child, .flip-inner {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
-    transform: none !important;
-  }
-}
-
-
-/* High-Contrast Backing for Light-Base ESP32 Logo */
-.banner-box:has(img[src*="esp32-removebg-preview.png"]) {
-  background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 100%);
-  border-color: rgba(79, 70, 229, 0.35);
-}
-
-.banner-box img[src*="esp32-removebg-preview.png"] {
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)) contrast(1.25) brightness(1.04);
-}
-
-.stack-img:has(img[src*="esp32-removebg-preview.png"]) {
-  background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 100%);
-  border-color: rgba(79, 70, 229, 0.38);
-}
-
-.stack-img img[src*="esp32-removebg-preview.png"] {
-  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5)) contrast(1.25) brightness(1.04);
-}
-
-/* Slow, Relaxed Flip Cards for Project Details (Zero Overlap) */
-.flip-card {
-  position: relative;
-  overflow: visible !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  padding: 0 !important;
-  perspective: 1400px;
-}
-
-.flip-card::before {
-  display: none !important;
-}
-
-.flip-card:hover {
-  transform: none !important;
-  background: transparent !important;
-  border-color: transparent !important;
-}
-
-.flip-inner {
-  position: relative;
-  width: 100%;
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-style: preserve-3d;
-}
-
-.flip-front,
-.flip-back {
-  width: 100%;
-  border-radius: 16px;
-  padding: 1.3rem;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.flip-front {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  opacity: 1;
-  transform: rotateY(0deg);
-  pointer-events: auto;
-}
-
-.flip-back {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(155deg, #ffffff 0%, #eef2ff 100%);
-  border: 1px solid var(--border-active);
-  opacity: 0;
-  transform: rotateY(-180deg);
-  pointer-events: none;
-  justify-content: space-between;
-  overflow-y: auto;
-}
-
-.flip-card.is-flipped .flip-front {
-  opacity: 0;
-  transform: rotateY(180deg);
-  pointer-events: none;
-}
-
-.flip-card.is-flipped .flip-back {
-  opacity: 1;
-  transform: rotateY(0deg);
-  pointer-events: auto;
-}
-
-.flip-kicker {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--accent-2);
-  margin-bottom: 0.35rem;
-}
-
-.flip-bullets {
-  list-style: none;
-  margin: 0.75rem 0 1.1rem;
-  display: grid;
-  gap: 0.55rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.flip-bullets li::before {
-  content: "▹ ";
-  color: var(--accent-3);
-  font-family: 'JetBrains Mono', monospace;
-}
-
-.flip-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: auto;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
-}
-
-.reveal {
-  transition:
-    opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
-    transform 1.45s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flip-inner, .flip-front, .flip-back, .reveal {
-    transition: none !important;
     transform: none !important;
   }
 }

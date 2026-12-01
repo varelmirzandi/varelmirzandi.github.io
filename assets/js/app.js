@@ -143,6 +143,20 @@
   let activePane = 'projects';
   let activeCat = 'all';
 
+  function applyShowcaseFilters() {
+    const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    const targetPane = document.getElementById('pane-' + activePane);
+    if (!targetPane) return;
+
+    targetPane.querySelectorAll('.searchable-card').forEach((card) => {
+      const cat = card.dataset.cat || '';
+      const hay = (card.dataset.search || '') + ' ' + card.textContent.toLowerCase();
+      const catOk = activeCat === 'all' || cat === activeCat;
+      const qOk = !q || hay.includes(q);
+      card.classList.toggle('is-hidden-item', !(catOk && qOk));
+    });
+  }
+
   function resetShowcaseToProjects() {
     activePane = 'projects';
     activeCat = 'all';
@@ -163,20 +177,6 @@
   resetShowcaseToProjects();
   window.addEventListener('pageshow', resetShowcaseToProjects);
 
-  function applyShowcaseFilters() {
-    const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-    const targetPane = document.getElementById('pane-' + activePane);
-    if (!targetPane) return;
-
-    targetPane.querySelectorAll('.searchable-card').forEach((card) => {
-      const cat = card.dataset.cat || '';
-      const hay = (card.dataset.search || '') + ' ' + card.textContent.toLowerCase();
-      const catOk = activeCat === 'all' || cat === activeCat;
-      const qOk = !q || hay.includes(q);
-      card.classList.toggle('is-hidden-item', !(catOk && qOk));
-    });
-  }
-
   document.querySelectorAll('.subtab').forEach((btn) => {
     btn.addEventListener('click', () => {
       activePane = btn.dataset.pane;
@@ -185,7 +185,7 @@
         const match = p.id === 'pane-' + activePane;
         p.classList.toggle('is-active', match);
         if (match) {
-          p.querySelectorAll('.card').forEach((c) => {
+          p.querySelectorAll('.card:not(.flip-card)').forEach((c) => {
             c.style.animation = 'none';
             void c.offsetWidth;
             c.style.animation = '';
@@ -214,6 +214,37 @@
       applyShowcaseFilters();
     });
   }
+
+  // Slow 3D Flip Card Details & Copy Link
+  document.querySelectorAll('.flip-card').forEach((card) => {
+    const flipBtn = card.querySelector('.flip-trigger');
+    const backBtn = card.querySelector('.flip-back-btn');
+    if (flipBtn) {
+      flipBtn.addEventListener('click', () => card.classList.add('is-flipped'));
+    }
+    if (backBtn) {
+      backBtn.addEventListener('click', () => card.classList.remove('is-flipped'));
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.flip-card.is-flipped').forEach((c) => c.classList.remove('is-flipped'));
+    }
+  });
+
+  document.querySelectorAll('.copy-repo-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.dataset.repo || '';
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('URL repositori berhasil disalin!');
+      } catch (_) {
+        showToast(url);
+      }
+    });
+  });
 
   // Mini Game: Packet Catcher on Canvas
   const canvas = document.getElementById('packetCanvas');
@@ -487,36 +518,51 @@
     drawIdleScene();
   }
 
-  // Slow 3D Flip Card Details & Copy Link
-  document.querySelectorAll('.flip-card').forEach((card) => {
-    const flipBtn = card.querySelector('.flip-trigger');
-    const backBtn = card.querySelector('.flip-back-btn');
-    if (flipBtn) {
-      flipBtn.addEventListener('click', () => card.classList.add('is-flipped'));
-    }
-    if (backBtn) {
-      backBtn.addEventListener('click', () => card.classList.remove('is-flipped'));
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      document.querySelectorAll('.flip-card.is-flipped').forEach((c) => c.classList.remove('is-flipped'));
-    }
-  });
-
-  document.querySelectorAll('.copy-repo-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const url = btn.dataset.repo || '';
-      if (!url) return;
-      try {
-        await navigator.clipboard.writeText(url);
-        showToast('URL repositori berhasil disalin!');
-      } catch (_) {
-        showToast(url);
-      }
+  // Subtle Card Spotlight Following Pointer
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    document.querySelectorAll('.card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+        card.style.setProperty('--my', `${y.toFixed(1)}%`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--mx', '50%');
+        card.style.setProperty('--my', '50%');
+      });
     });
-  });
+  }
+
+  // Animated Count-Up for Numeric Stat Cards
+  const statNums = document.querySelectorAll('.stats-row .stat-num');
+  const countIo = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      const raw = (el.textContent || '').trim();
+      const match = raw.match(/^(0*)(\d+)$/);
+      if (!match) {
+        countIo.unobserve(el);
+        return;
+      }
+      const padLen = raw.length;
+      const targetVal = Number(match[2]);
+      const startTime = performance.now();
+      const duration = 850;
+      function step(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const curVal = Math.round(eased * targetVal);
+        el.textContent = String(curVal).padStart(padLen, '0');
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      countIo.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+  statNums.forEach((n) => countIo.observe(n));
 
   // Comments (Local Storage)
   const KEY = 'varel-comments-v2';
@@ -593,60 +639,6 @@
     renderComments();
     showToast('Pesan berhasil dikirim!');
   });
-
-  // Subtle Card Spotlight Following Pointer
-  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    document.querySelectorAll('.card').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width;
-        const py = (e.clientY - rect.top) / rect.height;
-        const x = px * 100;
-        const y = py * 100;
-        const ry = ((px - 0.5) * 7).toFixed(2);
-        const rx = ((0.5 - py) * 7).toFixed(2);
-        card.style.setProperty('--mx', `${x.toFixed(1)}%`);
-        card.style.setProperty('--my', `${y.toFixed(1)}%`);
-        card.style.setProperty('--rx', `${rx}deg`);
-        card.style.setProperty('--ry', `${ry}deg`);
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.setProperty('--mx', '50%');
-        card.style.setProperty('--my', '50%');
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-      });
-    });
-  }
-
-  // Animated Count-Up for Numeric Stat Cards
-  const statNums = document.querySelectorAll('.stats-row .stat-num');
-  const countIo = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      const el = en.target;
-      const raw = (el.textContent || '').trim();
-      const match = raw.match(/^(0*)(\d+)$/);
-      if (!match) {
-        countIo.unobserve(el);
-        return;
-      }
-      const padLen = raw.length;
-      const targetVal = Number(match[2]);
-      const startTime = performance.now();
-      const duration = 850;
-      function step(now) {
-        const t = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - t, 3);
-        const curVal = Math.round(eased * targetVal);
-        el.textContent = String(curVal).padStart(padLen, '0');
-        if (t < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-      countIo.unobserve(el);
-    });
-  }, { threshold: 0.4 });
-  statNums.forEach((n) => countIo.observe(n));
 
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = String(new Date().getFullYear());

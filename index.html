@@ -9,8 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" sizes="256x256" href="assets/img/favicon-tab.png" />
   <link rel="shortcut icon" type="image/png" href="favicon.png" />
-<link rel="stylesheet" href="assets/css/style.css" />
-
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -240,9 +239,9 @@
       <!-- Pane 1: Projects -->
       <div id="pane-projects" class="pane is-active">
         <div class="grid-3 reveal">
-          <div class="card flip-card searchable-card" data-cat="linux" data-search="linux server automation nginx tls pki systemd bash reverse proxy">
+          <div class="flip-card searchable-card" data-cat="linux" data-search="linux server automation nginx tls pki systemd bash reverse proxy">
             <div class="flip-inner">
-              <div class="flip-front">
+              <div class="flip-face flip-front">
                 <div class="banner-box"><img src="assets/img/nginx_logo_icon_145035.png" alt="Linux Server Automation" /></div>
                 <h3>Linux Server Automation</h3>
                 <p class="card-desc">Multi-domain Nginx reverse proxy dengan Local Root CA tepercaya, systemd service, dan skrip Bash health-check.</p>
@@ -254,7 +253,8 @@
                   <button type="button" class="btn btn-secondary flip-trigger" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Flip Details ↻</button>
                 </div>
               </div>
-              <div class="flip-back">
+
+              <div class="flip-face flip-back">
                 <div>
                   <div class="flip-kicker">PROJECT DETAILS • LINUX LAB</div>
                   <h3>Linux Server Automation</h3>
@@ -273,9 +273,9 @@
             </div>
           </div>
 
-          <div class="card flip-card searchable-card" data-cat="iot" data-search="esp32 lm35 telemetry suhu op-amp low-pass filter python api grafik">
+          <div class="flip-card searchable-card" data-cat="iot" data-search="esp32 lm35 telemetry suhu op-amp low-pass filter python api grafik">
             <div class="flip-inner">
-              <div class="flip-front">
+              <div class="flip-face flip-front">
                 <div class="banner-box"><img src="assets/img/esp32-removebg-preview.png" alt="ESP32 + LM35 Telemetry" /></div>
                 <h3>ESP32 + LM35 Telemetry</h3>
                 <p class="card-desc">Sistem pemantauan suhu dengan pengondisian sinyal hardware, API JSON Python, dan grafik real-time.</p>
@@ -287,7 +287,8 @@
                   <button type="button" class="btn btn-secondary flip-trigger" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Flip Details ↻</button>
                 </div>
               </div>
-              <div class="flip-back">
+
+              <div class="flip-face flip-back">
                 <div>
                   <div class="flip-kicker">PROJECT DETAILS • IOT TELEMETRY</div>
                   <h3>ESP32 + LM35 Telemetry</h3>
@@ -306,9 +307,9 @@
             </div>
           </div>
 
-          <div class="card flip-card searchable-card" data-cat="network" data-search="network infrastructure labs mikrotik routeros cisco packet tracer acl nat routing">
+          <div class="flip-card searchable-card" data-cat="network" data-search="network infrastructure labs mikrotik routeros cisco packet tracer acl nat routing">
             <div class="flip-inner">
-              <div class="flip-front">
+              <div class="flip-face flip-front">
                 <div class="banner-box"><img src="assets/img/Cisco-Logo-2006-presente-650x366-removebg-preview.png" alt="Network Infrastructure Labs" /></div>
                 <h3>Network Infrastructure Labs</h3>
                 <p class="card-desc">Konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.</p>
@@ -320,7 +321,8 @@
                   <button type="button" class="btn btn-secondary flip-trigger" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Flip Details ↻</button>
                 </div>
               </div>
-              <div class="flip-back">
+
+              <div class="flip-face flip-back">
                 <div>
                   <div class="flip-kicker">PROJECT DETAILS • NETWORK LABS</div>
                   <h3>Network Infrastructure Labs</h3>
@@ -459,22 +461,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Project Modal -->
-  <div class="modal-bg" id="projModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-        <h3 id="pmTitle" style="font-size:1.2rem;margin:0;">Project</h3>
-        <button type="button" id="pmClose" class="btn btn-secondary" style="padding:0.28rem 0.65rem;" aria-label="Tutup modal">&times;</button>
-      </div>
-      <p id="pmDesc" style="color:var(--muted);font-size:0.9rem;"></p>
-      <ul class="modal-bullets" id="pmBullets"></ul>
-      <div class="btn-row" style="margin-bottom:0;">
-        <a href="#" target="_blank" rel="noopener" id="pmLink" class="btn btn-primary">Open Repository ↗</a>
-        <button type="button" class="btn btn-secondary" id="pmCopy">Copy Repo URL</button>
-      </div>
-    </div>
-  </div>
 
   <button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas">↑</button>
   <div class="ui-toast" id="uiToast" role="status" aria-live="polite"></div>
