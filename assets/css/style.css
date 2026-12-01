@@ -928,11 +928,19 @@ section.sec { padding: 3.6rem 0; }
   width: 100%;
   height: 100%;
   min-height: 410px;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
 }
 
 .flip-face {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   border-radius: 16px;
@@ -940,56 +948,35 @@ section.sec { padding: 3.6rem 0; }
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  transition:
-    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s ease,
-    visibility 0s linear 0.52s;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .flip-front {
   background: var(--surface);
   border: 1px solid var(--border);
   transform: rotateY(0deg);
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transition:
-    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s ease,
-    visibility 0s linear 0s;
+  z-index: 2;
 }
 
 .flip-back {
   background: linear-gradient(155deg, #ffffff 0%, #eef2ff 100%);
   border: 1px solid var(--border-active);
-  transform: rotateY(-180deg);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+  transform: rotateY(180deg);
   justify-content: space-between;
-  overflow-y: auto;
+  z-index: 1;
+}
+
+.flip-card:not(.is-flipped) .flip-back {
+  pointer-events: none;
 }
 
 .flip-card.is-flipped .flip-front {
-  transform: rotateY(180deg);
-  opacity: 0;
-  visibility: hidden;
   pointer-events: none;
-  transition:
-    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s ease,
-    visibility 0s linear 0.52s;
 }
 
 .flip-card.is-flipped .flip-back {
-  transform: rotateY(0deg);
-  opacity: 1;
-  visibility: visible;
   pointer-events: auto;
-  transition:
-    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s ease,
-    visibility 0s linear 0s;
 }
 
 .flip-kicker {
