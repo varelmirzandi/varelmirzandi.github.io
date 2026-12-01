@@ -240,6 +240,7 @@
   const catcher = { x: 450, y: 235, w: 112, h: 20, speed: 7.5 };
   let drops = [];
   let ripples = [];
+  let popups = [];
 
   function getThemePalette() {
     return {
@@ -349,6 +350,7 @@
       if (hitX && hitY) {
         if (d.bad) {
           ripples.push({ x: d.x, y: d.y, r: 10, maxR: 46, alpha: 0.9, bad: true });
+          popups.push({ x: d.x, y: d.y - 8, vy: -1.3, alpha: 1, text: '-1 LIFE', bad: true });
           lives--;
           if (livesEl) livesEl.textContent = String(lives);
           if (statusEl) statusEl.textContent = `Kena ${d.label}! Nyawa berkurang.`;
@@ -362,6 +364,7 @@
           }
         } else {
           ripples.push({ x: d.x, y: d.y, r: 10, maxR: 40, alpha: 0.85, bad: false });
+          popups.push({ x: d.x, y: d.y - 8, vy: -1.5, alpha: 1, text: '+1', bad: false });
           score++;
           if (scoreEl) scoreEl.textContent = String(score);
           if (score > bestScore) {
@@ -413,6 +416,23 @@
       ctx.restore();
     }
 
+    for (let k = popups.length - 1; k >= 0; k--) {
+      const p = popups[k];
+      p.y += p.vy;
+      p.alpha -= 0.028;
+      if (p.alpha <= 0) {
+        popups.splice(k, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.fillStyle = p.bad ? pal.badStroke : pal.goodStroke;
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(p.text, p.x, p.y);
+      ctx.restore();
+    }
+
     drawCatcher();
     rafId = requestAnimationFrame(updateGame);
   }
@@ -424,6 +444,7 @@
     lives = 3;
     drops = [];
     ripples = [];
+    popups = [];
     spawnTimer = 0;
     catcher.x = canvas.width / 2;
     running = true;
@@ -616,17 +637,54 @@
     document.querySelectorAll('.card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const x = px * 100;
+        const y = py * 100;
+        const ry = ((px - 0.5) * 7).toFixed(2);
+        const rx = ((0.5 - py) * 7).toFixed(2);
         card.style.setProperty('--mx', `${x.toFixed(1)}%`);
         card.style.setProperty('--my', `${y.toFixed(1)}%`);
+        card.style.setProperty('--rx', `${rx}deg`);
+        card.style.setProperty('--ry', `${ry}deg`);
       });
       card.addEventListener('pointerleave', () => {
         card.style.setProperty('--mx', '50%');
         card.style.setProperty('--my', '50%');
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
       });
     });
   }
+
+  // Animated Count-Up for Numeric Stat Cards
+  const statNums = document.querySelectorAll('.stats-row .stat-num');
+  const countIo = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      const raw = (el.textContent || '').trim();
+      const match = raw.match(/^(0*)(\d+)$/);
+      if (!match) {
+        countIo.unobserve(el);
+        return;
+      }
+      const padLen = raw.length;
+      const targetVal = Number(match[2]);
+      const startTime = performance.now();
+      const duration = 850;
+      function step(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const curVal = Math.round(eased * targetVal);
+        el.textContent = String(curVal).padStart(padLen, '0');
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      countIo.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+  statNums.forEach((n) => countIo.observe(n));
 
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = String(new Date().getFullYear());
