@@ -487,74 +487,36 @@
     drawIdleScene();
   }
 
-  // Project Detail Modal + Copy Link
-  const info = {
-    linux: {
-      title: 'Linux Server Automation',
-      desc: 'Konfigurasi multi-domain Nginx reverse proxy dengan Local Root CA tepercaya, systemd service, dan skrip Bash health-check.',
-      bullets: [
-        'Virtual host HTTPS berbasis Local Root CA yang dipercaya sistem.',
-        'Layanan systemd dengan auto-restart dan pengecekan status berkala.',
-        'Skrip Bash health-check untuk layanan, endpoint HTTP, dan sertifikat TLS.'
-      ],
-      repo: 'https://github.com/varelmirzandi/linux-server-automation'
-    },
-    iot: {
-      title: 'ESP32 + LM35 Telemetry',
-      desc: 'Sistem pemantauan suhu terdistribusi dengan op-amp + low-pass filter, API JSON Python, dan dashboard grafik real-time.',
-      bullets: [
-        'Pengondisian sinyal analog LM35 dengan penguat operasional dan filter low-pass.',
-        'Endpoint telemetri JSON dan simulasi lonjakan data.',
-        'Pemantauan suhu dan ambang batas secara real-time.'
-      ],
-      repo: 'https://github.com/varelmirzandi/esp32-temp-monitoring'
-    },
-    net: {
-      title: 'Network Infrastructure Labs',
-      desc: 'Kumpulan konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.',
-      bullets: [
-        'Ekspor konfigurasi MikroTik RouterOS yang sudah disanitasi.',
-        'Praktikum routing, Access Control List (ACL), dan NAT di Cisco Packet Tracer.',
-        'Dokumentasi terstruktur untuk arsip praktikum jaringan.'
-      ],
-      repo: 'https://github.com/varelmirzandi/network-infrastructure-labs'
+  // Slow 3D Flip Card Details & Copy Link
+  document.querySelectorAll('.flip-card').forEach((card) => {
+    const flipBtn = card.querySelector('.flip-trigger');
+    const backBtn = card.querySelector('.flip-back-btn');
+    if (flipBtn) {
+      flipBtn.addEventListener('click', () => card.classList.add('is-flipped'));
     }
-  };
-
-  const modalBg = document.getElementById('projModal');
-  const pmBullets = document.getElementById('pmBullets');
-  const pmCopy = document.getElementById('pmCopy');
-  let activeRepoUrl = '';
-
-  document.querySelectorAll('[data-proj]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const item = info[btn.dataset.proj];
-      if (!item || !modalBg) return;
-      activeRepoUrl = item.repo;
-      document.getElementById('pmTitle').textContent = item.title;
-      document.getElementById('pmDesc').textContent = item.desc;
-      document.getElementById('pmLink').href = item.repo;
-      if (pmBullets) pmBullets.innerHTML = item.bullets.map((b) => `<li>${b}</li>`).join('');
-      modalBg.classList.add('is-open');
-    });
+    if (backBtn) {
+      backBtn.addEventListener('click', () => card.classList.remove('is-flipped'));
+    }
   });
 
-  function closeModal() { if (modalBg) modalBg.classList.remove('is-open'); }
-  document.getElementById('pmClose').addEventListener('click', closeModal);
-  modalBg.addEventListener('click', (e) => { if (e.target === modalBg) closeModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.flip-card.is-flipped').forEach((c) => c.classList.remove('is-flipped'));
+    }
+  });
 
-  if (pmCopy) {
-    pmCopy.addEventListener('click', async () => {
-      if (!activeRepoUrl) return;
+  document.querySelectorAll('.copy-repo-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.dataset.repo || '';
+      if (!url) return;
       try {
-        await navigator.clipboard.writeText(activeRepoUrl);
+        await navigator.clipboard.writeText(url);
         showToast('URL repositori berhasil disalin!');
       } catch (_) {
-        showToast(activeRepoUrl);
+        showToast(url);
       }
     });
-  }
+  });
 
   // Comments (Local Storage)
   const KEY = 'varel-comments-v2';

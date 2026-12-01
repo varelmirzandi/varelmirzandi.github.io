@@ -240,42 +240,102 @@
       <!-- Pane 1: Projects -->
       <div id="pane-projects" class="pane is-active">
         <div class="grid-3 reveal">
-          <div class="card searchable-card" data-cat="linux" data-search="linux server automation nginx tls pki systemd bash reverse proxy">
-            <div class="banner-box"><img src="assets/img/nginx_logo_icon_145035.png" alt="Linux Server Automation" /></div>
-            <h3>Linux Server Automation</h3>
-            <p class="card-desc">Multi-domain Nginx reverse proxy dengan Local Root CA tepercaya, systemd service, dan skrip Bash health-check.</p>
-            <div class="tags">
-              <span class="tag">Nginx</span><span class="tag">TLS/PKI</span><span class="tag">Systemd</span><span class="tag">Bash</span>
-            </div>
-            <div class="card-foot">
-              <a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank" rel="noopener" style="color:var(--accent-3);">GitHub ↗</a>
-              <button type="button" class="btn btn-secondary" style="padding:0.35rem 0.75rem;font-size:0.78rem;" data-proj="linux">Details →</button>
+          <div class="card flip-card searchable-card" data-cat="linux" data-search="linux server automation nginx tls pki systemd bash reverse proxy">
+            <div class="flip-inner">
+              <div class="card flip-face">
+                <div class="banner-box"><img src="assets/img/nginx_logo_icon_145035.png" alt="Linux Server Automation" /></div>
+                <h3>Linux Server Automation</h3>
+                <p class="card-desc">Multi-domain Nginx reverse proxy dengan Local Root CA tepercaya, systemd service, dan skrip Bash health-check.</p>
+                <div class="tags">
+                  <span class="tag">Nginx</span><span class="tag">TLS/PKI</span><span class="tag">Systemd</span><span class="tag">Bash</span>
+                </div>
+                <div class="card-foot">
+                  <a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank" rel="noopener" style="color:var(--accent-3);">GitHub ↗</a>
+                  <button type="button" class="btn btn-secondary flip-trigger" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Flip Details ↻</button>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <div class="flip-kicker">PROJECT DETAILS • LINUX LAB</div>
+                  <h3>Linux Server Automation</h3>
+                  <ul class="flip-bullets">
+                    <li>Virtual host HTTPS berbasis Local Root CA yang dipercaya sistem.</li>
+                    <li>Layanan systemd dengan auto-restart dan pengecekan status berkala.</li>
+                    <li>Skrip Bash health-check untuk layanan, HTTP, dan sertifikat TLS.</li>
+                  </ul>
+                </div>
+                <div class="flip-actions">
+                  <a href="https://github.com/varelmirzandi/linux-server-automation" target="_blank" rel="noopener" class="btn btn-primary" style="padding:0.38rem 0.75rem;font-size:0.78rem;">Repo ↗</a>
+                  <button type="button" class="btn btn-secondary copy-repo-btn" data-repo="https://github.com/varelmirzandi/linux-server-automation" style="padding:0.38rem 0.75rem;font-size:0.78rem;">Copy URL</button>
+                  <button type="button" class="btn btn-secondary flip-back-btn" style="padding:0.38rem 0.75rem;font-size:0.78rem;">Back ↺</button>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="card searchable-card" data-cat="iot" data-search="esp32 lm35 telemetry suhu op-amp low-pass filter python api grafik">
-            <div class="banner-box"><img src="assets/img/esp32-removebg-preview.png" alt="ESP32 + LM35 Telemetry" /></div>
-            <h3>ESP32 + LM35 Telemetry</h3>
-            <p class="card-desc">Sistem pemantauan suhu dengan pengondisian sinyal hardware, API JSON Python, dan grafik real-time.</p>
-            <div class="tags">
-              <span class="tag">ESP32</span><span class="tag">LM35</span><span class="tag">Python API</span><span class="tag">Telemetry</span>
-            </div>
-            <div class="card-foot">
-              <a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank" rel="noopener" style="color:var(--accent-3);">GitHub ↗</a>
-              <button type="button" class="btn btn-secondary" style="padding:0.35rem 0.75rem;font-size:0.78rem;" data-proj="iot">Details →</button>
+          <div class="card flip-card searchable-card" data-cat="iot" data-search="esp32 lm35 telemetry suhu op-amp low-pass filter python api grafik">
+            <div class="flip-inner">
+              <div class="card flip-face">
+                <div class="banner-box"><img src="assets/img/esp32-removebg-preview.png" alt="ESP32 + LM35 Telemetry" /></div>
+                <h3>ESP32 + LM35 Telemetry</h3>
+                <p class="card-desc">Sistem pemantauan suhu dengan pengondisian sinyal hardware, API JSON Python, dan grafik real-time.</p>
+                <div class="tags">
+                  <span class="tag">ESP32</span><span class="tag">LM35</span><span class="tag">Python API</span><span class="tag">Telemetry</span>
+                </div>
+                <div class="card-foot">
+                  <a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank" rel="noopener" style="color:var(--accent-3);">GitHub ↗</a>
+                  <button type="button" class="btn btn-secondary flip-trigger" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Flip Details ↻</button>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <div class="flip-kicker">PROJECT DETAILS • IOT TELEMETRY</div>
+                  <h3>ESP32 + LM35 Telemetry</h3>
+                  <ul class="flip-bullets">
+                    <li>Pengondisian sinyal analog LM35 dengan op-amp &amp; low-pass filter.</li>
+                    <li>Endpoint telemetri JSON dan simulasi lonjakan data sensor.</li>
+                    <li>Pemantauan suhu serta ambang batas secara real-time.</li>
+                  </ul>
+                </div>
+                <div class="flip-actions">
+                  <a href="https://github.com/varelmirzandi/esp32-temp-monitoring" target="_blank" rel="noopener" class="btn btn-primary" style="padding:0.38rem 0.75rem;font-size:0.78rem;">Repo ↗</a>
+                  <button type="button" class="btn btn-secondary copy-repo-btn" data-repo="https://github.com/varelmirzandi/esp32-temp-monitoring" style="padding:0.38rem 0.75rem;font-size:0.78rem;">Copy URL</button>
+                  <button type="button" class="btn btn-secondary flip-back-btn" style="padding:0.38rem 0.75rem;font-size:0.78rem;">Back ↺</button>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="card searchable-card" data-cat="network" data-search="network infrastructure labs mikrotik routeros cisco packet tracer acl nat routing">
-            <div class="banner-box"><img src="assets/img/Cisco-Logo-2006-presente-650x366-removebg-preview.png" alt="Network Infrastructure Labs" /></div>
-            <h3>Network Infrastructure Labs</h3>
-            <p class="card-desc">Konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.</p>
-            <div class="tags">
-              <span class="tag">RouterOS</span><span class="tag">Cisco ACL</span><span class="tag">NAT</span><span class="tag">MTCNA</span>
-            </div>
-            <div class="card-foot">
-              <a href="https://github.com/varelmirzandi/network-infrastructure-labs" target="_blank" rel="noopener" style="color:var(--accent-3);">GitHub ↗</a>
-              <button type="button" class="btn btn-secondary" style="padding:0.35rem 0.75rem;font-size:0.78rem;" data-proj="net">Details →</button>
+          <div class="card flip-card searchable-card" data-cat="network" data-search="network infrastructure labs mikrotik routeros cisco packet tracer acl nat routing">
+            <div class="flip-inner">
+              <div class="card flip-face">
+                <div class="banner-box"><img src="assets/img/Cisco-Logo-2006-presente-650x366-removebg-preview.png" alt="Network Infrastructure Labs" /></div>
+                <h3>Network Infrastructure Labs</h3>
+                <p class="card-desc">Konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.</p>
+                <div class="tags">
+                  <span class="tag">RouterOS</span><span class="tag">Cisco ACL</span><span class="tag">NAT</span><span class="tag">MTCNA</span>
+                </div>
+                <div class="card-foot">
+                  <a href="https://github.com/varelmirzandi/network-infrastructure-labs" target="_blank" rel="noopener" style="color:var(--accent-3);">GitHub ↗</a>
+                  <button type="button" class="btn btn-secondary flip-trigger" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Flip Details ↻</button>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <div class="flip-kicker">PROJECT DETAILS • NETWORK LABS</div>
+                  <h3>Network Infrastructure Labs</h3>
+                  <ul class="flip-bullets">
+                    <li>Ekspor konfigurasi MikroTik RouterOS yang sudah disanitasi.</li>
+                    <li>Skenario routing, Access Control List (ACL), dan NAT di Packet Tracer.</li>
+                    <li>Dokumentasi terstruktur untuk arsip praktikum jaringan.</li>
+                  </ul>
+                </div>
+                <div class="flip-actions">
+                  <a href="https://github.com/varelmirzandi/network-infrastructure-labs" target="_blank" rel="noopener" class="btn btn-primary" style="padding:0.38rem 0.75rem;font-size:0.78rem;">Repo ↗</a>
+                  <button type="button" class="btn btn-secondary copy-repo-btn" data-repo="https://github.com/varelmirzandi/network-infrastructure-labs" style="padding:0.38rem 0.75rem;font-size:0.78rem;">Copy URL</button>
+                  <button type="button" class="btn btn-secondary flip-back-btn" style="padding:0.38rem 0.75rem;font-size:0.78rem;">Back ↺</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
