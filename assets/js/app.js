@@ -239,6 +239,7 @@
 
   const catcher = { x: 450, y: 235, w: 112, h: 20, speed: 7.5 };
   let drops = [];
+  let ripples = [];
 
   function getThemePalette() {
     return {
@@ -347,6 +348,7 @@
 
       if (hitX && hitY) {
         if (d.bad) {
+          ripples.push({ x: d.x, y: d.y, r: 10, maxR: 46, alpha: 0.9, bad: true });
           lives--;
           if (livesEl) livesEl.textContent = String(lives);
           if (statusEl) statusEl.textContent = `Kena ${d.label}! Nyawa berkurang.`;
@@ -359,6 +361,7 @@
             return;
           }
         } else {
+          ripples.push({ x: d.x, y: d.y, r: 10, maxR: 40, alpha: 0.85, bad: false });
           score++;
           if (scoreEl) scoreEl.textContent = String(score);
           if (score > bestScore) {
@@ -391,6 +394,25 @@
       ctx.restore();
     }
 
+    for (let j = ripples.length - 1; j >= 0; j--) {
+      const rp = ripples[j];
+      rp.r += 2.2;
+      rp.alpha -= 0.045;
+      if (rp.alpha <= 0 || rp.r >= rp.maxR) {
+        ripples.splice(j, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = rp.bad
+        ? `rgba(220, 38, 38, ${rp.alpha.toFixed(2)})`
+        : `rgba(5, 150, 105, ${rp.alpha.toFixed(2)})`;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
     drawCatcher();
     rafId = requestAnimationFrame(updateGame);
   }
@@ -401,6 +423,7 @@
     score = 0;
     lives = 3;
     drops = [];
+    ripples = [];
     spawnTimer = 0;
     catcher.x = canvas.width / 2;
     running = true;
