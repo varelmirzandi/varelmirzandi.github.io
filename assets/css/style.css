@@ -712,6 +712,10 @@ section.sec { padding: 3.6rem 0; }
 }
 
 .card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -721,6 +725,25 @@ section.sec { padding: 3.6rem 0; }
   display: flex;
   flex-direction: column;
   transition: transform 0.4s var(--spring), border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--mx) var(--my), rgba(99, 102, 241, 0.11), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .card:hover {
@@ -1070,6 +1093,14 @@ section.sec { padding: 3.6rem 0; }
   border-radius: 18px;
   padding: 1.55rem;
   box-shadow: var(--shadow);
+  transform: translateY(14px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.32s var(--spring), opacity 0.25s ease;
+}
+
+.modal-bg.is-open .modal-card {
+  transform: translateY(0) scale(1);
+  opacity: 1;
 }
 
 .modal-bullets {
@@ -1165,7 +1196,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-progress, .reveal, .pane.is-active .card, .comment-card, .marquee-track, .glow-orb, .nav-link::after {
+  .scroll-progress, .reveal, .pane.is-active .card, .comment-card, .marquee-track, .glow-orb, .nav-link::after, .card::before, .modal-card {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
