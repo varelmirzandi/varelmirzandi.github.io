@@ -143,6 +143,26 @@
   let activePane = 'projects';
   let activeCat = 'all';
 
+  function resetShowcaseToProjects() {
+    activePane = 'projects';
+    activeCat = 'all';
+    if (searchInput) searchInput.value = '';
+    document.querySelectorAll('.subtab').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.pane === 'projects');
+    });
+    document.querySelectorAll('.pane').forEach((p) => {
+      p.classList.toggle('is-active', p.id === 'pane-projects');
+    });
+    filterPills.forEach((p) => {
+      p.classList.toggle('is-active', p.dataset.cat === 'all');
+    });
+    if (toolbar) toolbar.style.display = 'flex';
+    applyShowcaseFilters();
+  }
+
+  resetShowcaseToProjects();
+  window.addEventListener('pageshow', resetShowcaseToProjects);
+
   function applyShowcaseFilters() {
     const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
     const targetPane = document.getElementById('pane-' + activePane);
